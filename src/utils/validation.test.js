@@ -40,7 +40,22 @@ describe("checkout validation", () => {
     expect(validateField("fullName", " A ")).toMatch(/full name/);
   });
 
-  it("makes demo order numbers from the time", () => {
-    expect(createOrderNumber(1731744000123)).toBe("HAZ-000123");
+  it("makes demo order numbers from the date and a readable random code", () => {
+    const number = createOrderNumber({ now: new Date(2026, 11, 6, 9, 30) });
+    expect(number).toMatch(/^HAZ-261206-[2-9A-HJKMNP-Z]{6}$/);
+  });
+
+  it("does not repeat order numbers placed in the same millisecond", () => {
+    const now = new Date(2026, 11, 6, 9, 30);
+    const numbers = new Set(Array.from({ length: 500 }, () => createOrderNumber({ now })));
+    expect(numbers.size).toBe(500);
+  });
+
+  it("skips numbers that are already used", () => {
+    const now = new Date(2026, 0, 2);
+    // the first draw repeats a saved number, the next one is new
+    const draws = [0, 0, 0, 0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5];
+    const random = () => draws.shift();
+    expect(createOrderNumber({ now, existing: ["HAZ-260102-222222"], random })).toBe("HAZ-260102-HHHHHH");
   });
 });

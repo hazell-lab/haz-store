@@ -5,10 +5,10 @@ import { getSalePrice } from "./pricing.js";
 // so search engines and link previews see the same data the shopper sees.
 // siteUrl is the live site with its base path and no trailing slash,
 // e.g. https://hazell-lab.github.io/haz-store (set in vite.config.js)
-export const SITE_NAME = "Haz Store";
-export const CURRENCY = "MYR";
+const SITE_NAME = "Haz Store";
+const CURRENCY = "MYR";
 
-export function getProductPath(product) {
+function getProductPath(product) {
   return "/product/" + product.id;
 }
 

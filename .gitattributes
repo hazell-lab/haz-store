@@ -1,0 +1,6 @@
+# keep lf line endings on every os: the csp in index.html pins the sha256 of the
+# inline script, and a crlf checkout on windows would change that hash
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary

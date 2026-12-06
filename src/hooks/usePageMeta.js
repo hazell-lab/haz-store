@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { getProductJsonLd, getProductMeta, serializeJsonLd } from "../utils/productSeo.js";
 
 const BASE_TITLE = "Haz Store";
-export const DEFAULT_DESCRIPTION =
+const DEFAULT_DESCRIPTION =
   "Haz Store is a fictional electronics store with a small, carefully edited range of laptops, phones, audio and accessories.";
 
 // page title and search description for each route

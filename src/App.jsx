@@ -48,9 +48,12 @@ export function AppProviders({ children, initialCatalog, fetcher }) {
   );
 }
 
+// the app lives under /haz-store/ on github pages (vite base), "/" elsewhere
+const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASENAME}>
       <AppProviders>
         <AppRoutes />
       </AppProviders>

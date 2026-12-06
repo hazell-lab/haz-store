@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchCatalog, normalizeCatalog } from "./catalogService.js";
+import { fetchCatalog, normalizeCatalog, withBase } from "./catalogService.js";
 
 describe("catalog service", () => {
   it("drops products with missing fields", () => {
@@ -22,5 +22,12 @@ describe("catalog service", () => {
   it("throws a readable error when the request fails", async () => {
     const fetcher = vi.fn().mockResolvedValue({ ok: false, status: 500 });
     await expect(fetchCatalog({ fetcher })).rejects.toThrow("status 500");
+  });
+
+  it("adds the base path to root image paths", () => {
+    expect(withBase("/assets/images/a.webp", "/haz-store/")).toBe("/haz-store/assets/images/a.webp");
+    expect(withBase("/assets/images/a.webp", "/")).toBe("/assets/images/a.webp");
+    expect(withBase("https://cdn.example.com/a.webp", "/haz-store/")).toBe("https://cdn.example.com/a.webp");
+    expect(withBase("//cdn.example.com/a.webp", "/haz-store/")).toBe("//cdn.example.com/a.webp");
   });
 });

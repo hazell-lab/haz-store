@@ -6,7 +6,7 @@ Haz Store is a responsive e-commerce frontend for a fictional electronics shop, 
 
 It is a portfolio project. Products, prices and stock are sample data, and the checkout is a clearly labelled demo: no order is sent anywhere, no payment is taken and nothing is shipped.
 
-**[🔗 Live Demo](https://hazstore-ecommerce.netlify.app/)** · [Source code](https://github.com/hazell-lab/Haz-Store) · [Portfolio](https://hazimaqil-portfolio.netlify.app)
+**[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazimaqil-portfolio.netlify.app)
 
 ![HazStore storefront](docs/screenshot.png)
 
@@ -146,7 +146,18 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 `.github/workflows/ci.yml` runs on every push to `main` and on pull requests: ESLint, the Prettier check, unit tests with coverage, the production build, and the Playwright tests in Chromium. The coverage report is kept as a download on each run, and so is the Playwright report when a browser test fails.
 
-## Deployment (Netlify)
+## Deployment (GitHub Pages)
+
+The live shop is at [hazell-lab.github.io/haz-store](https://hazell-lab.github.io/haz-store/). `.github/workflows/pages.yml` builds and publishes it on every push to `main` (repository settings > Pages > Source must be **GitHub Actions**).
+
+The build reads two optional environment variables:
+
+- `BASE_PATH`: the folder the app is served from. The Pages workflow sets `/haz-store/`; it defaults to `/` for local development, tests and other hosts. The router, product images, the font preload and robots.txt all follow it.
+- `SITE_URL`: the public address used in link previews, the sitemap and robots.txt. Defaults to the GitHub Pages address.
+
+GitHub Pages has no rewrites, so the build also writes `404.html` as a copy of the app: opening `/haz-store/shop` directly still shows the shop (with a 404 status code). Pages also cannot send custom HTTP headers, so the headers in `netlify.toml` only apply on Netlify.
+
+### Netlify (optional)
 
 `netlify.toml` already holds the settings: build command `npm run build`, publish folder `dist`, and a redirect that sends every route to `index.html` so links like `/product/3` work on refresh. Connect the repository in Netlify and it builds on every push.
 

@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { STORAGE_KEYS } from "../config.js";
 import { renderApp } from "../test/renderApp.jsx";
@@ -53,8 +53,11 @@ describe("demo checkout", () => {
     expect(screen.getByText(/no payment was taken and nothing will be shipped/i)).toBeInTheDocument();
     expect(screen.getByText(/^HAZ-\d{6}$/)).toBeInTheDocument();
     expect(screen.getAllByText("Online banking").length).toBeGreaterThan(0);
-    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart))).toEqual([]);
-    expect(JSON.parse(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder))).toMatchObject({ name: "Test Buyer", total: 209.2 });
+    // storage is written in effects, which can run after the confirmation is on screen
+    await waitFor(() => expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart))).toEqual([]));
+    await waitFor(() =>
+      expect(JSON.parse(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder))).toMatchObject({ name: "Test Buyer", total: 209.2 }),
+    );
   });
 
   it("keeps the confirmation after a refresh and forgets it once the page is left", async () => {
@@ -74,7 +77,8 @@ describe("demo checkout", () => {
 
     await user.click(screen.getByRole("link", { name: "Continue shopping" }));
     expect(await screen.findByRole("heading", { level: 1, name: /shop/i })).toBeInTheDocument();
-    expect(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder)).toBeNull();
+    // the saved order is removed by an effect cleanup when the checkout unmounts
+    await waitFor(() => expect(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder)).toBeNull());
   });
 
   it("ignores a broken saved order", async () => {

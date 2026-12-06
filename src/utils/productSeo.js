@@ -2,8 +2,9 @@ import { formatPrice } from "./format.js";
 import { getSalePrice } from "./pricing.js";
 
 // shared by the build (pre-rendered product pages) and the app (client side navigation),
-// so search engines and link previews see the same data the shopper sees
-export const SITE_URL = "https://hazstore-ecommerce.netlify.app";
+// so search engines and link previews see the same data the shopper sees.
+// siteUrl is the live site with its base path and no trailing slash,
+// e.g. https://hazell-lab.github.io/haz-store (set in vite.config.js)
 export const SITE_NAME = "Haz Store";
 export const CURRENCY = "MYR";
 
@@ -12,7 +13,8 @@ export function getProductPath(product) {
 }
 
 // title, description and link preview data for one product
-export function getProductMeta(product) {
+// product.image is a path that already includes the base path (/haz-store/assets/...)
+export function getProductMeta(product, siteUrl) {
   const salePrice = getSalePrice(product);
   const priceText = formatPrice(salePrice);
   const dealText = product.discount > 0 ? " (" + product.discount + "% off)" : "";
@@ -20,16 +22,16 @@ export function getProductMeta(product) {
     title: product.name + " | " + SITE_NAME,
     description: product.description,
     previewDescription: priceText + dealText + ". " + product.description,
-    url: SITE_URL + getProductPath(product),
-    image: SITE_URL + product.image,
+    url: siteUrl + getProductPath(product),
+    image: new URL(product.image, siteUrl + "/").href,
     imageAlt: product.name,
   };
 }
 
 // schema.org product data (shows price and stock in search results)
 // no aggregateRating: the catalog has no review counts, and google needs one
-export function getProductJsonLd(product) {
-  const meta = getProductMeta(product);
+export function getProductJsonLd(product, siteUrl) {
+  const meta = getProductMeta(product, siteUrl);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -74,8 +76,8 @@ function setMetaContent(html, key, value) {
 }
 
 // turn the built index.html into the html for one product page
-export function renderProductHtml(html, product) {
-  const meta = getProductMeta(product);
+export function renderProductHtml(html, product, siteUrl) {
+  const meta = getProductMeta(product, siteUrl);
   let page = html.replace(/<title>[\s\S]*?<\/title>/, "<title>" + escapeText(meta.title) + "</title>");
   page = setMetaContent(page, "description", meta.description);
   page = setMetaContent(page, "og:title", meta.title);
@@ -92,7 +94,7 @@ export function renderProductHtml(html, product) {
     escapeAttribute(meta.url) +
     '" data-product-seo />\n' +
     '<script type="application/ld+json" data-product-seo>' +
-    serializeJsonLd(getProductJsonLd(product)) +
+    serializeJsonLd(getProductJsonLd(product, siteUrl)) +
     "</script>\n";
   return page.replace("</head>", extraTags + "</head>");
 }

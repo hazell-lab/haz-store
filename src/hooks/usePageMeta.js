@@ -26,6 +26,8 @@ export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
 // canonical link and schema.org product data for a product page
 // (product pages are also pre-rendered with these tags at build time;
 // this keeps them right when the shopper moves between pages in the app)
+const SITE_URL = import.meta.env.VITE_SITE_URL;
+
 export function useProductSeo(product) {
   useEffect(() => {
     if (!product) {
@@ -35,12 +37,12 @@ export function useProductSeo(product) {
 
     const canonical = document.createElement("link");
     canonical.rel = "canonical";
-    canonical.href = getProductMeta(product).url;
+    canonical.href = getProductMeta(product, SITE_URL).url;
     canonical.setAttribute("data-product-seo", "");
 
     const jsonLd = document.createElement("script");
     jsonLd.type = "application/ld+json";
-    jsonLd.textContent = serializeJsonLd(getProductJsonLd(product));
+    jsonLd.textContent = serializeJsonLd(getProductJsonLd(product, SITE_URL));
     jsonLd.setAttribute("data-product-seo", "");
 
     document.head.append(canonical, jsonLd);

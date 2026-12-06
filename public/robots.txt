@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /checkout
-Disallow: /cart
-
-Sitemap: https://hazstore-ecommerce.netlify.app/sitemap.xml

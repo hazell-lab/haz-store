@@ -2,6 +2,12 @@
 <html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
+        <!-- content security policy for hosts that ignore netlify.toml (github pages). keep in sync with netlify.toml.
+             frame-ancestors only works as a header, so framing is blocked on netlify only -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'sha256-GmH3GhLOhuLWo4MSHDg7E6qOdhnfh3+8h1YG6JOzgKg='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
@@ -43,9 +49,7 @@
     </head>
     <body>
         <noscript>
-            <p style="padding: 24px; font-family: Arial, sans-serif">
-                Haz Store needs JavaScript to show products. Please enable it and reload the page.
-            </p>
+            <p class="noscript-message">Haz Store needs JavaScript to show products. Please enable it and reload the page.</p>
         </noscript>
         <div id="root"></div>
         <script type="module" src="/src/main.jsx"></script>

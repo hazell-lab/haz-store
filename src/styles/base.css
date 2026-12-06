@@ -108,3 +108,9 @@ a {
 .skip-link:focus {
     top: 12px;
 }
+
+/* shown only when javascript is off (kept out of an inline style so the csp can block inline styles) */
+.noscript-message {
+    padding: 24px;
+    font-family: Arial, sans-serif;
+}

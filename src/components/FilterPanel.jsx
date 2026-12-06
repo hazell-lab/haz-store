@@ -1,3 +1,4 @@
+import { startTransition, useOptimistic } from "react";
 import { useUI } from "../context/UIContext.jsx";
 import { useDialog } from "../hooks/useDialog.js";
 import { AVAILABILITY_OPTIONS, PRICE_STEP, RATING_OPTIONS, SORT_OPTIONS, getPriceLabel } from "../utils/filters.js";
@@ -19,14 +20,27 @@ function Select({ id, label, value, options, onChange, className = "filter-group
 }
 
 // several categories can be picked at once
+// the url update runs in a transition, so the boxes show the new state at once
+// instead of flicking back until the results are ready
 function CategoryChecks({ categories, selected, onToggle }) {
+  const [shown, toggleShown] = useOptimistic(selected, (current, name) =>
+    current.includes(name) ? current.filter((item) => item !== name) : [...current, name],
+  );
+
+  function toggle(name) {
+    startTransition(() => {
+      toggleShown(name);
+      onToggle(name);
+    });
+  }
+
   return (
     <fieldset className="filter-group filter-group-category">
       <legend>Category</legend>
       <div className="check-list">
         {categories.map((category) => (
           <label className="check-option" key={category.name}>
-            <input type="checkbox" checked={selected.includes(category.name)} onChange={() => onToggle(category.name)} />
+            <input type="checkbox" checked={shown.includes(category.name)} onChange={() => toggle(category.name)} />
             <span>{category.name}</span>
           </label>
         ))}

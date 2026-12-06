@@ -20,4 +20,25 @@ describe("useLocalStorage", () => {
     });
     expect(result.current[0]).toEqual([7]);
   });
+
+  it("goes back to the starting value when another tab clears storage", () => {
+    const { result } = renderHook(() => useLocalStorage("key", []));
+    act(() => result.current[1]([1, 2]));
+    act(() => {
+      window.localStorage.clear();
+      // a clear() in another tab fires a storage event with no key
+      window.dispatchEvent(new StorageEvent("storage", { key: null }));
+    });
+    expect(result.current[0]).toEqual([]);
+  });
+
+  it("ignores changes to other keys", () => {
+    const { result } = renderHook(() => useLocalStorage("key", []));
+    act(() => result.current[1]([1]));
+    act(() => {
+      window.localStorage.setItem("other", "[9]");
+      window.dispatchEvent(new StorageEvent("storage", { key: "other" }));
+    });
+    expect(result.current[0]).toEqual([1]);
+  });
 });

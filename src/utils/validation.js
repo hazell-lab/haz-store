@@ -36,7 +36,34 @@ export function validateCheckout(values) {
   return errors;
 }
 
-// demo order number, e.g. HAZ-482913
-export function createOrderNumber(now = Date.now()) {
-  return "HAZ-" + String(now).slice(-6);
+// letters and digits that are easy to read aloud (no 0/O, 1/I/L)
+const ORDER_CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const ORDER_CODE_LENGTH = 6;
+
+// a random number from 0 up to (not including) 1, crypto when the browser has it
+function randomFraction() {
+  if (globalThis.crypto?.getRandomValues) {
+    return globalThis.crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+  }
+  return Math.random();
+}
+
+function randomCode(random) {
+  let code = "";
+  for (let i = 0; i < ORDER_CODE_LENGTH; i += 1) {
+    code += ORDER_CODE_ALPHABET[Math.floor(random() * ORDER_CODE_ALPHABET.length)];
+  }
+  return code;
+}
+
+// demo order number: the order date plus a random code, e.g. HAZ-261206-K7M2QX
+// numbers already in `existing` are never returned again
+export function createOrderNumber({ now = new Date(), existing = [], random = randomFraction } = {}) {
+  const date = [now.getFullYear() % 100, now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("");
+  const taken = new Set(existing);
+  let number;
+  do {
+    number = "HAZ-" + date + "-" + randomCode(random);
+  } while (taken.has(number));
+  return number;
 }

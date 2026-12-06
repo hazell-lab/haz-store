@@ -28,10 +28,10 @@ export function useLocalStorage(key, initialValue) {
     writeStorage(key, value);
   }, [key, value]);
 
-  // another tab changed the same key
+  // another tab changed the same key, or cleared all of storage (key is null then)
   useEffect(() => {
     function handleStorage(event) {
-      if (event.key === key) {
+      if (event.key === key || event.key === null) {
         setValue(readStorage(key, fallback));
       }
     }

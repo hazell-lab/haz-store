@@ -162,7 +162,7 @@ function PromoCode({ promo, onApply, onRemove, disabled }) {
 
 function CheckoutContent() {
   const { lines, clear } = useCart();
-  const { save: saveOrder } = useOrders();
+  const { orders: savedOrders, save: saveOrder } = useOrders();
   const [promo, setPromo] = useState(null);
   const totals = getCartTotals(lines, promo ? promo.percent : 0);
   const { showToast } = useToast();
@@ -228,7 +228,7 @@ function CheckoutContent() {
     setSubmitting(true);
     const summary = { total: totals.total, items: totals.itemCount };
     const record = createOrderRecord({
-      number: createOrderNumber(),
+      number: createOrderNumber({ existing: (Array.isArray(savedOrders) ? savedOrders : []).map((saved) => saved.number) }),
       date: new Date(),
       lines,
       totals,

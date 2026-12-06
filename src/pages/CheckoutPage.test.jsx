@@ -51,7 +51,7 @@ describe("demo checkout", () => {
     const heading = await screen.findByRole("heading", { name: "Thank you, Test Buyer." }, { timeout: 3000 });
     expect(heading).toBeInTheDocument();
     expect(screen.getByText(/no payment was taken and nothing will be shipped/i)).toBeInTheDocument();
-    expect(screen.getByText(/^HAZ-\d{6}$/)).toBeInTheDocument();
+    expect(screen.getByText(/^HAZ-\d{6}-[2-9A-HJKMNP-Z]{6}$/)).toBeInTheDocument();
     expect(screen.getAllByText("Online banking").length).toBeGreaterThan(0);
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart))).toEqual([]);
     expect(JSON.parse(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder))).toMatchObject({ name: "Test Buyer", total: 209.2 });

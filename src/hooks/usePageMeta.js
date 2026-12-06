@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { getProductJsonLd, getProductMeta, serializeJsonLd } from "../utils/productSeo.js";
 
 const BASE_TITLE = "Haz Store";
 export const DEFAULT_DESCRIPTION =
@@ -20,4 +21,32 @@ export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
     }
     tag.content = description;
   }, [description]);
+}
+
+// canonical link and schema.org product data for a product page
+// (product pages are also pre-rendered with these tags at build time;
+// this keeps them right when the shopper moves between pages in the app)
+export function useProductSeo(product) {
+  useEffect(() => {
+    if (!product) {
+      return undefined;
+    }
+    document.head.querySelectorAll("[data-product-seo]").forEach((element) => element.remove());
+
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = getProductMeta(product).url;
+    canonical.setAttribute("data-product-seo", "");
+
+    const jsonLd = document.createElement("script");
+    jsonLd.type = "application/ld+json";
+    jsonLd.textContent = serializeJsonLd(getProductJsonLd(product));
+    jsonLd.setAttribute("data-product-seo", "");
+
+    document.head.append(canonical, jsonLd);
+    return () => {
+      canonical.remove();
+      jsonLd.remove();
+    };
+  }, [product]);
 }

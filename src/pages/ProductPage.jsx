@@ -12,7 +12,7 @@ import { StockText } from "../components/StockText.jsx";
 import { FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE } from "../config.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../hooks/useCart.js";
-import { usePageTitle } from "../hooks/usePageMeta.js";
+import { usePageTitle, useProductSeo } from "../hooks/usePageMeta.js";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed.js";
 import { useCompare } from "../hooks/useCompare.js";
 import { useWishlist } from "../hooks/useWishlist.js";
@@ -41,6 +41,7 @@ function ProductDetail({ product }) {
   const recentOthers = recent.filter((item) => item.id !== product.id).slice(0, 4);
 
   usePageTitle(product.name, product.description);
+  useProductSeo(product);
 
   // save the product as recently viewed
   // (the page is keyed by product id, so the quantity starts at 1 for each product)

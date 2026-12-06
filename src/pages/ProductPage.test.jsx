@@ -12,6 +12,13 @@ describe("product page", () => {
     expect(screen.getByRole("heading", { name: "More in Headphones" })).toBeInTheDocument();
     expect(document.title).toBe("Nova Wireless Headphones | Haz Store");
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute("content", expect.stringMatching(/over-ear headphones/i));
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://hazell-lab.github.io/haz-store/product/1");
+    const jsonLd = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+    expect(jsonLd).toMatchObject({
+      "@type": "Product",
+      name: "Nova Wireless Headphones",
+      offers: { price: "199.20", priceCurrency: "MYR" },
+    });
 
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));

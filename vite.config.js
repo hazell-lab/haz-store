@@ -1,13 +1,23 @@
-import { copyFileSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { renderProductHtml } from "./src/utils/productSeo.js";
 
 // the live shop is on github pages under /haz-store/ (set by the pages workflow)
 // local dev, tests and other hosts build for "/" unless BASE_PATH is set
 const BASE_PATH = process.env.BASE_PATH || "/";
 const SITE_URL = (process.env.SITE_URL || "https://hazell-lab.github.io/haz-store").replace(/\/$/, "");
 const OLD_SITE_URL = "https://hazstore-ecommerce.netlify.app";
+
+function readProducts() {
+  return JSON.parse(readFileSync("public/data/products.json", "utf8")).products;
+}
+
+// image paths in the json start at the site root, like the app, add the base path
+function withBasePath(path) {
+  return path.startsWith("/") ? BASE_PATH.replace(/\/$/, "") + path : path;
+}
 
 // write sitemap.xml and robots.txt at build time from the product catalog,
 // so new products are listed without editing the sitemap by hand
@@ -16,7 +26,7 @@ function sitemap() {
     name: "hazstore-sitemap",
     apply: "build",
     generateBundle() {
-      const { products } = JSON.parse(readFileSync("public/data/products.json", "utf8"));
+      const products = readProducts();
       const paths = ["/", "/shop", ...products.map((product) => "/product/" + product.id)];
       const urls = paths.map((path) => "  <url><loc>" + SITE_URL + path + "</loc></url>").join("\n");
       this.emitFile({
@@ -37,6 +47,30 @@ function sitemap() {
           SITE_URL +
           "/sitemap.xml\n",
       });
+    },
+  };
+}
+
+// write dist/product/<id>.html for every product, with its own title, description,
+// link preview tags and schema.org data, so crawlers and link previews see the product
+// without running javascript. github pages (and netlify) serve /product/1 from
+// product/1.html with a 200 (a product/1/index.html folder would redirect to /product/1/)
+function prerenderProducts() {
+  return {
+    name: "hazstore-prerender-products",
+    apply: "build",
+    writeBundle(options, bundle) {
+      const entry = bundle["index.html"];
+      if (!entry) {
+        throw new Error("prerender: index.html is missing from the build");
+      }
+      const html = String(entry.source);
+      const dir = join(options.dir, "product");
+      mkdirSync(dir, { recursive: true });
+      for (const product of readProducts()) {
+        const page = renderProductHtml(html, { ...product, image: withBasePath(product.image) }, SITE_URL);
+        writeFileSync(join(dir, product.id + ".html"), page);
+      }
     },
   };
 }
@@ -89,7 +123,9 @@ function spaFallback() {
 
 export default defineConfig({
   base: BASE_PATH,
-  plugins: [react(), sitemap(), preloadFont(), siteUrl(), spaFallback()],
+  // the app builds canonical and structured data urls from this too
+  define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(SITE_URL) },
+  plugins: [react(), sitemap(), preloadFont(), siteUrl(), spaFallback(), prerenderProducts()],
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {

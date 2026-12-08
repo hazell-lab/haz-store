@@ -41,7 +41,7 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - Self-hosted, preloaded font and WebP photos; space is reserved while content loads, so the page does not jump
 - Page titles and descriptions per route, a link preview image, `robots.txt` and a `sitemap.xml` generated from the catalog at build time
 - Every product page is pre-rendered at build time with its own title, description, link preview tags and schema.org product data, so search engines and link previews see the product without running JavaScript
-- A strict Content Security Policy (as a header on Netlify and a meta tag on GitHub Pages), plus frame blocking, a referrer policy and `nosniff` on Netlify
+- A strict Content Security Policy in a meta tag: scripts, styles, fonts and data only load from the site itself, and the inline theme script is allowed by its hash
 
 ## Technologies
 
@@ -103,7 +103,6 @@ None. The app has no backend, API keys or secrets. Products are loaded from the 
 haz-store/
 ├── index.html                 # vite entry (theme script, csp, meta tags, root element)
 ├── public/
-│   ├── _redirects             # netlify: send every route to the app
 │   ├── og-image.jpg           # link preview image
 │   ├── assets/images/         # product photos (webp)
 │   └── data/products.json     # the product catalog
@@ -129,7 +128,6 @@ haz-store/
 ├── docs/                      # screenshot
 ├── .gitattributes             # lf line endings on every os
 ├── eslint.config.js
-├── netlify.toml               # netlify build, redirects and security headers
 ├── playwright.config.js
 └── vite.config.js             # build, tests, sitemap, robots.txt, 404 page,
                                # pre-rendered product pages and font preload
@@ -141,7 +139,7 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 `npm test` runs 105 tests in 16 files (about 89% of lines covered):
 
-- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (both copies match, and every inline script's hash is allowed)
+- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, wishlist and "move all", compare, product pages, the demo checkout (errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
 
 `npm run test:e2e` runs 44 Playwright tests against the production build, on a desktop and a phone screen (88 runs; one phone-only test is skipped on desktop):
@@ -163,11 +161,7 @@ The build reads two optional environment variables:
 - `BASE_PATH`: the folder the app is served from. The Pages workflow sets `/haz-store/`; it defaults to `/` for local development, tests and other hosts. The router, product images, the font preload and robots.txt all follow it.
 - `SITE_URL`: the public address used in link previews, the sitemap and robots.txt. Defaults to the GitHub Pages address.
 
-GitHub Pages has no rewrites, so the build also writes `404.html` as a copy of the app: opening `/haz-store/shop` directly still shows the shop (with a 404 status code). Pages also cannot send custom HTTP headers, so the headers in `netlify.toml` only apply on Netlify.
-
-### Netlify (optional)
-
-`netlify.toml` already holds the settings: build command `npm run build`, publish folder `dist`, and a redirect that sends every route to `index.html` so links like `/product/3` work on refresh. Connect the repository in Netlify and it builds on every push.
+GitHub Pages has no rewrites, so the build also writes `404.html` as a copy of the app: opening `/haz-store/shop` directly still shows the shop (with a 404 status code). Pages also cannot send custom HTTP headers, so the Content Security Policy is a meta tag in `index.html`, and protections that only work as headers (such as blocking the site from being framed) are not available.
 
 ## Lighthouse
 

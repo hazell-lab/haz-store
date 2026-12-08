@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { STORAGE_KEYS } from "../config.js";
 import { renderApp } from "../test/renderApp.jsx";
@@ -10,7 +10,8 @@ describe("product page", () => {
     expect(screen.getByText("You save RM49.80")).toBeInTheDocument();
     expect(screen.getByText("15 in stock", { selector: ".stock-text" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "More in Headphones" })).toBeInTheDocument();
-    expect(document.title).toBe("Nova Wireless Headphones | Haz Store");
+    // the title is set in an effect after the page renders, so wait for it on a busy machine
+    await waitFor(() => expect(document.title).toBe("Nova Wireless Headphones | Haz Store"));
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute("content", expect.stringMatching(/over-ear headphones/i));
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://hazell-lab.github.io/haz-store/product/1");
     const jsonLd = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);

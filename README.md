@@ -6,7 +6,7 @@ Haz Store is a responsive e-commerce frontend for a fictional electronics shop, 
 
 It is a portfolio project. Products, prices and stock are sample data, and the checkout is a clearly labelled demo: no order is sent anywhere, no payment is taken and nothing is shipped.
 
-**[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazimaqil-portfolio.netlify.app)
+**[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazell-lab.github.io)
 
 ![HazStore storefront](docs/screenshot.png)
 
@@ -223,6 +223,6 @@ Add an object to the `products` array in `public/data/products.json` and put the
 
 Built by **Hazim Aqil**, Software Engineering student at the German-Malaysian Institute (GMI).
 
-- Portfolio: [hazimaqil-portfolio.netlify.app](https://hazimaqil-portfolio.netlify.app)
+- Portfolio: [hazell-lab.github.io](https://hazell-lab.github.io)
 - GitHub: [@hazell-lab](https://github.com/hazell-lab)
 - LinkedIn: [mdhazimaqil](https://www.linkedin.com/in/mdhazimaqil/)

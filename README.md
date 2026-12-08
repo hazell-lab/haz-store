@@ -165,15 +165,15 @@ GitHub Pages has no rewrites, so the build writes a real file for every page: `s
 
 ## Lighthouse
 
-Run on the production build (`npm run preview`) on 24 November 2026, Lighthouse 12:
+Run on the live GitHub Pages site on 8 December 2026, Lighthouse 13:
 
 | Page    | Mobile (perf / a11y / best practices / SEO) | Desktop               |
 | ------- | ------------------------------------------- | --------------------- |
-| Home    | 97 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
-| Shop    | 96 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
-| Product | 97 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
+| Home    | 99 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
+| Shop    | 100 / 100 / 100 / 100                       | 100 / 100 / 100 / 100 |
+| Product | 100 / 100 / 100 / 100                       | 99 / 100 / 100 / 100  |
 
-The bag and checkout pages score lower on SEO on purpose: `robots.txt` keeps them out of search results. Scores on the live site can differ a little because of network conditions.
+The bag and checkout pages score lower on SEO on purpose: `robots.txt` keeps them out of search results. Performance can move a point or two between runs because of network conditions.
 
 ## Adding products
 

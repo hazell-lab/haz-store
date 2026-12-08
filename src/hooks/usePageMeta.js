@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { getProductJsonLd, getProductMeta, serializeJsonLd } from "../utils/productSeo.js";
+import { getPageTitle, SITE_NAME } from "../utils/routeMeta.js";
 
-const BASE_TITLE = "Haz Store";
 const DEFAULT_DESCRIPTION =
   "Haz Store is a fictional electronics store with a small, carefully edited range of laptops, phones, audio and accessories.";
 
@@ -9,7 +9,7 @@ const DEFAULT_DESCRIPTION =
 // (screen readers announce the title on navigation)
 export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
   useEffect(() => {
-    document.title = title ? title + " | " + BASE_TITLE : BASE_TITLE + " | Technology, edited";
+    document.title = title ? getPageTitle(title) : SITE_NAME + " | Technology, edited";
   }, [title]);
 
   useEffect(() => {

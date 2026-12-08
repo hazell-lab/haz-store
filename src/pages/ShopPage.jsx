@@ -7,6 +7,7 @@ import { useCatalog } from "../context/CatalogContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
 import { usePageSize } from "../hooks/useMediaQuery.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { ROUTE_META } from "../utils/routeMeta.js";
 import { useProductFilters } from "../hooks/useProductFilters.js";
 
 function ShopResults() {
@@ -148,10 +149,7 @@ function ShopResults() {
 }
 
 export default function ShopPage() {
-  usePageTitle(
-    "Shop all products",
-    "Browse every Haz Store product. Filter by category, price, rating and stock, and sort by price or rating.",
-  );
+  usePageTitle(ROUTE_META.shop.title, ROUTE_META.shop.description);
 
   return (
     <section className="section shop-page" id="shop" aria-labelledby="shopTitle">

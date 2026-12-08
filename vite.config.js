@@ -2,7 +2,8 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { renderProductHtml } from "./src/utils/productSeo.js";
+import { renderProductHtml, renderRouteHtml } from "./src/utils/productSeo.js";
+import { ROUTE_META } from "./src/utils/routeMeta.js";
 
 // the live shop is on github pages under /haz-store/ (set by the pages workflow)
 // local dev, tests and other hosts build for "/" unless BASE_PATH is set
@@ -75,6 +76,22 @@ function prerenderProducts() {
   };
 }
 
+// write dist/shop.html, dist/cart.html and the other fixed app paths, each a copy of the app
+// with that page's title and description. without them github pages answers /shop from
+// 404.html: the page still shows, but with status 404, so search engines skip it
+function prerenderRoutes() {
+  return {
+    name: "hazstore-prerender-routes",
+    apply: "build",
+    writeBundle(options, bundle) {
+      const html = String(bundle["index.html"].source);
+      for (const route of Object.values(ROUTE_META)) {
+        writeFileSync(join(options.dir, route.path.slice(1) + ".html"), renderRouteHtml(html, route, SITE_URL));
+      }
+    },
+  };
+}
+
 // preload the latin archivo file so text does not reflow when the font arrives late
 function preloadFont() {
   return {
@@ -125,7 +142,7 @@ export default defineConfig({
   base: BASE_PATH,
   // the app builds canonical and structured data urls from this too
   define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(SITE_URL) },
-  plugins: [react(), sitemap(), preloadFont(), siteUrl(), spaFallback(), prerenderProducts()],
+  plugins: [react(), sitemap(), preloadFont(), siteUrl(), spaFallback(), prerenderProducts(), prerenderRoutes()],
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {

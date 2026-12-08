@@ -10,6 +10,7 @@ import { useToast } from "../context/ToastContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { useOrders } from "../hooks/useOrders.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { ROUTE_META } from "../utils/routeMeta.js";
 import { formatPrice } from "../utils/format.js";
 import { getCartTotals } from "../utils/cart.js";
 import { checkPromoCode, createOrderRecord } from "../utils/orders.js";
@@ -392,7 +393,7 @@ function CheckoutContent() {
 }
 
 export default function CheckoutPage() {
-  usePageTitle("Checkout", "Haz Store demo checkout. No payment is taken and nothing is shipped.");
+  usePageTitle(ROUTE_META.checkout.title, ROUTE_META.checkout.description);
 
   return (
     <section className="section section-alt checkout-section page-section" aria-labelledby="checkoutTitle">

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getProductJsonLd, getProductMeta, renderProductHtml, serializeJsonLd } from "./productSeo.js";
+import { getProductJsonLd, getProductMeta, renderProductHtml, renderRouteHtml, serializeJsonLd } from "./productSeo.js";
+import { ROUTE_META } from "./routeMeta.js";
 
 const SITE = "https://example.github.io/shop";
 
@@ -48,5 +49,24 @@ describe("product seo", () => {
     expect(html.match(/<title>/g)).toHaveLength(1);
     const jsonLd = html.match(/<script type="application\/ld\+json" data-product-seo>(.*)<\/script>/)[1];
     expect(JSON.parse(jsonLd).name).toBe(product.name);
+  });
+
+  it("rewrites the site index.html for a fixed app page", () => {
+    const html = renderRouteHtml(readFileSync("index.html", "utf8"), ROUTE_META.shop, SITE);
+    expect(html).toContain("<title>Shop all products | Haz Store</title>");
+    expect(html).toContain('<meta property="og:title" content="Shop all products | Haz Store" />');
+    expect(html).toContain('<meta property="og:url" content="https://example.github.io/shop/shop" />');
+    expect(html).toMatch(/name="description"\s+content="Browse every Haz Store product\./);
+    expect(html.match(/<title>/g)).toHaveLength(1);
+    expect(html).not.toContain("canonical");
+  });
+
+  it("gives every fixed app page its own path and title", () => {
+    const routes = Object.values(ROUTE_META);
+    expect(new Set(routes.map((route) => route.path)).size).toBe(routes.length);
+    expect(new Set(routes.map((route) => route.title)).size).toBe(routes.length);
+    for (const route of routes) {
+      expect(route.path).toMatch(/^\/[a-z]+$/);
+    }
   });
 });

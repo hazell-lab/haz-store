@@ -4,6 +4,7 @@ import { EmptyState } from "../components/States.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { useOrders } from "../hooks/useOrders.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { ROUTE_META } from "../utils/routeMeta.js";
 import { formatPrice } from "../utils/format.js";
 
 const dateFormat = new Intl.DateTimeFormat("en-MY", {
@@ -91,7 +92,7 @@ function OrdersContent() {
 }
 
 export default function OrdersPage() {
-  usePageTitle("Demo orders", "Demo orders placed in this browser at Haz Store. Nothing was charged or shipped.");
+  usePageTitle(ROUTE_META.orders.title, ROUTE_META.orders.description);
 
   return (
     <section className="section page-section" aria-labelledby="ordersTitle">

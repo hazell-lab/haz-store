@@ -46,3 +46,18 @@ test("the page never scrolls sideways", async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("fixed app pages are served as their own file with their own title", async ({ request }) => {
+  for (const [path, title] of [
+    ["/shop", "Shop all products"],
+    ["/cart", "Your bag"],
+    ["/wishlist", "Wishlist"],
+    ["/checkout", "Checkout"],
+    ["/orders", "Demo orders"],
+    ["/compare", "Compare products"],
+  ]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain("<title>" + title + " | Haz Store</title>");
+  }
+});

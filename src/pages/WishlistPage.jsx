@@ -5,6 +5,7 @@ import { EmptyState } from "../components/States.jsx";
 import { WishlistItem } from "../components/WishlistItem.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { ROUTE_META } from "../utils/routeMeta.js";
 import { useWishlist } from "../hooks/useWishlist.js";
 
 function WishlistContent() {
@@ -54,7 +55,7 @@ function WishlistContent() {
 }
 
 export default function WishlistPage() {
-  usePageTitle("Wishlist", "Products you saved for later at Haz Store.");
+  usePageTitle(ROUTE_META.wishlist.title, ROUTE_META.wishlist.description);
   const { count } = useWishlist();
 
   return (

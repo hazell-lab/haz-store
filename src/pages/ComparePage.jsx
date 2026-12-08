@@ -8,6 +8,7 @@ import { COMPARE_LIMIT } from "../config.js";
 import { useCart } from "../hooks/useCart.js";
 import { useCompare } from "../hooks/useCompare.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { ROUTE_META } from "../utils/routeMeta.js";
 import { formatPrice } from "../utils/format.js";
 import { getSalePrice, getStockInfo } from "../utils/pricing.js";
 
@@ -102,7 +103,7 @@ function CompareContent() {
 }
 
 export default function ComparePage() {
-  usePageTitle("Compare products", "Compare price, discount, rating and stock of up to three Haz Store products.");
+  usePageTitle(ROUTE_META.compare.title, ROUTE_META.compare.description);
 
   return (
     <section className="section page-section" aria-labelledby="compareTitle">

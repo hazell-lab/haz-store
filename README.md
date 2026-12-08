@@ -137,14 +137,14 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 105 tests in 16 files (about 89% of lines covered):
+`npm test` runs 107 tests in 16 files (about 89% of lines covered):
 
 - unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, wishlist and "move all", compare, product pages, the demo checkout (errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
 
-`npm run test:e2e` runs 44 Playwright tests against the production build, on a desktop and a phone screen (88 runs; one phone-only test is skipped on desktop):
+`npm run test:e2e` runs 45 Playwright tests against the production build, on a desktop and a phone screen (90 runs; one phone-only test is skipped on desktop):
 
-- every page opens directly from its link without console errors, robots.txt and the sitemap are served, no page scrolls sideways
+- every page opens directly from its link without console errors and is served as its own file with its own title, robots.txt and the sitemap are served, no page scrolls sideways
 - filters, chips, the back button, "show more", header search, the mobile filter sheet, the bag drawer (totals, focus trap, Escape), stock limits, saving across reloads, the wishlist, the demo checkout and order history
 - axe-core finds no WCAG 2.1 A/AA or best practice problems on 10 pages, in light and dark themes
 
@@ -161,7 +161,7 @@ The build reads two optional environment variables:
 - `BASE_PATH`: the folder the app is served from. The Pages workflow sets `/haz-store/`; it defaults to `/` for local development, tests and other hosts. The router, product images, the font preload and robots.txt all follow it.
 - `SITE_URL`: the public address used in link previews, the sitemap and robots.txt. Defaults to the GitHub Pages address.
 
-GitHub Pages has no rewrites, so the build also writes `404.html` as a copy of the app: opening `/haz-store/shop` directly still shows the shop (with a 404 status code). Pages also cannot send custom HTTP headers, so the Content Security Policy is a meta tag in `index.html`, and protections that only work as headers (such as blocking the site from being framed) are not available.
+GitHub Pages has no rewrites, so the build writes a real file for every page: `shop.html`, `cart.html`, `wishlist.html`, `checkout.html`, `orders.html`, `compare.html` and one per product, each with its own title and description, so direct links answer with status 200. Any other path gets `404.html`, a copy of the app that shows the not-found page. Pages also cannot send custom HTTP headers, so the Content Security Policy is a meta tag in `index.html`, and protections that only work as headers (such as blocking the site from being framed) are not available.
 
 ## Lighthouse
 

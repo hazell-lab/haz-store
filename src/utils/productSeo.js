@@ -1,11 +1,11 @@
 import { formatPrice } from "./format.js";
 import { getSalePrice } from "./pricing.js";
+import { getPageTitle, SITE_NAME } from "./routeMeta.js";
 
 // shared by the build (pre-rendered product pages) and the app (client side navigation),
 // so search engines and link previews see the same data the shopper sees.
 // siteUrl is the live site with its base path and no trailing slash,
 // e.g. https://hazell-lab.github.io/haz-store (set in vite.config.js)
-const SITE_NAME = "Haz Store";
 const CURRENCY = "MYR";
 
 function getProductPath(product) {
@@ -19,7 +19,7 @@ export function getProductMeta(product, siteUrl) {
   const priceText = formatPrice(salePrice);
   const dealText = product.discount > 0 ? " (" + product.discount + "% off)" : "";
   return {
-    title: product.name + " | " + SITE_NAME,
+    title: getPageTitle(product.name),
     description: product.description,
     previewDescription: priceText + dealText + ". " + product.description,
     url: siteUrl + getProductPath(product),
@@ -97,4 +97,16 @@ export function renderProductHtml(html, product, siteUrl) {
     serializeJsonLd(getProductJsonLd(product, siteUrl)) +
     "</script>\n";
   return page.replace("</head>", extraTags + "</head>");
+}
+
+// turn the built index.html into the html for an app page with a fixed path (the shop, the bag...)
+// route is one entry of ROUTE_META: { path, title, description }
+export function renderRouteHtml(html, route, siteUrl) {
+  const title = getPageTitle(route.title);
+  let page = html.replace(/<title>[\s\S]*?<\/title>/, "<title>" + escapeText(title) + "</title>");
+  page = setMetaContent(page, "description", route.description);
+  page = setMetaContent(page, "og:title", title);
+  page = setMetaContent(page, "og:description", route.description);
+  page = setMetaContent(page, "og:url", siteUrl + route.path);
+  return page;
 }

@@ -6,6 +6,7 @@ import { Icon } from "../components/Icon.jsx";
 import { EmptyState } from "../components/States.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { ROUTE_META } from "../utils/routeMeta.js";
 
 function CartContent() {
   const { lines, totals, setQuantity, remove, clear } = useCart();
@@ -69,7 +70,7 @@ function CartContent() {
 }
 
 export default function CartPage() {
-  usePageTitle("Your bag", "Review the products in your Haz Store bag, change quantities and see shipping before the demo checkout.");
+  usePageTitle(ROUTE_META.cart.title, ROUTE_META.cart.description);
   const { totals } = useCart();
 
   return (

@@ -40,6 +40,8 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - Pages other than home are code split and load on first visit
 - Self-hosted, preloaded font and WebP photos; space is reserved while content loads, so the page does not jump
 - Page titles and descriptions per route, a link preview image, `robots.txt` and a `sitemap.xml` generated from the catalog at build time
+- Every product page is pre-rendered at build time with its own title, description, link preview tags and schema.org product data, so search engines and link previews see the product without running JavaScript
+- A strict Content Security Policy (as a header on Netlify and a meta tag on GitHub Pages), plus frame blocking, a referrer policy and `nosniff` on Netlify
 
 ## Technologies
 
@@ -57,11 +59,11 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 You need [Node.js](https://nodejs.org/) 22.12 or newer (Vitest needs it; Vite alone runs on 20.19+).
 
 ```bash
-git clone https://github.com/hazell-lab/Haz-Store.git
+git clone https://github.com/hazell-lab/haz-store.git
 ```
 
 ```bash
-cd Haz-Store
+cd haz-store
 ```
 
 ```bash
@@ -89,6 +91,8 @@ The browser tests use your installed Google Chrome. Without Chrome, download Pla
 npx playwright install chromium
 ```
 
+`.gitattributes` keeps every file on LF line endings, also on Windows. The security policy pins the hash of the inline theme script in `index.html`, and a CRLF checkout would change that hash and block the script.
+
 ## Environment variables
 
 None. The app has no backend, API keys or secrets. Products are loaded from the static file `public/data/products.json`.
@@ -96,11 +100,10 @@ None. The app has no backend, API keys or secrets. Products are loaded from the 
 ## Project structure
 
 ```
-Haz-Store/
-├── index.html                 # vite entry (theme script, meta tags, root element)
+haz-store/
+├── index.html                 # vite entry (theme script, csp, meta tags, root element)
 ├── public/
 │   ├── _redirects             # netlify: send every route to the app
-│   ├── robots.txt             # search engine rules (sitemap is built by vite)
 │   ├── og-image.jpg           # link preview image
 │   ├── assets/images/         # product photos (webp)
 │   └── data/products.json     # the product catalog
@@ -116,24 +119,29 @@ Haz-Store/
 │   │                          # compare, demo orders, 404
 │   ├── services/              # loads and checks the catalog json
 │   ├── styles/                # design tokens and styles, split by area
-│   ├── utils/                 # pricing, filters, cart maths, orders, validation
+│   ├── utils/                 # pricing, filters, cart maths, orders, validation,
+│   │                          # product seo (meta tags and schema.org data)
 │   └── test/                  # test setup and helpers
 ├── e2e/                       # playwright browser and accessibility tests
-├── .github/workflows/ci.yml   # lint, tests, build and browser tests on every push
+├── .github/workflows/
+│   ├── ci.yml                 # lint, tests, build and browser tests on every push
+│   └── pages.yml              # publishes the site to github pages
 ├── docs/                      # screenshot
+├── .gitattributes             # lf line endings on every os
 ├── eslint.config.js
-├── netlify.toml
+├── netlify.toml               # netlify build, redirects and security headers
 ├── playwright.config.js
-└── vite.config.js             # build, tests, sitemap and font preload
+└── vite.config.js             # build, tests, sitemap, robots.txt, 404 page,
+                               # pre-rendered product pages and font preload
 ```
 
 Business rules (prices, filters, cart totals, validation) are plain functions in `src/utils`, so they are easy to test and reuse. Components stay small and get their data from hooks.
 
 ## Tests
 
-`npm test` runs 91 tests in 14 files (about 89% of lines covered):
+`npm test` runs 105 tests in 16 files (about 89% of lines covered):
 
-- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation and the catalog loader
+- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (both copies match, and every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, wishlist and "move all", compare, product pages, the demo checkout (errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
 
 `npm run test:e2e` runs 44 Playwright tests against the production build, on a desktop and a phone screen (88 runs; one phone-only test is skipped on desktop):

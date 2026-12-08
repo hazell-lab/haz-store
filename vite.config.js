@@ -7,8 +7,8 @@ import { renderProductHtml } from "./src/utils/productSeo.js";
 // the live shop is on github pages under /haz-store/ (set by the pages workflow)
 // local dev, tests and other hosts build for "/" unless BASE_PATH is set
 const BASE_PATH = process.env.BASE_PATH || "/";
-const SITE_URL = (process.env.SITE_URL || "https://hazell-lab.github.io/haz-store").replace(/\/$/, "");
-const OLD_SITE_URL = "https://hazstore-ecommerce.netlify.app";
+const DEFAULT_SITE_URL = "https://hazell-lab.github.io/haz-store";
+const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
 
 function readProducts() {
   return JSON.parse(readFileSync("public/data/products.json", "utf8")).products;
@@ -53,7 +53,7 @@ function sitemap() {
 
 // write dist/product/<id>.html for every product, with its own title, description,
 // link preview tags and schema.org data, so crawlers and link previews see the product
-// without running javascript. github pages (and netlify) serve /product/1 from
+// without running javascript. github pages serves /product/1 from
 // product/1.html with a 200 (a product/1/index.html folder would redirect to /product/1/)
 function prerenderProducts() {
   return {
@@ -99,12 +99,12 @@ function preloadFont() {
   };
 }
 
-// link preview urls in index.html point at the live site
+// link preview urls in index.html point at the live site (SITE_URL can move it elsewhere)
 function siteUrl() {
   return {
     name: "hazstore-site-url",
     transformIndexHtml(html) {
-      return html.replaceAll(OLD_SITE_URL, SITE_URL);
+      return html.replaceAll(DEFAULT_SITE_URL, SITE_URL);
     },
   };
 }

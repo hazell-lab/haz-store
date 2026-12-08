@@ -2,8 +2,8 @@
 <html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
-        <!-- content security policy for hosts that ignore netlify.toml (github pages). keep in sync with netlify.toml.
-             frame-ancestors only works as a header, so framing is blocked on netlify only -->
+        <!-- content security policy. github pages cannot send headers, so it lives in this meta tag.
+             the hash allows the inline theme script below; src/securityHeaders.test.js checks it -->
         <meta
             http-equiv="Content-Security-Policy"
             content="default-src 'self'; script-src 'self' 'sha256-GmH3GhLOhuLWo4MSHDg7E6qOdhnfh3+8h1YG6JOzgKg='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
@@ -22,8 +22,8 @@
         <meta property="og:title" content="Haz Store | Technology, edited" />
         <meta property="og:description" content="A responsive e-commerce frontend built with React and Vite. Demo shop, no real orders." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://hazstore-ecommerce.netlify.app/" />
-        <meta property="og:image" content="https://hazstore-ecommerce.netlify.app/og-image.jpg" />
+        <meta property="og:url" content="https://hazell-lab.github.io/haz-store/" />
+        <meta property="og:image" content="https://hazell-lab.github.io/haz-store/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Haz Store home page with the headline Technology, edited." />

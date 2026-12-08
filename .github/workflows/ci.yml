@@ -14,6 +14,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  authorship:
+    name: Commit authorship
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Check commits are not authored by an assistant
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          BRANCH: ${{ github.head_ref }}
+        run: bash .github/scripts/check-authorship.sh "$BASE" "$HEAD" "$BRANCH"
+
   check:
     name: Lint, unit tests and build
     runs-on: ubuntu-latest

@@ -19,7 +19,7 @@ describe("demo checkout", () => {
     await screen.findByRole("heading", { level: 1, name: "Almost yours." });
     const main = within(screen.getByRole("main"));
     expect(main.getByText(/your bag is empty/i)).toBeInTheDocument();
-    expect(main.getByText("Demo checkout.")).toBeInTheDocument();
+    expect(main.getByText("This checkout is a demo.")).toBeInTheDocument();
   });
 
   it("shows where the customer is in the checkout", async () => {

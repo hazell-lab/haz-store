@@ -6,11 +6,15 @@ import { useTheme } from "../hooks/useTheme.js";
 import { useWishlist } from "../hooks/useWishlist.js";
 import { Icon } from "./Icon.jsx";
 import { SearchBar } from "./SearchBar.jsx";
+import { DEPARTMENTS, departmentUrl } from "../config.js";
 
 export function Logo({ className = "logo" }) {
   return (
     // the visible words are the link name, so speech users can say what they see
     <Link to="/" className={className}>
+      <span className="logo-mark" aria-hidden="true">
+        h
+      </span>
       <span className="logo-word">Haz</span> <span className="logo-sub">Store</span>
     </Link>
   );
@@ -25,13 +29,10 @@ function ThemeIcons() {
   );
 }
 
-// the shop is its own page, departments open it filtered to one or more categories
+// the shop is its own page, departments open it filtered to their categories
 const NAV_LINKS = [
   { to: "/shop", label: "Shop all", page: true },
-  { to: "/shop?category=Headphones", label: "Audio" },
-  { to: "/shop?category=Laptops", label: "Computing" },
-  { to: "/shop?category=Smartphones,Smartwatches", label: "Phones & watches" },
-  { to: "/shop?category=Keyboards,Mice,Accessories", label: "Desk" },
+  ...DEPARTMENTS.map((department) => ({ to: departmentUrl(department), label: department.name })),
   { to: "/#story", label: "Our story" },
 ];
 

@@ -23,7 +23,7 @@ export function ToastProvider({ children }) {
       setToasts((list) => [...list, { id, message, action }].slice(-MAX_TOASTS));
       timers.current.set(
         id,
-        setTimeout(() => dismiss(id), action ? 4000 : 2500),
+        setTimeout(() => dismiss(id), action ? 6000 : 3000),
       );
     },
     [dismiss],

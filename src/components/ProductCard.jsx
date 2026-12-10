@@ -7,9 +7,9 @@ import { ProductImage } from "./ProductImage.jsx";
 import { RatingBadge } from "./Rating.jsx";
 import { StockText } from "./StockText.jsx";
 
-// one product tile: image, wishlist heart, quick add, name, rating and price
-// variant "deal" shows the big discount number used on the offers band
-function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, variant, index = 0, animate = false, eager = false }) {
+// one product tile: the drawing on its plate, the verdict, price and an always visible add button
+// (nothing is hidden behind hover, so touch screens get the same controls)
+function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index = 0, animate = false, eager = false }) {
   const outOfStock = product.stock === 0;
   const [added, setAdded] = useState(false);
   const [popped, setPopped] = useState(false);
@@ -35,16 +35,10 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, variant
     <article className={classes.join(" ")} style={{ "--i": index }}>
       <div className="product-media">
         <Link className="product-image-button" to={url} tabIndex={-1} aria-hidden="true">
-          <ProductImage src={product.image} alt={product.name} eager={eager} />
+          <ProductImage src={product.image} alt="" eager={eager} />
         </Link>
         {outOfStock && <span className="badge badge-sold">Sold out</span>}
-        {!outOfStock && product.discount > 0 && variant !== "deal" && <span className="badge badge-sale">{getDealLabel(product)}</span>}
-        {variant === "deal" && product.discount > 0 && !outOfStock && (
-          <span className="deal-off" aria-hidden="true">
-            &minus;{product.discount}
-            <small>%</small>
-          </span>
-        )}
+        {!outOfStock && product.discount > 0 && <span className="badge badge-sale">{getDealLabel(product)}</span>}
         <button
           type="button"
           className={"wishlist-btn" + (inWishlist ? " active" : "") + (inWishlist && popped ? " pop" : "")}
@@ -58,26 +52,30 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, variant
         >
           <Icon name="heart" />
         </button>
-        <button
-          type="button"
-          className={"quick-add" + (added ? " added" : "")}
-          onClick={handleAdd}
-          disabled={outOfStock}
-          aria-label={outOfStock ? product.name + " is out of stock" : "Add " + product.name + " to cart"}
-        >
-          {!outOfStock && <Icon name={added ? "check" : "plus"} />}
-          <span className="quick-add-label">{outOfStock ? "Out of stock" : added ? "Added" : "Add to bag"}</span>
-        </button>
       </div>
       <div className="product-info">
-        <div className="product-meta">
-          <span className="product-category">{product.category}</span>
-          <RatingBadge rating={product.rating} />
-        </div>
+        <p className="product-category">{product.category}</p>
         <h3 className="product-name">
           <Link to={url}>{product.name}</Link>
         </h3>
-        <PriceDisplay product={product} />
+        {product.verdict && <p className="product-verdict">{product.verdict}</p>}
+        <div className="product-foot">
+          <div className="product-foot-text">
+            <PriceDisplay product={product} />
+            <RatingBadge rating={product.rating} />
+          </div>
+          <button
+            type="button"
+            className={"quick-add" + (added ? " added" : "")}
+            onClick={handleAdd}
+            disabled={outOfStock}
+            // the spoken name starts with the visible word, so voice control users can say what they see
+            aria-label={outOfStock ? "Sold out: " + product.name : (added ? "Added " : "Add ") + product.name + " to your bag"}
+          >
+            <Icon name={outOfStock ? "close" : added ? "check" : "plus"} />
+            <span className="quick-add-label">{outOfStock ? "Sold out" : added ? "Added" : "Add"}</span>
+          </button>
+        </div>
         <StockText product={product} onlyWhenLow />
       </div>
     </article>

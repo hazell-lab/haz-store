@@ -99,7 +99,6 @@ export default function OrdersPage() {
       <div className="container">
         <header className="section-header section-header-split">
           <div>
-            <p className="kicker">Your orders</p>
             <h1 className="section-title" id="ordersTitle">
               Demo orders
             </h1>

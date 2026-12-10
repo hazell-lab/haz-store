@@ -1,8 +1,7 @@
 import { Suspense, useEffect, useRef } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
-import { useReveal } from "../hooks/useReveal.js";
 import { CartDrawer } from "./CartDrawer.jsx";
 import { Footer } from "./Footer.jsx";
 import { Header } from "./Header.jsx";
@@ -54,11 +53,9 @@ function useRouteFocus() {
 
 export function Layout() {
   const location = useLocation();
-  const { status } = useCatalog();
   const { panel, closePanel } = useUI();
 
   useRouteFocus();
-  useReveal(location.pathname + "|" + status);
 
   // a page change closes any open panel
   useEffect(() => {
@@ -72,18 +69,14 @@ export function Layout() {
         Skip to content
       </a>
       <div className="announce" role="region" aria-label="Store announcements">
+        {/* the one store-wide note: everything here is sample content */}
         <p className="container announce-inner">
           <span>
-            Free delivery<span className="announce-long"> on orders</span> over RM300
+            A demo store<span className="announce-long">: the products are fictional and nothing is charged or shipped</span>
           </span>
-          <span className="announce-sep" aria-hidden="true">
-            /
-          </span>
-          <span>14-day returns</span>
-          <span className="announce-sep hide-sm" aria-hidden="true">
-            /
-          </span>
-          <span className="hide-sm">1-year warranty on everything</span>
+          <Link to="/#story" className="announce-link">
+            How it works
+          </Link>
         </p>
       </div>
       <Header />

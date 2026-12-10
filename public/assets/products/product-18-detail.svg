@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="460 520 280 260" width="1200" height="1114"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <ellipse cx="600" cy="900" rx="260" ry="30" fill="#1B2130" opacity="0.22" filter="url(#blur)"/>
+    <!-- type g plug pins (malaysia) on the back, seen over the top -->
+    <rect x="640" y="300" width="30" height="120" rx="4" fill="#AEB4BA"/>
+    <rect x="560" y="360" width="20" height="90" rx="4" fill="#AEB4BA"/>
+    <rect x="720" y="360" width="20" height="90" rx="4" fill="#AEB4BA"/>
+    <!-- cube: top, right side, front -->
+    <path d="M400 470 L 470 410 L 870 410 L 800 470 Z" fill="#FBFBF8"/>
+    <path d="M800 470 L 870 410 L 870 800 L 800 860 Z" fill="#CDD0CC"/>
+    <rect x="400" y="470" width="400" height="390" rx="18" fill="#F0F0EC"/>
+    <path d="M418 470 L 782 470" stroke="#ffffff" stroke-width="4"/>
+    <!-- ports: two usb-c and one usb-a -->
+    <rect x="530" y="560" width="140" height="34" rx="17" fill="#1B2130"/>
+    <rect x="556" y="572" width="88" height="10" rx="5" fill="#59616E"/>
+    <rect x="530" y="630" width="140" height="34" rx="17" fill="#1B2130"/>
+    <rect x="556" y="642" width="88" height="10" rx="5" fill="#59616E"/>
+    <rect x="520" y="700" width="160" height="44" rx="4" fill="#1B2130"/>
+    <rect x="534" y="710" width="132" height="12" rx="2" fill="#7D8592"/>
+    <circle cx="600" cy="800" r="6" fill="#7CC58B"/></svg>

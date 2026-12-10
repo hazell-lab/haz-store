@@ -33,6 +33,9 @@ export function IconSprite() {
         <symbol id="i-arrow" viewBox="0 0 24 24">
           <path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5" />
         </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
+        </symbol>
         <symbol id="i-check" viewBox="0 0 24 24">
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </symbol>

@@ -13,7 +13,8 @@ function getProductPath(product) {
 }
 
 // title, description and link preview data for one product
-// product.image is a path that already includes the base path (/haz-store/assets/...)
+// product.shareImage is a png path that already includes the base path (/haz-store/assets/...)
+// (link previews do not show svg, so the drawing itself is not used here)
 export function getProductMeta(product, siteUrl) {
   const salePrice = getSalePrice(product);
   const priceText = formatPrice(salePrice);
@@ -23,8 +24,8 @@ export function getProductMeta(product, siteUrl) {
     description: product.description,
     previewDescription: priceText + dealText + ". " + product.description,
     url: siteUrl + getProductPath(product),
-    image: new URL(product.image, siteUrl + "/").href,
-    imageAlt: product.name,
+    image: new URL(product.shareImage || product.image, siteUrl + "/").href,
+    imageAlt: product.imageAlt || product.name,
   };
 }
 
@@ -86,9 +87,8 @@ export function renderProductHtml(html, product, siteUrl) {
   page = setMetaContent(page, "og:url", meta.url);
   page = setMetaContent(page, "og:image", meta.image);
   page = setMetaContent(page, "og:image:alt", meta.imageAlt);
-  page = setMetaContent(page, "twitter:card", "summary");
-  // the site image is 1200x630, product photos are square
-  page = page.replace(/\s*<meta\s+property="og:image:(?:width|height)"\s+content="[^"]*"\s*\/?>/g, "");
+  // product share images are 1200x630 like the site image, so the size tags stay
+  page = setMetaContent(page, "twitter:card", "summary_large_image");
   const extraTags =
     '<link rel="canonical" href="' +
     escapeAttribute(meta.url) +

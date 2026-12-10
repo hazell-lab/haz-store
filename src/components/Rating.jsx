@@ -1,25 +1,31 @@
 import { Icon } from "./Icon.jsx";
 
+// ratings are sample data: there are no customer reviews behind them, and the labels say so
+
 // compact rating for product cards
 export function RatingBadge({ rating }) {
   return (
-    <span className="rating" aria-label={"Rated " + rating.toFixed(1) + " out of 5"}>
+    <span
+      className="rating"
+      aria-label={"Sample rating " + rating.toFixed(1) + " out of 5"}
+      title="Sample rating, not from customer reviews"
+    >
       <Icon name="star" className="icon-fill" />
       {rating.toFixed(1)}
     </span>
   );
 }
 
-// five stars with the number next to them
-export function RatingStars({ rating }) {
+// one star and the number, with a plain note on where it comes from
+// (five stars for a 4.7 suggested a precision the data does not have)
+export function RatingNote({ rating }) {
   return (
-    <div className="rating">
-      <span className="rating-stars" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Icon key={star} name="star" className={rating >= star - 0.5 ? "icon-fill" : "icon-fill is-empty"} />
-        ))}
+    <p className="rating rating-note">
+      <Icon name="star" className="icon-fill" />
+      <span>
+        <strong>{rating.toFixed(1)}</strong> sample rating
+        <span className="rating-note-source">, not from customer reviews</span>
       </span>
-      <span className="rating-number">{rating.toFixed(1)} rating</span>
-    </div>
+    </p>
   );
 }

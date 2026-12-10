@@ -18,9 +18,9 @@ export default [
       "no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
-  // tests and config files also run in node
+  // tests, config files and build scripts also run in node
   {
-    files: ["**/*.test.{js,jsx}", "src/test/**", "e2e/**", "*.config.js"],
+    files: ["**/*.test.{js,jsx}", "src/test/**", "e2e/**", "*.config.js", "scripts/**/*.mjs"],
     languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
   },
 ];

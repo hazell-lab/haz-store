@@ -8,7 +8,7 @@ const savedCart = () => JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart
 describe("bag", () => {
   it("adds from a product card, updates the header count and saves to storage", async () => {
     const { user } = renderApp("/shop");
-    await user.click(await screen.findByRole("button", { name: "Add Nova Wireless Headphones to cart" }));
+    await user.click(await screen.findByRole("button", { name: "Add Nova Wireless Headphones to your bag" }));
     expect(screen.getByTestId("bag-count")).toHaveTextContent("1");
     expect(savedCart()).toEqual([{ id: 1, quantity: 1 }]);
     expect(screen.getByText("Nova Wireless Headphones added to your bag")).toBeInTheDocument();
@@ -80,5 +80,22 @@ describe("wishlist", () => {
     expect(await screen.findByRole("heading", { level: 1, name: /wishlist/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Remove Nova Buds Pro from wishlist" }));
     expect(screen.getByText("Nothing saved yet.")).toBeInTheDocument();
+  });
+});
+
+describe("undo in the bag", () => {
+  it("puts a cleared bag back with undo, and toasts can be dismissed", async () => {
+    window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify([{ id: 3, quantity: 2 }]));
+    const { user } = renderApp("/cart");
+    await screen.findByRole("heading", { level: 1, name: /your bag/i });
+    await user.click(screen.getByRole("button", { name: "Clear bag" }));
+    expect(savedCart()).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(savedCart()).toEqual([{ id: 3, quantity: 2 }]);
+
+    await user.click(screen.getByRole("button", { name: /^remove .* from your bag$/i }));
+    expect(screen.getByText(/removed from your bag/)).toBeInTheDocument();
+    await user.click(screen.getAllByRole("button", { name: "Dismiss message" })[0]);
+    expect(screen.queryByRole("button", { name: "Undo" })).not.toBeInTheDocument();
   });
 });

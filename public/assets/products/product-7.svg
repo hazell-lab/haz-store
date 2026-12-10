@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="back" x1="0.7499999999999999" y1="0.06698729810778065" x2="0.2500000000000001" y2="0.9330127018922194"><stop offset="0" stop-color="#3B414C" stop-opacity="1"/><stop offset="1" stop-color="#1F232A" stop-opacity="1"/></linearGradient><linearGradient id="wall" x1="0.6710100716628343" y1="0.030153689607045786" x2="0.32898992833716567" y2="0.9698463103929542"><stop offset="0" stop-color="#2340D9" stop-opacity="1"/><stop offset="1" stop-color="#8EA2FF" stop-opacity="1"/></linearGradient></defs>
+    <ellipse cx="600" cy="940" rx="360" ry="26" fill="#1B2130" opacity="0.2" filter="url(#blur)"/>
+    <!-- back -->
+    <rect x="354" y="284" width="312" height="632" rx="58" fill="#9EA5AE"/>
+    <rect x="360" y="290" width="300" height="620" rx="52" fill="url(#back)"/>
+    <rect x="400" y="330" width="110" height="180" rx="30" fill="#2A2F37" /><circle cx="455" cy="378" r="26" fill="#11151E"/><circle cx="455" cy="378" r="16.12" fill="#1E2A3E"/><circle cx="448.5" cy="371.5" r="4.68" fill="#ffffff" opacity="0.5"/><circle cx="455" cy="450" r="26" fill="#11151E"/><circle cx="455" cy="450" r="16.12" fill="#1E2A3E"/><circle cx="448.5" cy="443.5" r="4.68" fill="#ffffff" opacity="0.5"/><circle cx="490" cy="490" r="7" fill="#F4E9C8"/>
+    <!-- front -->
+    <rect x="594" y="284" width="312" height="632" rx="58" fill="#9EA5AE"/>
+    <rect x="600" y="290" width="300" height="620" rx="52" fill="#0E1118"/>
+    <rect x="612" y="302" width="276" height="596" rx="40" fill="url(#wall)"/>
+    <circle cx="750" cy="328" r="11" fill="#0E1118"/>
+    <rect x="700" y="876" width="100" height="6" rx="3" fill="#ffffff" opacity="0.7"/>
+    <!-- side buttons -->
+    <rect x="906" y="440" width="6" height="70" rx="3" fill="#9EA5AE"/>
+    <rect x="906" y="530" width="6" height="110" rx="3" fill="#9EA5AE"/></svg>

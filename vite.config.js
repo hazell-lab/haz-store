@@ -69,7 +69,11 @@ function prerenderProducts() {
       const dir = join(options.dir, "product");
       mkdirSync(dir, { recursive: true });
       for (const product of readProducts()) {
-        const page = renderProductHtml(html, { ...product, image: withBasePath(product.image) }, SITE_URL);
+        const page = renderProductHtml(
+          html,
+          { ...product, image: withBasePath(product.image), shareImage: withBasePath(product.shareImage || product.image) },
+          SITE_URL,
+        );
         writeFileSync(join(dir, product.id + ".html"), page);
       }
     },
@@ -93,7 +97,7 @@ function prerenderRoutes() {
 }
 
 // preload the latin interface and heading fonts so text does not reflow when they arrive late
-const PRELOAD_FONTS = [/inter-tight-latin-wght-normal.*\.woff2$/];
+const PRELOAD_FONTS = [/schibsted-grotesk-latin-wght-normal.*\.woff2$/];
 
 function preloadFont() {
   return {

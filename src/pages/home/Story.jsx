@@ -1,40 +1,44 @@
-import { FREE_SHIPPING_LIMIT } from "../../config.js";
-import { getStoreStats } from "../../utils/catalog.js";
+import { Icon } from "../../components/Icon.jsx";
 
-// brand story: one serif statement, the numbers behind it, and an honest note
-// every number comes from the product data or the store rules, nothing is made up
-export function Story({ products, categories, ready }) {
-  const stats = ready ? getStoreStats(products, categories) : null;
-  const items = stats
-    ? [
-        { value: String(stats.productCount), label: "Products in the range, each one chosen on purpose" },
-        { value: String(stats.categoryCount), label: "Departments, from laptops to cables" },
-        { value: stats.averageRating.toFixed(1), label: "Average product rating across the store" },
-        { value: "RM" + FREE_SHIPPING_LIMIT, label: "Spend for free delivery anywhere in Malaysia" },
-      ]
-    : [];
+// how the store works, said plainly: what is real here and what is sample content
+const POINTS = [
+  {
+    icon: "eye",
+    title: "The products are fictional",
+    text: "Every product, brand and price is made up for this portfolio project. The drawings are original, so nothing borrows a real brand's photos.",
+  },
+  {
+    icon: "star",
+    title: "The reviews are illustrative",
+    text: "Each long test is written to show how a year-long review could read. Nobody has used these products, and ratings are sample numbers, not customer reviews.",
+  },
+  {
+    icon: "card",
+    title: "Nothing is charged or shipped",
+    text: "The bag, checkout and order history work, but they only save to this browser. No payment details are asked for.",
+  },
+];
 
+export function Story() {
   return (
     <section className="section story" id="story" aria-labelledby="storyTitle">
       <div className="container story-inner">
-        <p className="kicker reveal">Our story</p>
-        <h2 className="story-statement reveal" id="storyTitle">
-          We stock fewer things, explain them plainly and price them fairly, <em>so choosing technology feels less like homework.</em>
+        <h2 className="section-title story-title" id="storyTitle">
+          How the long test works
         </h2>
-        {items.length > 0 && (
-          <dl className="story-stats">
-            {items.map((item) => (
-              <div className="story-stat reveal" key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <p className="story-note reveal">
-          Haz Store is a fictional shop made for a front-end portfolio project. Products, prices and stock are sample data, and no real
-          orders, payments or deliveries take place.
+        <p className="prose story-lead">
+          Most product pages tell you how something feels on day one. Haz Store is built around the questions that come later: does the
+          battery still last, does the keyboard still feel right, would you buy it again.
         </p>
+        <ul className="story-points">
+          {POINTS.map((point) => (
+            <li key={point.title}>
+              <Icon name={point.icon} />
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -54,7 +54,7 @@ function CartContent() {
         <ShipProgress totals={totals} live />
         <CartTotals totals={totals} />
         <Link to="/checkout" className="btn btn-primary btn-full btn-large">
-          Go to checkout <Icon name="arrow" />
+          Go to checkout
         </Link>
         <ul className="summary-notes">
           <li>
@@ -78,7 +78,6 @@ export default function CartPage() {
       <div className="container">
         <header className="section-header section-header-split">
           <div>
-            <p className="kicker">Bag</p>
             <h1 className="section-title" id="cartPageTitle">
               Your bag{totals.itemCount > 0 ? " (" + totals.itemCount + ")" : ""}
             </h1>

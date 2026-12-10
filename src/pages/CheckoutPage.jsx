@@ -95,7 +95,6 @@ function OrderSuccess({ order }) {
       <span className="order-success-icon" aria-hidden="true">
         <Icon name="check" />
       </span>
-      <p className="kicker">Demo order confirmed</p>
       <h2>Thank you, {order.name}.</h2>
       <p>
         Your demo order {order.number} ({formatPrice(order.total)}, {order.payment}) was recorded in this browser only. No payment was taken
@@ -194,6 +193,8 @@ function CheckoutContent() {
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState(readLastOrder);
+  // on phones and tablets the summary starts folded so the form comes first
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const mounted = useRef(true);
 
   // save the order while the page is open, forget it when the page is left
@@ -234,7 +235,7 @@ function CheckoutContent() {
       return;
     }
     if (lines.length === 0) {
-      showToast("Your cart is empty");
+      showToast("Your bag is empty");
       return;
     }
     const nextErrors = validateCheckout(values);
@@ -243,7 +244,8 @@ function CheckoutContent() {
     if (firstError) {
       // every field id matches its name
       document.getElementById(firstError)?.focus();
-      showToast("Please fix the errors in the form");
+      const count = CHECKOUT_FIELDS.filter((name) => nextErrors[name]).length;
+      showToast(count === 1 ? "One field needs a fix" : count + " fields need a fix");
       return;
     }
 
@@ -360,7 +362,6 @@ function CheckoutContent() {
                 </span>
               </label>
             ))}
-            <p className="form-note payment-note">Demo only: no card or bank details are asked for, and no payment is taken.</p>
           </fieldset>
 
           <button
@@ -378,44 +379,61 @@ function CheckoutContent() {
               </>
             )}
           </button>
-          <p className="form-note">By placing this demo order you agree that nothing will actually be charged or shipped.</p>
         </form>
 
         <aside className="order-summary" aria-labelledby="summaryTitle">
-          <h2 className="form-title" id="summaryTitle">
-            Order summary
-          </h2>
-          <ul className="summary-list">
-            {lines.map((line) => (
-              <li className="summary-item" key={line.id}>
-                <div className="summary-thumb">
-                  <ProductImage src={line.product.image} alt="" />
-                  <span className="summary-qty" aria-hidden="true">
-                    {line.quantity}
+          <div className="summary-head">
+            <h2 className="form-title" id="summaryTitle">
+              Order summary
+            </h2>
+            <button
+              type="button"
+              className="summary-toggle"
+              aria-expanded={summaryOpen}
+              aria-controls="summaryBody"
+              onClick={() => setSummaryOpen((open) => !open)}
+            >
+              <span>
+                <span className="summary-toggle-verb">{summaryOpen ? "Hide" : "Show"} </span>
+                {totals.itemCount} {totals.itemCount === 1 ? "item" : "items"}
+              </span>
+              <span className="summary-toggle-total">{formatPrice(totals.total)}</span>
+              <Icon name="chevron" />
+            </button>
+          </div>
+          <div className={"summary-body" + (summaryOpen ? " is-open" : "")} id="summaryBody">
+            <ul className="summary-list">
+              {lines.map((line) => (
+                <li className="summary-item" key={line.id}>
+                  <div className="summary-thumb">
+                    <ProductImage src={line.product.image} alt="" />
+                    <span className="summary-qty" aria-hidden="true">
+                      {line.quantity}
+                    </span>
+                  </div>
+                  <span className="summary-name">
+                    {line.product.name} × {line.quantity}
+                    <span className="summary-unit">{formatPrice(line.unitPrice)} each</span>
                   </span>
-                </div>
-                <span className="summary-name">
-                  {line.product.name} × {line.quantity}
-                  <span className="summary-unit">{formatPrice(line.unitPrice)} each</span>
-                </span>
-                <span className="price">{formatPrice(line.lineTotal)}</span>
+                  <span className="price">{formatPrice(line.lineTotal)}</span>
+                </li>
+              ))}
+            </ul>
+            <ShipProgress totals={totals} />
+            <PromoCode promo={promo} onApply={setPromo} onRemove={() => setPromo(null)} disabled={submitting} />
+            <CartTotals totals={totals} />
+            <Link to="/cart" className="btn-link btn-link-muted summary-edit">
+              Edit bag
+            </Link>
+            <ul className="summary-notes">
+              <li>
+                <Icon name="return" /> Returns within 14 days
               </li>
-            ))}
-          </ul>
-          <ShipProgress totals={totals} />
-          <PromoCode promo={promo} onApply={setPromo} onRemove={() => setPromo(null)} disabled={submitting} />
-          <CartTotals totals={totals} />
-          <Link to="/cart" className="btn-link btn-link-muted summary-edit">
-            Edit bag
-          </Link>
-          <ul className="summary-notes">
-            <li>
-              <Icon name="return" /> Returns within 14 days
-            </li>
-            <li>
-              <Icon name="shield" /> 1-year warranty included
-            </li>
-          </ul>
+              <li>
+                <Icon name="shield" /> 1-year warranty included
+              </li>
+            </ul>
+          </div>
         </aside>
       </div>
     </>
@@ -429,18 +447,14 @@ export default function CheckoutPage() {
     <section className="section section-alt checkout-section page-section" aria-labelledby="checkoutTitle">
       <div className="container">
         <header className="section-header section-header-split">
-          <div>
-            <p className="kicker">Checkout</p>
-            <h1 className="section-title" id="checkoutTitle">
-              Almost yours.
-            </h1>
-          </div>
-          <p className="section-subtitle">This is a demo checkout. No real payment is made.</p>
+          <h1 className="section-title" id="checkoutTitle">
+            Almost yours.
+          </h1>
+          <p className="demo-banner" role="note">
+            <strong>This checkout is a demo.</strong> No card or bank details are asked for, no payment is taken, and the order is only
+            saved in this browser.
+          </p>
         </header>
-        <p className="demo-banner" role="note">
-          <strong>Demo checkout.</strong> Haz Store is a portfolio project: orders are not sent anywhere, no payment is taken and nothing is
-          shipped.
-        </p>
         <CatalogGate skeletons={2}>
           <CheckoutContent />
         </CatalogGate>

@@ -18,79 +18,92 @@
     background: var(--paper-2);
 }
 
-/* small uppercase label above a heading */
+/* a short sentence-case label, used only where it names what follows */
 .kicker {
-    display: inline-flex;
-    align-items: center;
     justify-self: start;
-    gap: 10px;
-    font-size: var(--fs-label);
+    font-size: var(--fs-sm);
     font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-}
-
-.kicker::before {
-    content: "";
-    width: 22px;
-    height: 1px;
-    background: currentColor;
+    line-height: 1.3;
+    color: var(--ink-3);
 }
 
 .section-header {
     display: grid;
-    gap: var(--space-4);
-    margin-bottom: clamp(32px, 1.5rem + 2.5vw, 72px);
+    gap: var(--space-3);
+    margin-bottom: clamp(28px, 1.25rem + 2vw, 56px);
     max-width: 760px;
 }
 
 .section-header-split {
     max-width: none;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
     align-items: end;
     column-gap: var(--space-7);
 }
 
 .section-header-split > div {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
 }
 
-/* headings: light weight, tight leading and tracking */
+/* headings: one colour, firm weight, tight but readable */
 .section-title,
 .page-title {
     font-family: var(--font-display);
-    font-weight: 300;
+    font-weight: 700;
     font-size: var(--fs-h2);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
     text-wrap: balance;
-}
-
-.section-title em,
-.page-title em,
-.hero-title em,
-.story-statement em,
-.editorial-title em,
-.footer-statement em {
-    /* the second half of a heading is set in a softer grey, not italic */
-    font-style: normal;
-    color: var(--ink-3);
 }
 
 .section-title-small {
     font-size: var(--fs-h3);
+    letter-spacing: -0.015em;
 }
 
 .section-subtitle {
-    color: var(--ink-2);
+    color: var(--ink-3);
     font-size: var(--fs-body);
-    line-height: 1.65;
-    max-width: 46ch;
+    line-height: 1.6;
+    max-width: 48ch;
+}
+
+/* writing you read rather than scan: verdicts, notes, the story */
+.prose {
+    font-family: var(--font-read);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: var(--measure);
+}
+
+/* the marker: a full highlighter stroke behind a verdict. the text switches to inkwell,
+   so it stays readable in both themes */
+.marker {
+    background: var(--highlight);
+    color: var(--on-highlight);
+    padding: 0.04em 0.22em;
+    border-radius: 3px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .price {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums proportional-nums;
+}
+
+/* small print that says where content comes from (sample data, demo copy) */
+.source-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: var(--fs-label);
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+.source-note .icon {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
 }

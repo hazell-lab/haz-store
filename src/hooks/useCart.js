@@ -16,6 +16,9 @@ export function useCart() {
   const lines = useMemo(() => getCartLines(cart, products), [cart, products]);
   const totals = useMemo(() => getCartTotals(lines), [lines]);
 
+  // toast action that puts the bag back the way it was
+  const undo = useCallback((previous) => ({ label: "Undo", onClick: () => setCart(previous) }), [setCart]);
+
   // returns true when the product was added
   const add = useCallback(
     (id, quantity = 1) => {
@@ -69,19 +72,20 @@ export function useCart() {
       }
       setCart(result.cart);
       if (result.removed) {
-        showToast("Product removed from cart");
+        showToast(product.name + " removed from your bag", undo(cart));
       }
       return true;
     },
-    [products, cart, setCart, showToast],
+    [products, cart, setCart, showToast, undo],
   );
 
   const remove = useCallback(
     (id) => {
+      const product = getProductById(products, id);
       setCart(removeFromCart(cart, id));
-      showToast("Product removed from cart");
+      showToast((product ? product.name : "Product") + " removed from your bag", undo(cart));
     },
-    [cart, setCart, showToast],
+    [products, cart, setCart, showToast, undo],
   );
 
   // quiet clears the bag without a toast (used after the demo order)
@@ -89,10 +93,10 @@ export function useCart() {
     ({ quiet = false } = {}) => {
       setCart([]);
       if (!quiet) {
-        showToast("Cart cleared");
+        showToast("Your bag is empty", undo(cart));
       }
     },
-    [setCart, showToast],
+    [cart, setCart, showToast, undo],
   );
 
   const getQuantity = useCallback(

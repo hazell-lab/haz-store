@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { formatPrice, pad } from "../utils/format.js";
+import { formatPrice } from "../utils/format.js";
 import { getSalePrice } from "../utils/pricing.js";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
@@ -8,7 +8,6 @@ import { ProductImage } from "./ProductImage.jsx";
 // hero product picker state, shared by the tabs (in the hero text) and the stage
 export function useSpotlight(products) {
   const [index, setIndex] = useState(0);
-  const [animate, setAnimate] = useState(false);
   const tabRefs = useRef([]);
 
   function select(next, moveFocus) {
@@ -16,13 +15,12 @@ export function useSpotlight(products) {
       return;
     }
     setIndex(next);
-    setAnimate(true);
     if (moveFocus) {
       tabRefs.current[next]?.focus();
     }
   }
 
-  return { products, index, animate, select, tabRefs, product: products[index] };
+  return { products, index, select, tabRefs, product: products[index] };
 }
 
 // arrow keys move between tabs (aria tabs pattern)
@@ -59,7 +57,9 @@ export function SpotlightTabs({ spotlight }) {
             tabIndex={selected ? 0 : -1}
             onClick={() => select(itemIndex, false)}
           >
-            <span className="spotlight-num">{pad(itemIndex + 1)}</span>
+            <span className="spotlight-thumb" aria-hidden="true">
+              <img src={item.image} alt="" decoding="async" />
+            </span>
             <span className="spotlight-name">{item.name}</span>
             <span className="spotlight-price">{formatPrice(getSalePrice(item))}</span>
           </button>
@@ -69,31 +69,42 @@ export function SpotlightTabs({ spotlight }) {
   );
 }
 
-// the selected product, large
+// the selected product on its plate, with its callouts drawing in one after another
 export function SpotlightStage({ spotlight }) {
-  const { product, index, animate } = spotlight;
+  const { product, index } = spotlight;
   if (!product) {
     return null;
   }
   return (
     <div className="hero-stage" role="tabpanel" id="spotlightPanel" aria-labelledby={"spotlightTab" + index}>
       <figure className="hero-figure">
-        <div className={"stage-plate" + (animate ? " is-entering" : "")} key={product.id}>
-          <div className="stage-meta" aria-hidden="true">
-            <span className="stage-index">{pad(index + 1)}</span>
-            <span>{product.category}</span>
-          </div>
-          <ProductImage src={product.image} alt={product.name} eager />
+        <div className="stage-plate" key={product.id}>
+          <ProductImage src={product.image} alt={product.imageAlt} eager />
+          {product.callouts.length > 0 && (
+            <ul className="callouts" aria-label="Labelled features">
+              {product.callouts.map((callout, calloutIndex) => (
+                <li
+                  key={callout.label}
+                  className={"callout" + (callout.x >= 55 ? " is-left" : "")}
+                  style={{ "--x": callout.x + "%", "--y": callout.y + "%", "--n": calloutIndex }}
+                >
+                  <span className="callout-label">{callout.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <figcaption className="stage-caption">
-          <div>
-            <p className="stage-name">{product.name}</p>
-            <p className="stage-desc">{product.description}</p>
-          </div>
+          <p className="stage-name">{product.name}</p>
+          {product.verdict && (
+            <p className="stage-verdict">
+              <span className="marker">{product.verdict}</span>
+            </p>
+          )}
           <div className="stage-buy">
             <PriceDisplay product={product} />
             <Link className="btn btn-outline btn-small" to={"/product/" + product.id}>
-              View product
+              Read the long test
             </Link>
           </div>
         </figcaption>
@@ -109,7 +120,7 @@ export function SpotlightTabsPlaceholder({ count }) {
     <div className="spotlight-tabs is-placeholder" aria-hidden="true">
       {Array.from({ length: count }, (_, itemIndex) => (
         <div className="spotlight-tab" key={itemIndex}>
-          <span className="spotlight-num">{pad(itemIndex + 1)}</span>
+          <span className="spotlight-thumb" />
           <span className="spotlight-name">&nbsp;</span>
           <span className="spotlight-price">&nbsp;</span>
         </div>
@@ -124,14 +135,8 @@ export function SpotlightStagePlaceholder() {
       <figure className="hero-figure">
         <div className="stage-plate" />
         <figcaption className="stage-caption">
-          <div>
-            <p className="stage-name">&nbsp;</p>
-            <p className="stage-desc">
-              &nbsp;
-              <br />
-              &nbsp;
-            </p>
-          </div>
+          <p className="stage-name">&nbsp;</p>
+          <p className="stage-verdict">&nbsp;</p>
         </figcaption>
       </figure>
     </div>

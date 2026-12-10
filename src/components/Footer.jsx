@@ -1,59 +1,26 @@
 import { Link } from "react-router-dom";
-import { FREE_SHIPPING_LIMIT, SHIPPING_FEE } from "../config.js";
-import { Icon } from "./Icon.jsx";
+import { DEPARTMENTS, FREE_SHIPPING_LIMIT, SHIPPING_FEE, departmentUrl } from "../config.js";
 import { Logo } from "./Header.jsx";
 
-// store promises shown on every page, all of them true for the demo store
-const SERVICES = [
-  { icon: "truck", title: "Free delivery", text: "On orders RM" + FREE_SHIPPING_LIMIT + " and above" },
-  { icon: "return", title: "14-day returns", text: "Changed your mind? Send it back" },
-  { icon: "shield", title: "1-year warranty", text: "On everything we sell" },
-  { icon: "card", title: "Demo checkout", text: "No payment is ever taken" },
-];
-
-const DEPARTMENTS = [
+const SHOP_LINKS = [
   { to: "/shop", label: "Shop all" },
-  { to: "/shop?category=Headphones", label: "Audio" },
-  { to: "/shop?category=Laptops", label: "Computing" },
-  { to: "/shop?category=Smartphones,Smartwatches", label: "Phones & watches" },
-  { to: "/shop?category=Keyboards,Mice,Accessories", label: "Desk" },
+  ...DEPARTMENTS.map((department) => ({ to: departmentUrl(department), label: department.name })),
 ];
 
 export function Footer() {
   return (
     <footer className="footer">
-      <ul className="footer-service container" aria-label="Store promises">
-        {SERVICES.map((item) => (
-          <li key={item.title}>
-            <Icon name={item.icon} />
-            <span>
-              <strong>{item.title}</strong>
-              {item.text}
-            </span>
-          </li>
-        ))}
-      </ul>
-
       <div className="container">
-        <div className="footer-top">
-          <p className="footer-statement">
-            Fewer things, <em>chosen better.</em>
-          </p>
-          <Link to="/shop" className="btn btn-invert">
-            Shop the collection <Icon name="arrow" />
-          </Link>
-        </div>
-
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo className="logo logo-footer" />
-            <p>A small, edited range of laptops, phones, audio and desk essentials, priced in ringgit and explained plainly.</p>
+            <p className="footer-statement">Twenty products, each one written up as if we had lived with it for a year.</p>
           </div>
 
           <nav className="footer-col" aria-labelledby="footerShop">
             <h2 id="footerShop">Shop</h2>
             <ul>
-              {DEPARTMENTS.map((link) => (
+              {SHOP_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to}>{link.label}</Link>
                 </li>
@@ -96,7 +63,7 @@ export function Footer() {
 
         <div className="footer-bottom">
           <p>&copy; 2026 Haz Store. A fictional store built by Muhamad Hazim Aqil as a front-end portfolio project.</p>
-          <p className="footer-meta">Prices in Malaysian ringgit (RM). Demo shop: no real orders, payments or deliveries.</p>
+          <p>Products, specifications, ratings and reviews are sample content. Drawings are original. Prices in Malaysian ringgit (RM).</p>
         </div>
       </div>
     </footer>

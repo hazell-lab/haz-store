@@ -2,16 +2,24 @@ import { useRef, useState } from "react";
 import { Icon } from "./Icon.jsx";
 import { ProductImage } from "./ProductImage.jsx";
 
-// product photo with click or tap to zoom, the zoom follows the pointer
-// (the catalog has one photo per product, so there are no thumbnails to switch between)
+// the product drawing on its plate, with labelled callouts, a close-up view and click or tap to zoom.
+// callouts only show on the full view; zooming hides them so nothing covers the detail
 export function ProductGallery({ product }) {
+  const views = [
+    { src: product.image, alt: product.imageAlt, kind: "full" },
+    ...product.gallery.map((item) => ({ ...item, kind: "detail" })),
+  ];
+  const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const [labels, setLabels] = useState(true);
   const frameRef = useRef(null);
+  const view = views[index];
+  const callouts = view.kind === "full" && labels && !zoomed ? product.callouts : [];
 
   function moveZoom(event) {
     const frame = frameRef.current;
     if (!frame) return;
-    // keyboard clicks have no pointer position, so zoom into the center
+    // keyboard clicks have no pointer position, so zoom into the centre
     if (!event || event.detail === 0 || event.clientX === undefined) {
       frame.style.setProperty("--zx", "50%");
       frame.style.setProperty("--zy", "50%");
@@ -24,29 +32,75 @@ export function ProductGallery({ product }) {
     frame.style.setProperty("--zy", y * 100 + "%");
   }
 
+  function showView(next) {
+    setIndex(next);
+    setZoomed(false);
+  }
+
   return (
-    <div className="modal-gallery pdp-gallery">
-      <button
-        ref={frameRef}
-        type="button"
-        className={"zoom-frame" + (zoomed ? " is-zoomed" : "")}
-        aria-pressed={zoomed}
-        onClick={(event) => {
-          if (!zoomed) moveZoom(event);
-          setZoomed(!zoomed);
-        }}
-        onPointerMove={(event) => zoomed && moveZoom(event)}
-        onPointerLeave={(event) => event.pointerType === "mouse" && setZoomed(false)}
-      >
-        {/* the button text names the photo, so the image itself is not read twice */}
-        <ProductImage src={product.image} alt="" eager />
-        <span className="zoom-hint">
+    <div className="pdp-gallery">
+      <div className={"pdp-plate is-" + view.kind}>
+        <button
+          ref={frameRef}
+          type="button"
+          className={"zoom-frame" + (zoomed ? " is-zoomed" : "")}
+          aria-pressed={zoomed}
+          onClick={(event) => {
+            if (!zoomed) moveZoom(event);
+            setZoomed(!zoomed);
+          }}
+          onPointerMove={(event) => zoomed && moveZoom(event)}
+          onPointerLeave={(event) => event.pointerType === "mouse" && setZoomed(false)}
+        >
+          {/* the button text names the image, so the image itself is not read twice */}
+          <ProductImage key={view.src} src={view.src} alt="" eager={index === 0} />
+          <span className="visually-hidden">Zoom: {view.alt}</span>
+        </button>
+
+        {callouts.length > 0 && (
+          <ul className="callouts" aria-label="Labelled features">
+            {callouts.map((callout) => (
+              <li
+                key={callout.label}
+                className={"callout" + (callout.x >= 55 ? " is-left" : "")}
+                style={{ "--x": callout.x + "%", "--y": callout.y + "%" }}
+              >
+                <span className="callout-label">{callout.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <span className="zoom-hint" aria-hidden="true">
           <Icon name="zoom" />
-          <span className="zoom-hint-desktop">Click to zoom</span>
-          <span className="zoom-hint-touch">Tap to zoom</span>
-          <span className="visually-hidden">, photo of {product.name}</span>
+          {zoomed ? "Click to zoom out" : "Click to zoom"}
         </span>
-      </button>
+      </div>
+
+      <div className="pdp-gallery-bar">
+        {views.length > 1 && (
+          <div className="view-switch" role="group" aria-label="Choose a view">
+            {views.map((item, itemIndex) => (
+              <button
+                key={item.src}
+                type="button"
+                className="view-thumb"
+                aria-pressed={itemIndex === index}
+                aria-label={item.kind === "full" ? "Full view" : "Close-up: " + item.alt}
+                onClick={() => showView(itemIndex)}
+              >
+                <img src={item.src} alt="" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        )}
+        {product.callouts.length > 0 && view.kind === "full" && (
+          <button type="button" className="btn-link btn-link-muted label-toggle" aria-pressed={labels} onClick={() => setLabels(!labels)}>
+            {labels ? "Hide labels" : "Show labels"}
+          </button>
+        )}
+      </div>
+      <p className="source-note">Original drawing of a fictional product, not a photograph.</p>
     </div>
   );
 }

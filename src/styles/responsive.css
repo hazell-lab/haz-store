@@ -109,14 +109,6 @@
         position: static;
         order: -1;
     }
-
-    .related-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .related-grid > :nth-child(4) {
-        display: none;
-    }
 }
 
 @media (max-width: 900px) {
@@ -363,55 +355,6 @@
     .order-meta {
         grid-template-columns: 1fr;
         gap: var(--space-3);
-    }
-
-    .zoom-frame {
-        aspect-ratio: 1 / 1;
-    }
-
-    .pdp-promises {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-    }
-
-    .modal-buy-row .btn-primary {
-        display: none;
-    }
-
-    .modal-buy-row {
-        justify-content: flex-start;
-    }
-
-    .mobile-buy-bar {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 6;
-        display: flex;
-        align-items: center;
-        gap: var(--space-4);
-        padding: 12px var(--gutter) max(12px, env(safe-area-inset-bottom));
-        background: color-mix(in srgb, var(--surface) 96%, transparent);
-        border-top: 1px solid var(--line);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-    }
-
-    .mobile-buy-bar .price {
-        font-size: 1.125rem;
-    }
-
-    .mobile-buy-bar .btn {
-        flex: 1;
-    }
-
-    .related-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .related-grid > :nth-child(n + 3) {
-        display: none;
     }
 
     .drawer {

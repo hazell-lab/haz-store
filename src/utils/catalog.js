@@ -39,16 +39,26 @@ export function pickSpotlight(products, limit) {
 }
 
 // "more like this": same category, or featured products when there are too few
-export function getRelated(products, product, limit) {
-  let related = getProductsInCategory(products, product.category).filter((item) => item.id !== product.id);
-  let title = "More in " + product.category;
+// the same category first, then the rest of its department, then featured products, so the row is always full.
+// the title names the widest group the row actually comes from
+export function getRelated(products, product, limit, departments = []) {
+  const department = departments.find((item) => item.categories.includes(product.category));
+  const inDepartment = (item) => Boolean(department) && department.categories.includes(item.category);
+  const others = products.filter((item) => item.id !== product.id);
+  const picked = [];
+  const take = (list) => list.forEach((item) => picked.length < limit && !picked.includes(item) && picked.push(item));
+  take(others.filter((item) => item.category === product.category));
+  take(others.filter(inDepartment));
+  take(others.filter((item) => item.featured));
+  take(others);
 
-  if (related.length < 2) {
-    related = related.concat(products.filter((item) => item.featured && item.id !== product.id && !related.includes(item)));
-    title = "You may also like";
+  let title = "You might also like";
+  if (picked.every((item) => item.category === product.category)) {
+    title = "More in " + product.category;
+  } else if (department && picked.every(inDepartment)) {
+    title = "More in " + department.name;
   }
-
-  return { title, items: related.slice(0, limit) };
+  return { title, items: picked };
 }
 
 // numbers for the about section, calculated from the real data

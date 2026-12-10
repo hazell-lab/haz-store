@@ -77,14 +77,14 @@ describe("compare products", () => {
   it("adds up to three products and shows them side by side", async () => {
     window.localStorage.setItem(STORAGE_KEYS.compare, JSON.stringify([2, 3, 999]));
     const { user } = renderApp("/product/1");
-    const compare = await screen.findByRole("button", { name: "Compare" });
+    const compare = await screen.findByRole("button", { name: "Add to comparison" });
     await user.click(compare);
     expect(screen.getByRole("button", { name: "In your comparison" })).toHaveAttribute("aria-pressed", "true");
     // the unknown id was dropped, so this is the third product
     expect(saved("compare")).toEqual([2, 3, 1]);
 
     renderApp("/product/4");
-    await user.click(await screen.findByRole("button", { name: "Compare" }));
+    await user.click(await screen.findByRole("button", { name: "Add to comparison" }));
     expect(await screen.findByText("You can compare up to 3 products")).toBeInTheDocument();
     expect(saved("compare")).toEqual([2, 3, 1]);
   });

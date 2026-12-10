@@ -40,6 +40,12 @@ function cleanNotes(notes) {
   return Array.isArray(notes) ? notes.filter((note) => note && isText(note.when) && isText(note.text)) : [];
 }
 
+// labelled points on the drawing: [{ x, y, label }], x and y are percentages
+function cleanCallouts(callouts) {
+  const inRange = (value) => typeof value === "number" && value >= 0 && value <= 100;
+  return Array.isArray(callouts) ? callouts.filter((item) => item && inRange(item.x) && inRange(item.y) && isText(item.label)) : [];
+}
+
 // image paths in the json start at the site root ("/assets/..."),
 // so add the base path when the app is served from a sub folder (github pages)
 export function withBase(path, base = import.meta.env.BASE_URL) {
@@ -62,6 +68,7 @@ export function normalizeCatalog(data) {
     shareImage: withBase(isText(product.shareImage) ? product.shareImage : product.image),
     verdict: isText(product.verdict) ? product.verdict : "",
     notes: cleanNotes(product.notes),
+    callouts: cleanCallouts(product.callouts),
     featured: Boolean(product.featured),
     specs: cleanSpecs(product.specs),
   }));

@@ -9,7 +9,10 @@ describe("product page", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Nova Wireless Headphones" })).toBeInTheDocument();
     expect(screen.getByText("You save RM49.80")).toBeInTheDocument();
     expect(screen.getByText("15 in stock", { selector: ".stock-text" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "More in Headphones" })).toBeInTheDocument();
+    // audio has only three products, so the row is filled with featured picks and says so
+    expect(screen.getByRole("heading", { name: "You might also like" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The long test" })).toBeInTheDocument();
+    expect(screen.getByText(/sample rating/)).toBeInTheDocument();
     // the title is set in an effect after the page renders, so wait for it on a busy machine
     await waitFor(() => expect(document.title).toBe("Nova Wireless Headphones | Haz Store"));
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute("content", expect.stringMatching(/over-ear headphones/i));
@@ -24,7 +27,7 @@ describe("product page", () => {
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));
     expect(screen.getByTestId("qty-value")).toHaveTextContent("3");
-    await user.click(screen.getByRole("button", { name: /add to bag — rm597\.60/i }));
+    await user.click(screen.getByRole("button", { name: /add to bag rm597\.60/i }));
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart))).toEqual([{ id: 1, quantity: 3 }]);
     expect(screen.getByText("3 already in your bag")).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.recent))).toEqual([1]);

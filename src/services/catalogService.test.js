@@ -46,6 +46,10 @@ describe("catalog service", () => {
           ],
           verdict: "Good",
           shareImage: "/a.png",
+          callouts: [
+            { x: 40, y: 60, label: "Switch" },
+            { x: 140, y: 10, label: "Off the plate" },
+          ],
         },
         { ...base, id: 2 },
       ],
@@ -56,7 +60,8 @@ describe("catalog service", () => {
     expect(full.notes).toEqual([{ when: "First week", text: "Fit" }]);
     expect(full.verdict).toBe("Good");
     expect(full.shareImage).toBe("/a.png");
-    expect(bare).toMatchObject({ gallery: [], notes: [], verdict: "", imageAlt: "A", shareImage: "/a.svg" });
+    expect(full.callouts).toEqual([{ x: 40, y: 60, label: "Switch" }]);
+    expect(bare).toMatchObject({ gallery: [], notes: [], callouts: [], verdict: "", imageAlt: "A", shareImage: "/a.svg" });
   });
 
   it("rejects data with the wrong shape", () => {

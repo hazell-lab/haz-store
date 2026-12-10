@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CatalogGate } from "../components/CatalogGate.jsx";
-import { Icon, ToggleIcon } from "../components/Icon.jsx";
+import { Icon } from "../components/Icon.jsx";
 import { PriceDisplay } from "../components/PriceDisplay.jsx";
 import { ProductGallery } from "../components/ProductGallery.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
@@ -9,7 +9,7 @@ import { QuantitySelector } from "../components/QuantitySelector.jsx";
 import { RatingNote } from "../components/Rating.jsx";
 import { EmptyState } from "../components/States.jsx";
 import { StockText } from "../components/StockText.jsx";
-import { FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE } from "../config.js";
+import { DEPARTMENTS, FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE, departmentUrl } from "../config.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle, useProductSeo } from "../hooks/usePageMeta.js";
@@ -18,7 +18,55 @@ import { useCompare } from "../hooks/useCompare.js";
 import { useWishlist } from "../hooks/useWishlist.js";
 import { getProductById, getRelated } from "../utils/catalog.js";
 import { formatPrice } from "../utils/format.js";
-import { getSalePrice, getSavings, getStockInfo } from "../utils/pricing.js";
+import { getSalePrice, getSavings } from "../utils/pricing.js";
+
+// the sticky buy bar on phones only appears once the main add to bag button has scrolled away
+function useScrolledPast(ref) {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting && entry.boundingClientRect.top < 0));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+  return past;
+}
+
+// the journal is a real sequence (first week, first month, long term), so it is an ordered list
+function LongTest({ product }) {
+  if (product.notes.length === 0) {
+    return null;
+  }
+  return (
+    <section className="pdp-test" aria-labelledby="testTitle">
+      <div className="container pdp-test-inner">
+        <header className="pdp-test-head">
+          <h2 className="section-title" id="testTitle">
+            The long test
+          </h2>
+          <p className="source-note">
+            <Icon name="eye" />
+            <span>
+              Illustrative review written for this demo store. The product is fictional, so nobody has used it: these notes describe what a
+              long test would look at.
+            </span>
+          </p>
+        </header>
+        <ol className="test-log">
+          {product.notes.map((note) => (
+            <li key={note.when}>
+              <h3 className="test-when">{note.when}</h3>
+              <p className="prose">{note.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 
 function ProductDetail({ product }) {
   const { products } = useCatalog();
@@ -27,6 +75,8 @@ function ProductDetail({ product }) {
   const { has: isCompared, toggle: toggleCompare } = useCompare();
   const { items: recent, addViewed } = useRecentlyViewed();
   const [chosen, setQuantity] = useState(1);
+  const actionsRef = useRef(null);
+  const showBuyBar = useScrolledPast(actionsRef);
 
   const salePrice = getSalePrice(product);
   const outOfStock = product.stock === 0;
@@ -37,8 +87,11 @@ function ProductDetail({ product }) {
   const quantity = Math.min(chosen, Math.max(maxAddable, 1));
   const inWishlist = has(product.id);
   const inCompare = isCompared(product.id);
-  const related = useMemo(() => getRelated(products, product, RELATED_LIMIT), [products, product]);
+  const department = DEPARTMENTS.find((item) => item.categories.includes(product.category));
+  const related = useMemo(() => getRelated(products, product, RELATED_LIMIT, DEPARTMENTS), [products, product]);
   const recentOthers = recent.filter((item) => item.id !== product.id).slice(0, 4);
+  const specs = product.specs ? Object.entries(product.specs) : [];
+  const canAdd = !outOfStock && maxAddable > 0;
 
   usePageTitle(product.name, product.description);
   useProductSeo(product);
@@ -57,174 +110,116 @@ function ProductDetail({ product }) {
 
   const shippingText =
     salePrice >= FREE_SHIPPING_LIMIT
-      ? "This product ships free."
-      : "Free on orders " + formatPrice(FREE_SHIPPING_LIMIT) + " and above, otherwise a flat " + formatPrice(SHIPPING_FEE) + ".";
-
-  // only facts that exist in the product data
-  const facts = [
-    ["Category", product.category],
-    ["Rating", product.rating.toFixed(1) + " out of 5"],
-    ["Availability", getStockInfo(product).text],
-    ["Regular price", formatPrice(product.price)],
-  ];
-  if (product.discount > 0) {
-    facts.push(["Discount", product.discount + "% (save " + formatPrice(getSavings(product)) + ")"]);
-  }
-
-  // technical details from the catalog (some products may not have any)
-  const specs = product.specs ? Object.entries(product.specs) : [];
-
-  const addLabel = outOfStock
-    ? "Out of stock"
-    : maxAddable === 0
-      ? "All stock is in your bag"
-      : "Add to bag — " + formatPrice(salePrice * quantity);
+      ? "Free delivery anywhere in Malaysia."
+      : "Free delivery from " + formatPrice(FREE_SHIPPING_LIMIT) + ", otherwise a flat " + formatPrice(SHIPPING_FEE) + ".";
 
   return (
     <>
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <ol>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
+            <li className="breadcrumb-far">
               <Link to="/shop">Shop</Link>
             </li>
-            <li>
-              <Link to={"/shop?category=" + encodeURIComponent(product.category)}>{product.category}</Link>
+            {department && (
+              <li className="breadcrumb-parent">
+                <Link to={departmentUrl(department)}>
+                  <Icon name="arrow" className="breadcrumb-back" />
+                  {department.name}
+                </Link>
+              </li>
+            )}
+            <li className="breadcrumb-far" aria-current="page">
+              {product.name}
             </li>
-            <li aria-current="page">{product.name}</li>
           </ol>
         </nav>
       </div>
 
       <div className="container pdp-layout">
-        <div className="pdp-media">
-          <ProductGallery product={product} />
-          <ul className="pdp-promises" aria-label="Delivery and returns">
-            <li>
-              <Icon name="truck" />
-              <span>{salePrice >= FREE_SHIPPING_LIMIT ? "Ships free" : "Free delivery from RM" + FREE_SHIPPING_LIMIT}</span>
-            </li>
-            <li>
-              <Icon name="return" />
-              <span>14-day returns</span>
-            </li>
-            <li>
-              <Icon name="shield" />
-              <span>1-year warranty</span>
-            </li>
-          </ul>
-        </div>
+        <ProductGallery product={product} />
 
-        <div className="modal-details pdp-details">
-          <div className="modal-breadcrumb">
-            <span className="product-category">{product.category}</span>
-            <RatingNote rating={product.rating} />
-          </div>
-          <h1 className="modal-title" id="productTitle">
+        <div className="pdp-buy">
+          <h1 className="pdp-title" id="productTitle">
             {product.name}
           </h1>
-          <div className="modal-price">
+          <div className="pdp-price">
             <PriceDisplay product={product} showBadge />
             {product.discount > 0 && <p className="save-text">You save {formatPrice(getSavings(product))}</p>}
           </div>
-          <p className="modal-description">{product.description}</p>
-          <StockText product={product} />
-          {inBag > 0 && (
-            <p className="in-bag-note">
-              <Icon name="check" /> {inBag} already in your bag
+          {product.verdict && (
+            <p className="pdp-verdict">
+              <span className="marker">{product.verdict}</span>
             </p>
           )}
+          <p className="pdp-description">{product.description}</p>
 
-          <div className="modal-buy">
-            {!outOfStock && maxAddable > 0 && (
-              <div className="modal-quantity">
-                <QuantitySelector value={quantity} max={maxAddable} onChange={setQuantity} large />
-              </div>
+          <div className="pdp-status">
+            <StockText product={product} />
+            {inBag > 0 && (
+              <p className="in-bag-note">
+                <Icon name="check" /> {inBag} already in your bag
+              </p>
             )}
-            <div className="modal-buy-row">
-              <button type="button" className="btn btn-primary btn-large" onClick={handleAdd} disabled={outOfStock || maxAddable === 0}>
-                {addLabel}
-              </button>
-              <button
-                type="button"
-                className={"btn btn-outline btn-large modal-wishlist" + (inWishlist ? " active" : "")}
-                aria-pressed={inWishlist}
-                onClick={() => toggle(product.id)}
-              >
-                <Icon name="heart" />
-                <span className="visually-hidden">{inWishlist ? "Remove from wishlist" : "Add to wishlist"}</span>
-              </button>
-            </div>
+          </div>
+
+          <div className="pdp-actions" ref={actionsRef}>
+            {canAdd && <QuantitySelector value={quantity} max={maxAddable} onChange={setQuantity} large />}
+            <button type="button" className="btn btn-primary btn-large pdp-add" onClick={handleAdd} disabled={!canAdd}>
+              {outOfStock ? (
+                "Out of stock"
+              ) : maxAddable === 0 ? (
+                "All stock is in your bag"
+              ) : (
+                <>
+                  Add to bag <span className="pdp-add-total">{formatPrice(salePrice * quantity)}</span>
+                </>
+              )}
+            </button>
             <button
               type="button"
-              className={"btn-link compare-toggle" + (inCompare ? " active" : "")}
-              aria-pressed={inCompare}
-              onClick={() => toggleCompare(product.id)}
+              className={"btn btn-outline btn-large pdp-wishlist" + (inWishlist ? " active" : "")}
+              aria-pressed={inWishlist}
+              onClick={() => toggle(product.id)}
             >
-              <Icon name="compare" /> {inCompare ? "In your comparison" : "Compare"}
+              <Icon name="heart" />
+              <span className="visually-hidden">{inWishlist ? "Remove from wishlist" : "Add to wishlist"}</span>
             </button>
           </div>
 
-          <div className="modal-info">
-            <details open>
-              <summary>
-                Product details <ToggleIcon />
-              </summary>
-              <div>
-                <dl className="spec-list">
-                  {facts.map(([term, detail]) => (
-                    <div key={term}>
-                      <dt>{term}</dt>
-                      <dd>{detail}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </details>
-            <details>
-              <summary>
-                Delivery <ToggleIcon />
-              </summary>
-              <div>
-                <ul>
-                  <li>
-                    <Icon name="truck" />
-                    <span>{shippingText}</span>
-                  </li>
-                </ul>
-              </div>
-            </details>
-            <details>
-              <summary>
-                Returns and warranty <ToggleIcon />
-              </summary>
-              <div>
-                <ul>
-                  <li>
-                    <Icon name="return" />
-                    <span>Changed your mind? Return within 14 days.</span>
-                  </li>
-                  <li>
-                    <Icon name="shield" />
-                    <span>Every product comes with a simple 1 year warranty.</span>
-                  </li>
-                </ul>
-              </div>
-            </details>
-          </div>
+          <button
+            type="button"
+            className={"btn-link btn-link-muted compare-toggle" + (inCompare ? " active" : "")}
+            aria-pressed={inCompare}
+            onClick={() => toggleCompare(product.id)}
+          >
+            <Icon name={inCompare ? "check" : "compare"} /> {inCompare ? "In your comparison" : "Add to comparison"}
+          </button>
+
+          <ul className="pdp-facts" aria-label="Delivery and returns">
+            <li>
+              <Icon name="truck" />
+              {shippingText}
+            </li>
+            <li>
+              <Icon name="return" />
+              14-day returns and a 1-year warranty.
+            </li>
+          </ul>
+
+          <RatingNote rating={product.rating} />
         </div>
       </div>
+
+      <LongTest product={product} />
 
       {specs.length > 0 && (
         <section className="container pdp-specs" aria-labelledby="specsTitle">
           <div className="pdp-specs-head">
-            <p className="kicker">At a glance</p>
             <h2 className="section-title section-title-small" id="specsTitle">
               Specifications
             </h2>
+            <p className="source-note">Sample specifications for a fictional product, not measured results.</p>
           </div>
           <dl className="spec-table">
             {specs.map(([term, detail]) => (
@@ -240,7 +235,7 @@ function ProductDetail({ product }) {
       {related.items.length > 0 && (
         <section className="section section-tight pdp-more" aria-labelledby="relatedTitle">
           <div className="container">
-            <h2 className="pdp-more-title" id="relatedTitle">
+            <h2 className="section-title section-title-small pdp-more-title" id="relatedTitle">
               {related.title}
             </h2>
             <ProductGrid products={related.items} className="related-grid" />
@@ -251,7 +246,7 @@ function ProductDetail({ product }) {
       {recentOthers.length > 0 && (
         <section className="section section-tight pdp-more" aria-labelledby="pdpRecentTitle">
           <div className="container">
-            <h2 className="pdp-more-title" id="pdpRecentTitle">
+            <h2 className="section-title section-title-small pdp-more-title" id="pdpRecentTitle">
               Recently viewed
             </h2>
             <ProductGrid products={recentOthers} className="related-grid" />
@@ -259,9 +254,12 @@ function ProductDetail({ product }) {
         </section>
       )}
 
-      <div className="mobile-buy-bar">
-        <span className="price">{formatPrice(salePrice)}</span>
-        <button type="button" className="btn btn-primary" onClick={handleAdd} disabled={outOfStock || maxAddable === 0}>
+      <div className={"mobile-buy-bar" + (showBuyBar ? " is-shown" : "")} aria-hidden={!showBuyBar} inert={!showBuyBar}>
+        <span className="mobile-buy-name">
+          {product.name}
+          <span className="price">{formatPrice(salePrice)}</span>
+        </span>
+        <button type="button" className="btn btn-primary" onClick={handleAdd} disabled={!canAdd}>
           {outOfStock ? "Out of stock" : maxAddable === 0 ? "All in your bag" : "Add to bag"}
         </button>
       </div>
@@ -277,7 +275,7 @@ function ProductRoute() {
   if (!product) {
     return <ProductMissing />;
   }
-  // key resets local state (quantity, zoom) when moving to another product
+  // key resets local state (quantity, zoom, view) when moving to another product
   return <ProductDetail key={product.id} product={product} />;
 }
 

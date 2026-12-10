@@ -70,6 +70,18 @@
           "when": "Long term",
           "text": "Cushions are the part that wears first on any over-ear pair, so check that they can be replaced."
         }
+      ],
+      "callouts": [
+        {
+          "x": 39,
+          "y": 77,
+          "label": "Noise cancelling switch"
+        },
+        {
+          "x": 43,
+          "y": 60,
+          "label": "Closed-back ear cups"
+        }
       ]
     },
     {
@@ -111,6 +123,18 @@
         {
           "when": "Long term",
           "text": "IPX4 covers sweat and light rain, not swimming."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 42,
+          "y": 54,
+          "label": "True wireless buds"
+        },
+        {
+          "x": 50,
+          "y": 76,
+          "label": "USB-C and wireless charging"
         }
       ]
     },
@@ -154,6 +178,18 @@
           "when": "Long term",
           "text": "A detachable mic is one less thing to break when the headset goes in a bag."
         }
+      ],
+      "callouts": [
+        {
+          "x": 49,
+          "y": 83,
+          "label": "Detachable microphone"
+        },
+        {
+          "x": 50,
+          "y": 66,
+          "label": "Volume wheel"
+        }
       ]
     },
     {
@@ -195,6 +231,18 @@
         {
           "when": "Long term",
           "text": "Battery claims are best-case figures; plan around less in real use."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 50,
+          "y": 45,
+          "label": "14\" 2.8K, 90Hz display"
+        },
+        {
+          "x": 50,
+          "y": 72,
+          "label": "Weighs 1.3 kg"
         }
       ]
     },
@@ -238,6 +286,18 @@
           "when": "Long term",
           "text": "OLED rewards dark mode and a screen saver, both easy habits to build."
         }
+      ],
+      "callouts": [
+        {
+          "x": 50,
+          "y": 48,
+          "label": "15.6\" 3K OLED display"
+        },
+        {
+          "x": 19,
+          "y": 80,
+          "label": "Vented base for the graphics card"
+        }
       ]
     },
     {
@@ -279,6 +339,18 @@
         {
           "when": "Long term",
           "text": "256GB fills up; cloud storage or an external drive is worth budgeting for."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 50,
+          "y": 45,
+          "label": "13.3\" Full HD display"
+        },
+        {
+          "x": 50,
+          "y": 68,
+          "label": "Weighs 1.2 kg"
         }
       ]
     },
@@ -322,6 +394,18 @@
           "when": "Long term",
           "text": "Fast charging is convenient; a slower overnight charge is kinder to the battery."
         }
+      ],
+      "callouts": [
+        {
+          "x": 38,
+          "y": 34,
+          "label": "50MP main, 12MP ultra wide"
+        },
+        {
+          "x": 63,
+          "y": 55,
+          "label": "6.7\" OLED, 120Hz"
+        }
       ]
     },
     {
@@ -363,6 +447,18 @@
         {
           "when": "Long term",
           "text": "Check how many years of software updates are promised before buying any budget phone."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 36,
+          "y": 31,
+          "label": "48MP main camera"
+        },
+        {
+          "x": 63,
+          "y": 55,
+          "label": "6.5\" LCD, 90Hz"
         }
       ]
     },
@@ -406,6 +502,18 @@
           "when": "Long term",
           "text": "Small phones tend to be made in smaller numbers, so cases are worth buying early."
         }
+      ],
+      "callouts": [
+        {
+          "x": 35,
+          "y": 33,
+          "label": "50MP main camera"
+        },
+        {
+          "x": 61,
+          "y": 52,
+          "label": "5.8\" OLED"
+        }
       ]
     },
     {
@@ -447,6 +555,18 @@
         {
           "when": "Long term",
           "text": "A full layout keeps the number pad, at the cost of mouse room."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 36,
+          "y": 52,
+          "label": "Tactile switches, PBT keycaps"
+        },
+        {
+          "x": 83,
+          "y": 45,
+          "label": "Number pad"
         }
       ]
     },
@@ -490,6 +610,18 @@
           "when": "Long term",
           "text": "No backlight is the trade for months between charges."
         }
+      ],
+      "callouts": [
+        {
+          "x": 16,
+          "y": 44,
+          "label": "Device switch key"
+        },
+        {
+          "x": 52,
+          "y": 52,
+          "label": "75% layout, 84 keys"
+        }
       ]
     },
     {
@@ -531,6 +663,18 @@
         {
           "when": "Long term",
           "text": "A wired board never needs charging, which is easy to underrate."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 42,
+          "y": 52,
+          "label": "Low-profile scissor keys"
+        },
+        {
+          "x": 82,
+          "y": 44,
+          "label": "Tenkeyless, 87 keys"
         }
       ]
     },
@@ -574,6 +718,13 @@
           "when": "Long term",
           "text": "Keep a spare AA in the drawer; it will be needed eventually."
         }
+      ],
+      "callouts": [
+        {
+          "x": 50,
+          "y": 33,
+          "label": "3 buttons and a scroll wheel"
+        }
       ]
     },
     {
@@ -615,6 +766,18 @@
         {
           "when": "Long term",
           "text": "Sensor resolution past a certain point matters less than a consistent surface."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 36,
+          "y": 52,
+          "label": "Programmable side buttons"
+        },
+        {
+          "x": 50,
+          "y": 63,
+          "label": "Vented 63 g shell"
         }
       ]
     },
@@ -658,6 +821,18 @@
           "when": "Long term",
           "text": "Any ergonomic change works best together with desk height and posture."
         }
+      ],
+      "callouts": [
+        {
+          "x": 46,
+          "y": 51,
+          "label": "Thumb buttons"
+        },
+        {
+          "x": 66,
+          "y": 38,
+          "label": "57° vertical grip"
+        }
       ]
     },
     {
@@ -699,6 +874,18 @@
         {
           "when": "Long term",
           "text": "5 ATM covers swimming in a pool, not diving."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 44,
+          "y": 52,
+          "label": "1.4\" always-on AMOLED"
+        },
+        {
+          "x": 66,
+          "y": 46,
+          "label": "Crown and button"
         }
       ]
     },
@@ -742,6 +929,18 @@
           "when": "Long term",
           "text": "Long battery life means charging becomes a once-in-a-while chore."
         }
+      ],
+      "callouts": [
+        {
+          "x": 50,
+          "y": 48,
+          "label": "1.1\" AMOLED display"
+        },
+        {
+          "x": 50,
+          "y": 80,
+          "label": "Weighs 24 g"
+        }
       ]
     },
     {
@@ -759,7 +958,8 @@
         "Ports": "2 × USB-C, 1 × USB-A",
         "Technology": "GaN, USB Power Delivery",
         "Size": "5 × 5 × 3 cm",
-        "Weight": "120 g"
+        "Weight": "120 g",
+        "Plug": "Three-pin, UK and Malaysia (type G)"
       },
       "image": "/assets/products/product-18.svg",
       "imageAlt": "Drawing of the USB-C Fast Charger 65W",
@@ -784,6 +984,23 @@
           "when": "Long term",
           "text": "Malaysian three-pin plug, so no adapter is needed at home."
         }
+      ],
+      "callouts": [
+        {
+          "x": 50,
+          "y": 49,
+          "label": "2 × USB-C"
+        },
+        {
+          "x": 50,
+          "y": 60,
+          "label": "1 × USB-A"
+        },
+        {
+          "x": 52,
+          "y": 30,
+          "label": "Three-pin plug"
+        }
       ]
     },
     {
@@ -801,7 +1018,8 @@
         "Ports": "2 × USB-C, 1 × USB-A",
         "Output": "Up to 30W",
         "Recharge": "About 4 hours at 30W",
-        "Weight": "360 g"
+        "Weight": "360 g",
+        "Display": "4 charge level lights"
       },
       "image": "/assets/products/product-19.svg",
       "imageAlt": "Drawing of the Nova Power Bank 20000",
@@ -825,6 +1043,18 @@
         {
           "when": "Long term",
           "text": "Power banks are limited in carry-on luggage by capacity, so check airline rules."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 30,
+          "y": 51,
+          "label": "2 × USB-C, 1 × USB-A"
+        },
+        {
+          "x": 63,
+          "y": 51,
+          "label": "Charge level lights"
         }
       ]
     },
@@ -867,6 +1097,18 @@
         {
           "when": "Long term",
           "text": "Water resistant fabric handles a shower, not a puddle."
+        }
+      ],
+      "callouts": [
+        {
+          "x": 62,
+          "y": 46,
+          "label": "Front zip pocket"
+        },
+        {
+          "x": 20,
+          "y": 28,
+          "label": "Foam-lined padding"
         }
       ]
     }

@@ -56,7 +56,7 @@ describe("catalog service", () => {
     });
     const [full, bare] = result.products;
     expect(result.categories[0].department).toBe("Desk");
-    expect(full.gallery).toEqual([{ src: "/a-detail.svg", alt: "Close-up" }]);
+    expect(full.gallery).toEqual([{ src: "/a-detail.svg", alt: "Close-up", label: "Close-up" }]);
     expect(full.notes).toEqual([{ when: "First week", text: "Fit" }]);
     expect(full.verdict).toBe("Good");
     expect(full.shareImage).toBe("/a.png");

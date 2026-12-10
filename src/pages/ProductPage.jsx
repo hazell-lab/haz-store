@@ -36,11 +36,14 @@ function useScrolledPast(ref) {
   return past;
 }
 
-// the journal is a real sequence (first week, first month, long term), so it is an ordered list
+// the long test as an editorial spread: the verdict as a pull quote and the close-up drawing on one side,
+// the journal on the other (a real sequence: first week, first month, long term, so an ordered list), and the
+// features the drawing points at, as things to check. all of it is written for the demo and says so
 function LongTest({ product }) {
   if (product.notes.length === 0) {
     return null;
   }
+  const closeUp = product.gallery.find((item) => item.label === "Close-up") ?? product.gallery[0];
   return (
     <section className="pdp-test" aria-labelledby="testTitle">
       <div className="container pdp-test-inner">
@@ -56,14 +59,47 @@ function LongTest({ product }) {
             </span>
           </p>
         </header>
-        <ol className="test-log">
-          {product.notes.map((note) => (
-            <li key={note.when}>
-              <h3 className="test-when">{note.when}</h3>
-              <p className="prose">{note.text}</p>
-            </li>
-          ))}
-        </ol>
+
+        <div className="test-spread">
+          <div className="test-side">
+            {product.verdict && (
+              <figure className="test-verdict">
+                <blockquote>
+                  <p>{product.verdict}</p>
+                </blockquote>
+                <figcaption>The verdict, in one line</figcaption>
+              </figure>
+            )}
+
+            {closeUp && (
+              <figure className="test-figure">
+                <div className="test-plate">
+                  {/* the caption below describes the drawing, so the image is not read twice */}
+                  <img src={closeUp.src} alt="" loading="lazy" decoding="async" />
+                </div>
+                <figcaption>{closeUp.alt}</figcaption>
+                {product.callouts.length > 0 && (
+                  <div className="test-checks">
+                    <h3 className="test-checks-title">Worth checking</h3>
+                    <ul>
+                      {product.callouts.map((callout) => (
+                        <li key={callout.label}>{callout.label}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </figure>
+            )}
+          </div>
+          <ol className="test-log">
+            {product.notes.map((note) => (
+              <li key={note.when}>
+                <h3 className="test-when">{note.when}</h3>
+                <p className="prose">{note.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -220,6 +256,7 @@ function ProductDetail({ product }) {
             <h2 className="section-title section-title-small" id="specsTitle">
               Specifications
             </h2>
+            <p className="pdp-specs-lead">The numbers behind the notes.</p>
             <p className="source-note">Sample specifications for a fictional product, not measured results.</p>
           </div>
           <dl className="spec-table">

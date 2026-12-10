@@ -33,6 +33,35 @@ describe("product page", () => {
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.recent))).toEqual([1]);
   });
 
+  it("tells the long test as a spread: the verdict, the close-up, what to check and three stages", async () => {
+    renderApp("/product/1");
+    const test = within(await screen.findByRole("region", { name: "The long test" }));
+    expect(test.getByRole("blockquote")).toHaveTextContent("Quiet, light and easy to forget you are wearing.");
+    expect(test.getByText(/^Close-up of the ear cup/)).toBeInTheDocument();
+    const checks = test.getByRole("heading", { name: "Worth checking" }).nextElementSibling;
+    expect(
+      within(checks)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["Noise cancelling switch", "Closed-back ear cups"]);
+    expect(test.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      "Worth checking",
+      "First week",
+      "First month",
+      "Long term",
+    ]);
+  });
+
+  it("offers each view of the drawing by name, including a second angle", async () => {
+    renderApp("/product/4");
+    const views = within(await screen.findByRole("group", { name: "Choose a view" }));
+    expect(views.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Full view",
+      "Close-up: Close-up of the hinge and keyboard deck",
+      "Closed: The laptop closed, seen from above and to the side",
+    ]);
+  });
+
   it("lists the product's specifications", async () => {
     renderApp("/product/13");
     const specs = within(await screen.findByRole("region", { name: "Specifications" }));

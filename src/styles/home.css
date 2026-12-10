@@ -1,24 +1,41 @@
 /* 6a. home page sections */
 
-/* hero: the test bench. one plate-coloured surface holds the statement, the product on test
-   (the biggest thing on the page) and its file along the bottom edge */
+/* hero: a cover on the test bench. the statement runs across the top like a masthead, the product on test
+   stands in front of it (cut out from the type by a thin outline of the bench colour), the opening words sit
+   on the left and the product's file hangs on the right as a tag, the way a product on test is labelled */
 .hero {
     padding: clamp(16px, 2vw, 32px) 0 var(--section-y);
 }
 
 .hero-bench {
+    --bench-pad: clamp(28px, 3.6vw, 56px);
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 11fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
-        "text stage"
-        "index stage";
-    column-gap: clamp(16px, 3vw, 48px);
-    padding: clamp(28px, 3.6vw, 56px);
+        "title title title"
+        "text stage stage"
+        "index stage stage";
+    column-gap: clamp(16px, 2.4vw, 40px);
+    padding: var(--bench-pad);
     border-radius: var(--radius-plate);
-    background: radial-gradient(ellipse at 66% 44%, var(--plate-glow), var(--plate) 62%);
+    background: radial-gradient(ellipse at 56% 58%, var(--plate-glow), var(--plate) 64%);
     overflow: hidden;
+    /* the masthead is sized from the bench's own width, so it always spans it exactly */
+    container-type: inline-size;
+}
+
+/* one line across the whole bench on wide screens: the words are 8.9 times the type size wide */
+.hero-title {
+    grid-area: title;
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 11.1cqi;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
 }
 
 .hero-text {
@@ -26,19 +43,7 @@
     display: grid;
     gap: var(--space-5);
     align-content: start;
-    position: relative;
-    z-index: 1;
-}
-
-/* the title is allowed to run into the drawing's side of the bench, so type and product share one space */
-.hero-title {
-    width: max-content;
-    max-width: 9ch;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(3rem, 1.4rem + 5.2vw, 7rem);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
+    padding-top: var(--space-7);
 }
 
 .hero-lead {
@@ -70,8 +75,8 @@
     color: var(--ink-3);
 }
 
-/* the products on the bench: small drawings you can swap in, named underneath */
-/* one row at every width: the tabs shrink with the column instead of wrapping */
+/* the products on the bench: small drawings you can swap in, named underneath.
+   one row at every width: the tabs shrink with the column instead of wrapping */
 .spotlight-tabs {
     display: flex;
     gap: var(--space-2);
@@ -120,68 +125,103 @@
     text-wrap: balance;
 }
 
+/* the stage covers the middle and right columns: the drawing in the middle, the tag on the right */
 .hero-stage {
     grid-area: stage;
     display: grid;
+    grid-template-columns: subgrid;
     min-width: 0;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-figure {
+    grid-column: 1 / -1;
     display: grid;
+    grid-template-columns: subgrid;
     min-width: 0;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    gap: var(--space-4);
 }
 
-/* inside the bench the plate is the bench itself: no second box around the drawing */
+/* the drawing rises into the masthead */
 .stage-plate {
     position: relative;
-    aspect-ratio: 4 / 3;
-    max-height: calc(100svh - 300px);
-    min-height: 320px;
-    margin: calc(clamp(28px, 3.6vw, 56px) * -0.5) calc(clamp(28px, 3.6vw, 56px) * -0.5) 0 0;
+    aspect-ratio: 1 / 1;
+    max-height: calc(100svh - 250px);
+    min-height: 300px;
+    justify-self: center;
+    width: 100%;
+    margin-top: -7.5cqi;
 }
 
 .stage-plate > img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    /* a thin outline in the bench colour cuts the product out from the type behind it */
+    filter: drop-shadow(4px 0 0 var(--plate-glow)) drop-shadow(-4px 0 0 var(--plate-glow)) drop-shadow(0 4px 0 var(--plate-glow))
+        drop-shadow(0 -4px 0 var(--plate-glow));
 }
 
-/* the product's file: name and verdict on the left, price and the way in on the right */
+/* the product's file as a tag: notched top corners and a punched hole */
 .stage-caption {
+    align-self: end;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--space-2) var(--space-6);
-    padding-top: var(--space-4);
-    border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    padding: 34px 22px 22px;
+    background: var(--surface);
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+    transform: rotate(1.5deg);
+    transform-origin: top center;
+}
+
+.stage-caption::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: var(--plate);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.stage-caption {
+    position: relative;
 }
 
 .stage-name {
     font-size: var(--fs-h3);
     font-weight: 700;
     letter-spacing: -0.015em;
+    line-height: 1.2;
 }
 
 .stage-verdict {
-    grid-column: 1;
     font-family: var(--font-read);
-    font-size: var(--fs-lead);
+    font-size: 1.0625rem;
     line-height: 1.5;
 }
 
 .stage-buy {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    display: grid;
-    justify-items: end;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 .stage-buy .price {
-    font-size: 1.375rem;
+    font-size: 1.25rem;
+}
+
+.stage-buy .btn {
+    width: 100%;
 }
 
 /* the one orchestrated moment: the drawing settles, then its callouts draw in one after another */
@@ -637,20 +677,37 @@
     justify-items: start;
 }
 
-/* narrower benches: the file stacks (name, verdict, then price and the way in on one line),
-   so the price and button never run past the edge of the bench */
+/* narrower benches: the drawing takes the right column and the tag hangs below it */
 @media (max-width: 1100px) {
-    .stage-caption {
+    .hero-bench {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        grid-template-areas:
+            "title title"
+            "text stage"
+            "index stage";
+    }
+
+    .hero-stage,
+    .hero-figure {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .stage-buy {
-        grid-column: 1;
-        grid-row: auto;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
+    .hero-figure {
+        grid-column: auto;
+        gap: var(--space-4);
+    }
+
+    .stage-plate {
+        max-height: 52svh;
+    }
+
+    .stage-caption {
+        transform: none;
+        margin-bottom: 0;
+    }
+
+    .stage-buy .btn {
+        width: auto;
     }
 }
 
@@ -681,24 +738,28 @@
 }
 
 @media (max-width: 900px) {
-    /* the bench stacks: statement, the product on test, then the others to swap in */
+    /* the bench stacks: masthead, the product standing in front of it, its tag, then the opening words
+       and the others to swap in */
     .hero-bench {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         grid-template-areas:
-            "text"
+            "title"
             "stage"
+            "text"
             "index";
     }
 
+    /* two lines here: "Technology," is 5.6 times the type size wide */
     .hero-title {
-        width: auto;
-        max-width: none;
-        font-size: clamp(2.75rem, 1.6rem + 6vw, 5rem);
+        font-size: 17.4cqi;
+        white-space: normal;
     }
 
     .stage-plate {
-        margin: var(--space-4) 0 0;
+        margin-top: -12cqi;
+        max-height: 60svh;
+        min-height: 0;
     }
 
     .hero-index {
@@ -749,10 +810,6 @@
     .hero-bench {
         margin-inline: calc(var(--gutter) * -0.5);
         padding: 24px 20px;
-    }
-
-    .stage-plate {
-        aspect-ratio: 1 / 1;
     }
 
     .hero-buttons .btn {

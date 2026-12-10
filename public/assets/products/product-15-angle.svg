@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="210.5 266.4 734.4 734.4" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="vfront" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#5B6370" stop-opacity="1"/><stop offset="1" stop-color="#2C313A" stop-opacity="1"/></linearGradient></defs>
+    <ellipse data-shadow="1" cx="600" cy="880" rx="230" ry="24" fill="#1B2130" opacity="0.24" filter="url(#blur)"/><ellipse data-shadow="1" cx="600" cy="872.8" rx="179.4" ry="10.08" fill="#1B2130" opacity="0.36" filter="url(#blur-s)"/>
+    <!-- seen from the front: the body leans over, so the palm faces sideways -->
+    <path d="M430 870 C 410 760, 470 520, 640 380 C 700 330, 770 350, 780 420 C 800 560, 760 760, 720 870 Z" fill="url(#vfront)"/>
+    <path d="M640 380 C 700 330, 770 350, 780 420" fill="none" stroke="#8C95A3" stroke-width="10" stroke-linecap="round"/>
+    <!-- thumb rest flares out at the bottom -->
+    <path d="M370 870 C 380 830, 430 812, 520 812 L 520 870 Z" fill="#232831"/>
+    <rect x="420" y="862" width="320" height="14" rx="7" fill="#1B2130" opacity="0.6"/>
+    <!-- thumb buttons on the near side -->
+    <rect x="520" y="560" width="28" height="70" rx="14" fill="#8C95A3" transform="rotate(-30 534 595)"/></svg>

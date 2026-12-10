@@ -364,7 +364,8 @@
     color: var(--ink-3);
 }
 
-/* the long test: a three step journal set in literata */
+/* the long test as a spread: heading and note, the verdict as a pull quote,
+   then the close-up drawing beside the three step journal set in literata */
 .pdp-test {
     padding: var(--section-y) 0;
     background: var(--paper-2);
@@ -372,31 +373,139 @@
 
 .pdp-test-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: clamp(32px, 5vw, 96px);
+    gap: clamp(32px, 4vw, 64px);
 }
 
 .pdp-test-head {
-    display: grid;
-    align-content: start;
-    gap: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-7);
 }
 
 .pdp-test-head .source-note {
-    max-width: 40ch;
+    max-width: 52ch;
+}
+
+/* the verdict, large, with a cobalt opening mark hung in the margin */
+.test-verdict {
+    display: grid;
+    gap: var(--space-4);
+    padding-left: clamp(28px, 3vw, 48px);
+    position: relative;
+}
+
+.test-verdict blockquote p {
+    max-width: 20ch;
+    font-family: var(--font-read);
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.test-verdict::before {
+    content: "\201C";
+    position: absolute;
+    left: 0;
+    top: -0.12em;
+    font-family: var(--font-read);
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    line-height: 1;
+    color: var(--accent);
+}
+
+.test-verdict figcaption {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-3);
+}
+
+/* the verdict and the drawing on the left, the journal on the right */
+.test-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: start;
+}
+
+.test-side {
+    display: grid;
+    gap: var(--space-7);
+}
+
+.test-spread .test-log {
+    padding-top: var(--space-2);
+}
+
+.test-figure {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.test-plate {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-plate);
+    background: radial-gradient(circle at 50% 45%, var(--plate-glow), var(--plate) 72%);
+    overflow: hidden;
+}
+
+/* the close-up fills its plate, like a macro crop */
+.test-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.test-figure figcaption {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+/* the features the main drawing points at, as things to look at in person */
+.test-checks {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+}
+
+.test-checks-title {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.test-checks ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.test-checks li {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font-size: var(--fs-sm);
 }
 
 .test-log {
     display: grid;
-    counter-reset: test;
 }
 
 .test-log li {
     position: relative;
     display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: var(--space-5);
-    padding: var(--space-5) 0 var(--space-5) 28px;
+    gap: var(--space-2);
+    padding: 0 0 var(--space-7) 32px;
+}
+
+.test-log li:last-child {
+    padding-bottom: 0;
 }
 
 /* a cobalt rail ties the three entries together */
@@ -404,8 +513,8 @@
     content: "";
     position: absolute;
     left: 5px;
-    top: 0;
-    bottom: 0;
+    top: 6px;
+    bottom: -6px;
     width: 2px;
     background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
@@ -414,31 +523,28 @@
     content: "";
     position: absolute;
     left: 0;
-    top: calc(var(--space-5) + 6px);
+    top: 6px;
     width: 12px;
     height: 12px;
     border-radius: 50%;
     background: var(--accent);
 }
 
-.test-log li:first-child::before {
-    top: calc(var(--space-5) + 6px);
-}
-
 .test-log li:last-child::before {
-    bottom: auto;
-    height: calc(var(--space-5) + 6px);
+    display: none;
 }
 
 .test-when {
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
     line-height: 1.5;
+    color: var(--accent);
 }
 
 .test-log .prose {
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
 }
 
 /* specifications */
@@ -453,6 +559,14 @@
     display: grid;
     align-content: start;
     gap: var(--space-3);
+}
+
+/* the hand-over from the long test's words to the numbers */
+.pdp-specs-lead {
+    font-family: var(--font-read);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
 }
 
 /* how it compares: the product beside the others in its category. no boxes, the columns carry it */
@@ -566,19 +680,127 @@ a.compare-name:hover {
     color: var(--ink-3);
 }
 
-/* phones: the table scrolls sideways, the row names stay put */
+/* the line above the table on phones: which products are in view, and one product back or forward */
+.compare-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.compare-status {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+}
+
+.compare-steps {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.compare-step {
+    border: 1.5px solid var(--line);
+}
+
+.compare-step .icon {
+    transform: rotate(-90deg);
+}
+
+.compare-step.is-back .icon {
+    transform: rotate(90deg);
+}
+
+.compare-step:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* a fade on the right while there is more to show; it sits over the scroller, not inside it */
+.compare-frame {
+    position: relative;
+    min-width: 0;
+}
+
+.compare-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 40px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-2) var(--ease);
+}
+
+.compare-frame::after {
+    right: 0;
+    background: linear-gradient(90deg, transparent, var(--surface));
+}
+
+.compare-frame:has(.has-after)::after {
+    opacity: 1;
+}
+
+/* phones: product columns are about half the screen, so the next one always peeks in,
+   they snap into place, and the row names stay put on the left */
 @media (max-width: 600px) {
-    .compare-table {
-        min-width: 560px;
+    .pdp-compare .compare-scroll {
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 6.25rem;
+        overscroll-behavior-x: contain;
     }
 
-    .compare-table tbody th,
-    .compare-table thead td {
+    .pdp-compare .compare-table {
+        width: calc(6.25rem + var(--cols, 3) * min(52vw, 220px));
+        min-width: 0;
+    }
+
+    .pdp-compare .compare-col-label {
+        width: 6.25rem;
+    }
+
+    .pdp-compare .compare-col {
+        width: min(52vw, 220px);
+    }
+
+    .pdp-compare .compare-table thead th {
+        scroll-snap-align: start;
+    }
+
+    .pdp-compare .compare-table tbody th,
+    .pdp-compare .compare-table thead td {
         position: sticky;
         left: 0;
-        z-index: 1;
-        width: 6.5rem;
-        background: var(--paper);
+        /* above the product images, which make their own layer */
+        z-index: 3;
+        padding-right: var(--space-3);
+        background: var(--surface);
+        transition: box-shadow var(--dur-2) var(--ease);
+    }
+
+    /* once the table has moved, the pinned names get an edge so the columns slide under them */
+    .pdp-compare .has-before tbody th,
+    .pdp-compare .has-before thead td {
+        box-shadow: 8px 0 12px -10px color-mix(in srgb, var(--ink) 45%, transparent);
+    }
+
+    .pdp-compare .compare-table th,
+    .pdp-compare .compare-table td {
+        padding-left: var(--space-3);
+    }
+
+    .pdp-compare .compare-table tbody th,
+    .pdp-compare .compare-table thead td {
+        padding-left: 0;
+    }
+
+    .pdp-compare .compare-plate {
+        max-width: 150px;
+    }
+
+    .pdp-compare .compare-name {
+        font-size: 0.9375rem;
     }
 }
 
@@ -626,10 +848,19 @@ a.compare-name:hover {
         position: static;
     }
 
-    .pdp-test-inner,
     .pdp-specs {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-5);
+    }
+
+    /* the drawing goes above the journal */
+    .test-spread {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-7);
+    }
+
+    .test-figure {
+        max-width: 560px;
     }
 
     .related-grid {
@@ -663,11 +894,6 @@ a.compare-name:hover {
 
     .zoom-hint {
         display: none;
-    }
-
-    .test-log li {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-2);
     }
 
     .spec-table > div {

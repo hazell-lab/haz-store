@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Icon } from "./Icon.jsx";
 import { ProductImage } from "./ProductImage.jsx";
 
-// the product drawing on its plate, with labelled callouts, a close-up view and click or tap to zoom.
+// the product drawing on its plate, with labelled callouts, a close-up, sometimes a second angle, and click or tap to zoom.
 // callouts only show on the full view; zooming hides them so nothing covers the detail
 export function ProductGallery({ product }) {
   const views = [
@@ -86,7 +86,7 @@ export function ProductGallery({ product }) {
                 type="button"
                 className="view-thumb"
                 aria-pressed={itemIndex === index}
-                aria-label={item.kind === "full" ? "Full view" : "Close-up: " + item.alt}
+                aria-label={item.kind === "full" ? "Full view" : item.label + ": " + item.alt}
                 onClick={() => showView(itemIndex)}
               >
                 <img src={item.src} alt="" loading="lazy" decoding="async" />

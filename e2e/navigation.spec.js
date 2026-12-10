@@ -40,7 +40,7 @@ test("serves robots.txt and a sitemap with every product", async ({ request }) =
 });
 
 test("the page never scrolls sideways", async ({ page }) => {
-  for (const path of ["/", "/shop", "/product/1", "/checkout"]) {
+  for (const path of ["/", "/shop", "/product/1", "/product/4", "/checkout"]) {
     await openPage(page, path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);

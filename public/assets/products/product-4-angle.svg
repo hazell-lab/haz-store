@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8.8 44.2 1182.5 1182.5" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="ctop" x1="0.5868240888334652" y1="0.00759612349389599" x2="0.41317591116653485" y2="0.9924038765061041"><stop offset="0" stop-color="#D5D9DC" stop-opacity="1"/><stop offset="1" stop-color="#9EA5AC" stop-opacity="1"/></linearGradient><linearGradient id="cedge" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0" stop-color="#C9CED2" stop-opacity="1"/><stop offset="1" stop-color="#9EA5AC" stop-opacity="1"/></linearGradient></defs>
+    <ellipse data-shadow="1" cx="611" cy="778" rx="492" ry="34" fill="#1B2130" opacity="0.22" filter="url(#blur)"/><ellipse data-shadow="1" cx="611" cy="767.8" rx="383.76" ry="14.28" fill="#1B2130" opacity="0.33" filter="url(#blur-s)"/>
+    <!-- front and right edges: the lid sits on the base, split by a thin seam -->
+    <path d="M135 742 L 955 742 L 1065 442 L 1065 458 L 955 758 L 135 758 Z" fill="url(#cedge)" stroke="url(#cedge)" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M135 748.72 L 955 748.72 L 1065 448.72" fill="none" stroke="#1B2130" stroke-width="2" opacity="0.35"/>
+    
+    <!-- lid -->
+    <path d="M135 742 L 955 742 L 1065 442 L 245 442 Z" fill="url(#ctop)" stroke="url(#ctop)" stroke-width="16" stroke-linejoin="round"/>
+    <!-- light across the lid and a notch to lift it open -->
+    <path d="M285 468 L 1005 468" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.28"/>
+    <rect x="495" y="744" width="100" height="6" rx="3" fill="#1B2130" opacity="0.28"/></svg>

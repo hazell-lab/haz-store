@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="370 300 300 190" width="1200" height="760"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="back" x1="0.7499999999999999" y1="0.06698729810778065" x2="0.2500000000000001" y2="0.9330127018922194"><stop offset="0" stop-color="#3B414C" stop-opacity="1"/><stop offset="1" stop-color="#1F232A" stop-opacity="1"/></linearGradient><linearGradient id="wall" x1="0.6710100716628343" y1="0.030153689607045786" x2="0.32898992833716567" y2="0.9698463103929542"><stop offset="0" stop-color="#2340D9" stop-opacity="1"/><stop offset="1" stop-color="#8EA2FF" stop-opacity="1"/></linearGradient></defs>
-    <ellipse cx="600" cy="940" rx="360" ry="26" fill="#1B2130" opacity="0.2" filter="url(#blur)"/>
+    <ellipse data-shadow="1" cx="600" cy="940" rx="360" ry="26" fill="#1B2130" opacity="0.2" filter="url(#blur)"/><ellipse data-shadow="1" cx="600" cy="932.2" rx="280.8" ry="10.92" fill="#1B2130" opacity="0.30000000000000004" filter="url(#blur-s)"/>
     <!-- back -->
     <rect x="354" y="284" width="312" height="632" rx="58" fill="#9EA5AE"/>
     <rect x="360" y="290" width="300" height="620" rx="52" fill="url(#back)"/>

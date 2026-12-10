@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24.8 63.7 1152.1 1152.1" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
     <g transform="rotate(-6 600 600)">
-      <ellipse cx="600" cy="773" rx="460.59000000000003" ry="30" fill="#1B2130" opacity="0.22" filter="url(#blur)"/>
+      <ellipse data-shadow="1" cx="600" cy="773" rx="460.59000000000003" ry="30" fill="#1B2130" opacity="0.22" filter="url(#blur)"/><ellipse data-shadow="1" cx="600" cy="764" rx="359.26020000000005" ry="12.6" fill="#1B2130" opacity="0.33" filter="url(#blur-s)"/>
       <rect x="153.125" y="451" width="893.75" height="314" rx="26" fill="#9CA3A9" />
       <rect x="157.125" y="445" width="885.75" height="310" rx="24" fill="#CDD1D4" />
       

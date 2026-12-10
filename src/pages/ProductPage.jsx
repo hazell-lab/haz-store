@@ -4,6 +4,7 @@ import { CatalogGate } from "../components/CatalogGate.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { PriceDisplay } from "../components/PriceDisplay.jsx";
 import { ProductGallery } from "../components/ProductGallery.jsx";
+import { ProductComparison } from "../components/ProductComparison.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
 import { QuantitySelector } from "../components/QuantitySelector.jsx";
 import { RatingNote } from "../components/Rating.jsx";
@@ -231,6 +232,8 @@ function ProductDetail({ product }) {
           </dl>
         </section>
       )}
+
+      <ProductComparison product={product} products={products} />
 
       {related.items.length > 0 && (
         <section className="section section-tight pdp-more" aria-labelledby="relatedTitle">

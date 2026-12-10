@@ -412,7 +412,9 @@ function CheckoutContent() {
                     </span>
                   </div>
                   <span className="summary-name">
-                    {line.product.name} × {line.quantity}
+                    {line.product.name}
+                    {/* the badge on the drawing shows the quantity, so it is only spoken here */}
+                    <span className="visually-hidden">, quantity {line.quantity}</span>
                     <span className="summary-unit">{formatPrice(line.unitPrice)} each</span>
                   </span>
                   <span className="price">{formatPrice(line.lineTotal)}</span>

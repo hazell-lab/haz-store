@@ -164,7 +164,7 @@ export function FilterPanel({ filters, categories, priceBounds, onChange, onTogg
         <PriceRange bounds={priceBounds} min={filters.min} max={filters.max} onChange={onPriceChange} />
         <Select
           id="ratingFilter"
-          label="Rating"
+          label="Sample rating"
           value={filters.rating}
           options={RATING_OPTIONS}
           onChange={(value) => onChange("rating", value)}

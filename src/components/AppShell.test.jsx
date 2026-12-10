@@ -90,6 +90,31 @@ describe("home page", () => {
     expect(screen.queryByRole("heading", { name: "Recently viewed" })).not.toBeInTheDocument();
   });
 
+  it("tells one editor's pick in full and adds it to the bag from the home page", async () => {
+    const { user } = renderApp("/");
+    const picks = within(screen.getByRole("region", { name: "Editor's picks" }));
+    // the lead pick quotes the first stage of its long test
+    expect(picks.getByText("First week")).toBeInTheDocument();
+    await user.click(picks.getByRole("button", { name: "Add to bag: Nova Wireless Headphones" }));
+    expect(picks.getByRole("button", { name: "Added to bag: Nova Wireless Headphones" })).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem("HazStoreCart"))).toEqual([{ id: 1, quantity: 1 }]);
+    // the three short picks link to their pages
+    expect(picks.getAllByRole("listitem")).toHaveLength(3);
+  });
+
+  it("lists offers with their saving and the long test as three stages", async () => {
+    renderApp("/");
+    const offers = within(screen.getByRole("region", { name: "Current offers" }));
+    expect(offers.getAllByRole("listitem")).toHaveLength(4);
+    expect(offers.getByText("Save RM49.80")).toBeInTheDocument();
+    const story = within(screen.getByRole("region", { name: "How the long test works" }));
+    expect(story.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      "Setting it up",
+      "Living with it",
+      "Keeping it",
+    ]);
+  });
+
   it("switches spotlight products with the arrow keys", async () => {
     const { user } = renderApp("/");
     const tabs = screen.getAllByRole("tab");

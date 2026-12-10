@@ -67,6 +67,15 @@ describe("bag", () => {
   });
 });
 
+describe("empty bag", () => {
+  it("suggests the editor's picks instead of a dead end", async () => {
+    renderApp("/cart");
+    expect(await screen.findByRole("heading", { name: "Your bag is empty." })).toBeInTheDocument();
+    const suggestions = within(screen.getByRole("region", { name: "Worth starting with" }));
+    expect(suggestions.getAllByRole("article")).toHaveLength(4);
+  });
+});
+
 describe("wishlist", () => {
   it("toggles from a card, shows the count and lists the product on the wishlist page", async () => {
     const { user } = renderApp("/shop");

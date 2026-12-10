@@ -8,25 +8,25 @@ It is a portfolio project. The products, brands, prices, stock, ratings and long
 
 **[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazell-lab.github.io)
 
-![Haz Store home page: the headline Technology, edited and a labelled drawing of the Nova Wireless Headphones](docs/screenshot.png)
+![Haz Store home page: the test bench, with the headline Technology, edited and a labelled drawing of the Nova Wireless Headphones](docs/screenshot.png)
 
-| Product page                                                                                | Shop                                                                                   | Dark theme                                                  |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| ![Product page with the labelled drawing, verdict and buy box](docs/screenshot-product.png) | ![Shop with department pills, price range and product cards](docs/screenshot-shop.png) | ![Product page in the dark theme](docs/screenshot-dark.png) |
+| How it compares                                                                                 | Shop                                                                              | Dark theme                                                  |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| ![A laptop's product page comparing it with the other two laptops](docs/screenshot-product.png) | ![Shop with the price range, filters and product cards](docs/screenshot-shop.png) | ![Product page in the dark theme](docs/screenshot-dark.png) |
 
-| The desk spread                                                                      | Product page on a phone                                | Checkout on a phone                                                                       |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| ![Editorial spread with a laptop, keyboard and mouse](docs/screenshot-editorial.png) | ![Product page on a phone](docs/screenshot-mobile.png) | ![Checkout on a phone with the folded order summary](docs/screenshot-checkout-mobile.png) |
+| Editor's picks                                                                              | Home page on a phone                                | Checkout on a phone                                                                       |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ![Editor's picks: one pick told in full, three told briefly](docs/screenshot-editorial.png) | ![Home page on a phone](docs/screenshot-mobile.png) | ![Checkout on a phone with the folded order summary](docs/screenshot-checkout-mobile.png) |
 
 ## Features
 
 **Shopping**
 
-- Home page: a hero where you pick one of three products and its drawing labels its own features, the four departments, editor's picks, a desk spread written as a short piece, current offers, a plain "how the long test works" section and recently viewed
+- Home page, each section laid out for its job: the test bench (one surface where the headline, the product on test and its file share the space; pick one of three products and its drawing labels its own features), the four departments, editor's picks (one pick told in full with the first stage of its long test and an add to bag button, three told briefly), a desk spread written as a short piece, current offers as a price list on a dark band (the saving leads each line, so an offer never looks like a recommendation), how the long test works as a three-stage timeline with a plain note on what is real, and recently viewed
 - Shop page with search (with its own clear button), category pills grouped by department, one price track with two handles plus typed "from" and "to" limits, rating and availability filters that all combine, five sort options, a result count, removable filter chips, "clear all", an empty state and "show more" paging
 - Filters live in the URL (`/shop?category=Mice,Laptops&max=300`), so results can be shared, bookmarked and restored with the back button; old links with fixed price ranges still work
 - Header search with live product suggestions (keyboard friendly combobox)
-- Product pages (`/product/:id`) built around the drawing: labelled features you can hide, a close-up view and zoom, then the verdict, price, stock, quantity, add to bag, wishlist and comparison. Below sit "The long test" (first week, first month, long term), the specifications, related products (same category, then same department) and recently viewed. On phones a buy bar appears once the main button scrolls away
+- Product pages (`/product/:id`) built around the drawing: labelled features you can hide, a close-up view and zoom, then the verdict, price, stock, quantity, add to bag, wishlist and comparison. Below sit "The long test" (first week, first month, long term), the specifications, "How it compares" (a table of the product beside the others in its category, with only the specification rows they share), related products (same category, then same department) and recently viewed. On phones a buy bar appears once the main button scrolls away
 - Header departments (Audio, Computing, Phones & watches, Desk) open the shop with the matching categories, and the current one is marked
 - Compare up to three products side by side (`/compare`): price, discount, rating, stock, category and description
 
@@ -149,10 +149,10 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 119 tests in 18 files (about 90% of lines covered):
+`npm test` runs 123 tests in 18 files (about 90% of lines covered):
 
 - unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader (including cleaning product specs), product meta tags and schema.org data, that every product has its drawing, close-up, link preview image, verdict and three long-test notes, related products widening from category to department, and the security policy (every inline script's hash is allowed)
-- DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, undoing a removal or a cleared bag, typed price limits, the search clear button, wishlist and "move all", compare, product pages and their specifications, the department links in the header, the desk edit, the demo checkout (progress steps, errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
+- DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, undoing a removal or a cleared bag, typed price limits, the search clear button, wishlist and "move all", compare, product pages and their specifications, the department links in the header, the desk edit, the editor's picks (adding the lead pick), the offers list and the long test timeline, the product comparison table, the empty bag's suggestions, the demo checkout (progress steps, errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
 
 `npm run test:e2e` runs 45 Playwright tests against the production build, on a desktop and a phone screen (90 runs; one phone-only test is skipped on desktop):
 
@@ -246,7 +246,7 @@ The dark theme swaps Porcelain for a blue-black `#11151E`, keeps the plates lit 
 
 **Decisions.**
 
-- Product cards show the verdict instead of a list of badges, so the grid reads like a shortlist.
+- Product cards show the verdict instead of a list of badges, so the grid reads like a shortlist. Sample ratings stay off the cards and appear only on the product page, next to the words "sample rating"; the shop's rating filter and sort say "Sample rating" too.
 - Ratings are labelled as sample ratings, not customer reviews, everywhere they appear. The long test is labelled as an illustrative review written for the demo, and the specifications as sample data for a fictional product.
 - The header and the shop use the same four departments (Audio, Computing, Phones & watches, Desk), and the product page breadcrumb follows them too.
 - One load animation: the hero drawing settles and its feature labels draw in one after another. Other motion only answers something you did (opening the bag, adding to it). All of it stops with "reduce motion".

@@ -4,11 +4,11 @@ import { getDealLabel } from "../utils/pricing.js";
 import { Icon } from "./Icon.jsx";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
-import { RatingBadge } from "./Rating.jsx";
 import { StockText } from "./StockText.jsx";
 
 // one product tile: the drawing on its plate, the verdict, price and an always visible add button
-// (nothing is hidden behind hover, so touch screens get the same controls)
+// (nothing is hidden behind hover, so touch screens get the same controls). ratings are sample numbers,
+// so they live on the product page next to that label, not on every card
 function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index = 0, animate = false, eager = false }) {
   const outOfStock = product.stock === 0;
   const [added, setAdded] = useState(false);
@@ -60,10 +60,7 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
         </h3>
         {product.verdict && <p className="product-verdict">{product.verdict}</p>}
         <div className="product-foot">
-          <div className="product-foot-text">
-            <PriceDisplay product={product} />
-            <RatingBadge rating={product.rating} />
-          </div>
+          <PriceDisplay product={product} />
           <button
             type="button"
             className={"quick-add" + (added ? " added" : "")}

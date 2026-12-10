@@ -40,6 +40,21 @@ describe("product page", () => {
     expect(specs.getAllByRole("term")).toHaveLength(5);
   });
 
+  it("compares the product with the others in its category, row by shared specification", async () => {
+    renderApp("/product/4");
+    const table = within(await screen.findByRole("table"));
+    expect(table.getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      expect.stringContaining("Aero Slim Laptop 14"),
+      expect.stringContaining("Aero Book 15 Creator"),
+      expect.stringContaining("Nova Go Laptop 13"),
+    ]);
+    // graphics is only listed for one laptop, so it is not a row; battery life is shared by two
+    expect(table.queryByRole("rowheader", { name: "Graphics" })).not.toBeInTheDocument();
+    expect(table.getByRole("rowheader", { name: "Battery life" })).toBeInTheDocument();
+    expect(table.getByText("This product")).toBeInTheDocument();
+    expect(table.getByRole("link", { name: "Nova Go Laptop 13" })).toHaveAttribute("href", "/product/6");
+  });
+
   it("caps the quantity at what is left in stock", async () => {
     // product 5 has 4 in stock, 3 are already in the bag
     window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify([{ id: 5, quantity: 3 }]));

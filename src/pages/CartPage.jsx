@@ -3,28 +3,42 @@ import { CartItem } from "../components/CartItem.jsx";
 import { CartTotals, ShipProgress } from "../components/CartSummary.jsx";
 import { CatalogGate } from "../components/CatalogGate.jsx";
 import { Icon } from "../components/Icon.jsx";
+import { ProductGrid } from "../components/ProductGrid.jsx";
 import { EmptyState } from "../components/States.jsx";
+import { FEATURED_LIMIT } from "../config.js";
+import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
+import { getFeatured } from "../utils/catalog.js";
 import { ROUTE_META } from "../utils/routeMeta.js";
 
 function CartContent() {
   const { lines, totals, setQuantity, remove, clear } = useCart();
+  const { products } = useCatalog();
 
+  // an empty bag points somewhere: the editor's picks, ready to add
   if (lines.length === 0) {
     return (
-      <EmptyState
-        icon="bag"
-        headingLevel={2}
-        title="Your bag is empty."
-        action={
-          <Link to="/shop" className="btn btn-primary">
-            Browse the collection
-          </Link>
-        }
-      >
-        Products you add will show up here, and they stay saved on this device.
-      </EmptyState>
+      <>
+        <EmptyState
+          icon="bag"
+          headingLevel={2}
+          title="Your bag is empty."
+          action={
+            <Link to="/shop" className="btn btn-primary">
+              Browse the collection
+            </Link>
+          }
+        >
+          Products you add will show up here, and they stay saved on this device.
+        </EmptyState>
+        <section className="cart-suggestions" aria-labelledby="suggestTitle">
+          <h2 className="section-title section-title-small" id="suggestTitle">
+            Worth starting with
+          </h2>
+          <ProductGrid products={getFeatured(products, FEATURED_LIMIT).slice(0, 4)} />
+        </section>
+      </>
     );
   }
 

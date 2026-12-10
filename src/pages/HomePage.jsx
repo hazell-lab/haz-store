@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { CatalogGate } from "../components/CatalogGate.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
 import { DEALS_LIMIT, FEATURED_LIMIT } from "../config.js";
@@ -8,7 +7,9 @@ import { useRecentlyViewed } from "../hooks/useRecentlyViewed.js";
 import { getDeals, getFeatured } from "../utils/catalog.js";
 import { Departments } from "./home/Departments.jsx";
 import { DeskEditorial } from "./home/DeskEditorial.jsx";
+import { EditorsPicks } from "./home/EditorsPicks.jsx";
 import { Hero } from "./home/Hero.jsx";
+import { OffersBand } from "./home/OffersBand.jsx";
 import { SectionHeader } from "./home/SectionHeader.jsx";
 import { Story } from "./home/Story.jsx";
 
@@ -35,38 +36,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-alt" id="featured" aria-labelledby="featuredTitle">
-        <div className="container">
-          <SectionHeader
-            title="Editor's picks"
-            id="featuredTitle"
-            subtitle="The products with the clearest verdicts, one from almost every corner of the store."
-            action={
-              <Link to="/shop" className="btn-link">
-                Shop all products
-              </Link>
-            }
-          />
-          <CatalogGate skeletons={4}>
-            <ProductGrid products={getFeatured(products, FEATURED_LIMIT).slice(0, 4)} emptyIcon="star" emptyMessage="No picks yet." />
-          </CatalogGate>
-        </div>
-      </section>
+      {ready && <EditorsPicks products={getFeatured(products, FEATURED_LIMIT).slice(0, 4)} />}
 
       {ready && <DeskEditorial products={products} />}
 
-      <section className="section section-alt" id="deals" aria-labelledby="dealsTitle">
-        <div className="container">
-          <SectionHeader
-            title="Current offers"
-            id="dealsTitle"
-            subtitle="The biggest discounts right now. The price on the card is the price you pay."
-          />
-          <CatalogGate skeletons={4}>
-            <ProductGrid products={getDeals(products, DEALS_LIMIT)} emptyIcon="star" emptyMessage="No offers right now." />
-          </CatalogGate>
-        </div>
-      </section>
+      {ready && <OffersBand products={getDeals(products, DEALS_LIMIT)} />}
 
       <Story />
 

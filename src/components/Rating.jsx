@@ -23,8 +23,7 @@ export function RatingNote({ rating }) {
     <p className="rating rating-note">
       <Icon name="star" className="icon-fill" />
       <span>
-        <strong>{rating.toFixed(1)}</strong> sample rating
-        <span className="rating-note-source">, not from customer reviews</span>
+        <strong>{rating.toFixed(1)}</strong> sample rating, not from customer reviews
       </span>
     </p>
   );

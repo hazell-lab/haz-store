@@ -1,7 +1,5 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { formatPrice } from "../utils/format.js";
-import { getSalePrice } from "../utils/pricing.js";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
 
@@ -39,7 +37,7 @@ export function SpotlightTabs({ spotlight }) {
   }
 
   return (
-    <div className="spotlight-tabs" role="tablist" aria-label="Spotlight products" onKeyDown={handleKeyDown}>
+    <div className="spotlight-tabs" role="tablist" aria-label="Products on the bench" onKeyDown={handleKeyDown}>
       {products.map((item, itemIndex) => {
         const selected = itemIndex === index;
         return (
@@ -61,7 +59,6 @@ export function SpotlightTabs({ spotlight }) {
               <img src={item.image} alt="" decoding="async" />
             </span>
             <span className="spotlight-name">{item.name}</span>
-            <span className="spotlight-price">{formatPrice(getSalePrice(item))}</span>
           </button>
         );
       })}
@@ -69,7 +66,8 @@ export function SpotlightTabs({ spotlight }) {
   );
 }
 
-// the selected product on its plate, with its callouts drawing in one after another
+// the selected product on the bench, with its callouts drawing in one after another,
+// and its file (name, verdict, price) along the bottom edge
 export function SpotlightStage({ spotlight }) {
   const { product, index } = spotlight;
   if (!product) {
@@ -122,7 +120,6 @@ export function SpotlightTabsPlaceholder({ count }) {
         <div className="spotlight-tab" key={itemIndex}>
           <span className="spotlight-thumb" />
           <span className="spotlight-name">&nbsp;</span>
-          <span className="spotlight-price">&nbsp;</span>
         </div>
       ))}
     </div>

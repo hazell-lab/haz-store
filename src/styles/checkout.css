@@ -647,3 +647,10 @@
         width: 100%;
     }
 }
+
+/* the empty bag's suggestions */
+.cart-suggestions {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+}

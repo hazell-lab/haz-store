@@ -1,21 +1,19 @@
-import { Icon } from "../../components/Icon.jsx";
-
-// how the store works, said plainly: what is real here and what is sample content
-const POINTS = [
+// how the long test works: the same three stages every product page uses, then what is real here, said plainly
+const STAGES = [
   {
-    icon: "eye",
-    title: "The products are fictional",
-    text: "Every product, brand and price is made up for this portfolio project. The drawings are original, so nothing borrows a real brand's photos.",
+    when: "First week",
+    title: "Setting it up",
+    text: "Fit, setup and first impressions. The part most shop pages already cover, so we keep it short.",
   },
   {
-    icon: "star",
-    title: "The reviews are illustrative",
-    text: "Each long test is written to show how a year-long review could read. Nobody has used these products, and ratings are sample numbers, not customer reviews.",
+    when: "First month",
+    title: "Living with it",
+    text: "The daily routine: battery on a real commute, the keyboard after a deadline, the watch strap in the rain.",
   },
   {
-    icon: "card",
-    title: "Nothing is charged or shipped",
-    text: "The bag, checkout and order history work, but they only save to this browser. No payment details are asked for.",
+    when: "Long term",
+    title: "Keeping it",
+    text: "What wears first, what can be replaced or repaired, and whether it would still be worth buying again.",
   },
 ];
 
@@ -23,22 +21,31 @@ export function Story() {
   return (
     <section className="section story" id="story" aria-labelledby="storyTitle">
       <div className="container story-inner">
-        <h2 className="section-title story-title" id="storyTitle">
-          How the long test works
-        </h2>
-        <p className="prose story-lead">
-          Most product pages tell you how something feels on day one. Haz Store is built around the questions that come later: does the
-          battery still last, does the keyboard still feel right, would you buy it again.
-        </p>
-        <ul className="story-points">
-          {POINTS.map((point) => (
-            <li key={point.title}>
-              <Icon name={point.icon} />
-              <h3>{point.title}</h3>
-              <p>{point.text}</p>
+        <div className="story-intro">
+          <h2 className="section-title" id="storyTitle">
+            How the long test works
+          </h2>
+          <p className="prose story-lead">
+            Most product pages tell you how something feels on day one. Every product here is written up around the questions that come
+            later: does the battery still last, does the keyboard still feel right, would you buy it again.
+          </p>
+        </div>
+
+        <ol className="story-stages">
+          {STAGES.map((stage) => (
+            <li key={stage.when} className="story-stage">
+              <p className="story-when">{stage.when}</p>
+              <h3 className="story-stage-title">{stage.title}</h3>
+              <p className="story-stage-text">{stage.text}</p>
             </li>
           ))}
-        </ul>
+        </ol>
+
+        <p className="story-honest">
+          <strong>What is real here.</strong> Haz Store is a portfolio project. The products, prices and drawings are made up, the long test
+          notes show how a year-long review could read rather than results from real use, and ratings are sample numbers. The bag, checkout
+          and order history work, but nothing is charged or shipped.
+        </p>
       </div>
     </section>
   );

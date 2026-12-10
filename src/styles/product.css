@@ -455,6 +455,133 @@
     gap: var(--space-3);
 }
 
+/* how it compares: the product beside the others in its category. no boxes, the columns carry it */
+.pdp-compare {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-8) 0 var(--space-6);
+}
+
+.pdp-compare-head {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.compare-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius-panel);
+}
+
+.compare-scroll:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.compare-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 14px var(--space-4) 14px 0;
+    text-align: left;
+    vertical-align: top;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+
+.compare-table tbody tr {
+    border-top: 1px solid var(--line);
+}
+
+.compare-table tbody th {
+    width: 11rem;
+    font-weight: 500;
+    color: var(--ink-3);
+}
+
+.compare-table thead th {
+    padding-bottom: var(--space-4);
+    vertical-align: bottom;
+}
+
+.compare-plate {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 4 / 3;
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-panel);
+    background: radial-gradient(circle at 50% 45%, var(--plate-glow), var(--plate) 72%);
+}
+
+.compare-plate img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+}
+
+/* the column for the page you are on is the one in cobalt */
+.compare-table thead th.is-current .compare-plate {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.compare-name {
+    display: grid;
+    gap: 2px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+a.compare-name {
+    text-underline-offset: 3px;
+}
+
+a.compare-name:hover {
+    text-decoration: underline;
+}
+
+.compare-current {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.compare-price {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.compare-verdict {
+    font-family: var(--font-read);
+    color: var(--ink-2);
+}
+
+.compare-none {
+    color: var(--ink-3);
+}
+
+/* phones: the table scrolls sideways, the row names stay put */
+@media (max-width: 600px) {
+    .compare-table {
+        min-width: 560px;
+    }
+
+    .compare-table tbody th,
+    .compare-table thead td {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: 6.5rem;
+        background: var(--paper);
+    }
+}
+
 .spec-table > div {
     display: grid;
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);

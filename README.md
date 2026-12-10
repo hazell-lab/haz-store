@@ -2,23 +2,28 @@
 
 [![CI](https://github.com/hazell-lab/haz-store/actions/workflows/ci.yml/badge.svg)](https://github.com/hazell-lab/haz-store/actions/workflows/ci.yml)
 
-Haz Store is a responsive e-commerce frontend for a fictional electronics shop, with a bold, product-first look: black and white, one signal yellow, and a heavy grotesk typeface. Version 2 rebuilds the original vanilla JavaScript site as a **React + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite.
+Haz Store is a responsive e-commerce frontend for a fictional electronics shop, with a quiet, editorial look: warm paper tones, charcoal type with no colour accent, and one clean sans typeface. Version 2 rebuilds the original vanilla JavaScript site as a **React + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite.
 
 It is a portfolio project. Products, prices and stock are sample data, and the checkout is a clearly labelled demo: no order is sent anywhere, no payment is taken and nothing is shipped.
 
 **[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazell-lab.github.io)
 
-![HazStore storefront](docs/screenshot.png)
+![Haz Store home page](docs/screenshot.png)
+
+| Product page                                                                             | The desk edit                                                                            | Phone                                               |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| ![Product page with gallery, delivery promises and buy box](docs/screenshot-product.png) | ![Editorial section pairing a laptop, keyboard and mouse](docs/screenshot-editorial.png) | ![Home page on a phone](docs/screenshot-mobile.png) |
 
 ## Features
 
 **Shopping**
 
-- Home page with a product spotlight, departments, editor's selection, offers, top rated (by real rating data) and recently viewed
+- Home page in editorial sections: an asymmetric hero with a numbered spotlight index, a department index with a live preview, the featured edit, "The desk edit" (a laptop, keyboard and mouse shown together), offers on a dark band, the store story with real catalog numbers, and recently viewed
 - Shop page with search, several categories at once, a price range slider, rating and availability filters that all combine, five sort options, a result count, removable filter chips, "clear all", an empty state and "show more" paging
 - Filters live in the URL (`/shop?category=Mice,Laptops&max=300`), so results can be shared, bookmarked and restored with the back button; old links with fixed price ranges still work
 - Header search with live product suggestions (keyboard friendly combobox)
-- Product pages (`/product/:id`) with image zoom, price and discount, stock, quantity selector, add to bag, wishlist, a details list built only from real product fields, related products and recently viewed
+- Product pages (`/product/:id`) with a sticky gallery and image zoom, delivery, returns and warranty notes, price and discount, stock, quantity selector, add to bag, wishlist, a specifications table from the product data, related products and recently viewed
+- Header departments (Audio, Computing, Phones & watches, Desk) open the shop with the matching categories, and the current one is marked
 - Compare up to three products side by side (`/compare`): price, discount, rating, stock, category and description
 
 **Bag, wishlist and checkout**
@@ -26,7 +31,7 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - Slide-in bag drawer and a full bag page, with quantity limits based on stock and a free shipping progress bar (free from RM300, otherwise RM10)
 - Wishlist page with a heart toggle on every product card and "Move all to bag" (out of stock products stay saved)
 - Recently viewed products (newest first, no duplicates, last six)
-- Demo checkout with field validation (Malaysian phone numbers, 5-digit postcodes), a loading state and a confirmation that survives a page refresh; no card or bank details are ever asked for
+- Demo checkout with a Bag → Details → Confirmation progress bar, field validation (Malaysian phone numbers, 5-digit postcodes), a loading state and a confirmation that survives a page refresh; no card or bank details are ever asked for
 - One openly shown demo promo code (`HAZDEMO10`, 10% off the subtotal; free shipping is counted after the discount)
 - Demo order history (`/orders`) with "Buy again"; it keeps only products, prices and the order number, never the name, email or address
 - Bag, wishlist, recently viewed, comparison, demo orders and theme are saved in local storage, checked against the catalog on load and kept in sync between tabs
@@ -38,7 +43,7 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - Keyboard accessible throughout: focus moves to the page heading after navigation, drawers trap focus and close with Escape, labels and live regions everywhere
 - Animations are turned off for users who enable "reduce motion"
 - Pages other than home are code split and load on first visit
-- Self-hosted, preloaded font and WebP photos; space is reserved while content loads, so the page does not jump
+- Self-hosted, preloaded variable font (Inter Tight) and WebP photos; space is reserved while content loads, so the page does not jump
 - Page titles and descriptions per route, a link preview image, `robots.txt` and a `sitemap.xml` generated from the catalog at build time
 - Every product page is pre-rendered at build time with its own title, description, link preview tags and schema.org product data, so search engines and link previews see the product without running JavaScript
 - A strict Content Security Policy in a meta tag: scripts, styles, fonts and data only load from the site itself, and the inline theme script is allowed by its hash
@@ -52,7 +57,7 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - ESLint (with the React hooks rules) and Prettier
 - GitHub Actions for continuous integration
 - CSS with custom properties, grid and flexbox (no CSS framework)
-- Archivo variable font, self-hosted with Fontsource, and inline SVG icons
+- Inter Tight variable font, self-hosted with Fontsource, and inline SVG icons
 
 ## Getting started
 
@@ -125,7 +130,7 @@ haz-store/
 ├── .github/workflows/
 │   ├── ci.yml                 # lint, tests, build and browser tests on every push
 │   └── pages.yml              # publishes the site to github pages
-├── docs/                      # screenshot
+├── docs/                      # screenshots
 ├── .gitattributes             # lf line endings on every os
 ├── eslint.config.js
 ├── playwright.config.js
@@ -137,10 +142,10 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 107 tests in 16 files (about 89% of lines covered):
+`npm test` runs 111 tests in 16 files (about 89% of lines covered):
 
-- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
-- DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, wishlist and "move all", compare, product pages, the demo checkout (errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
+- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader (including cleaning product specs), product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
+- DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, wishlist and "move all", compare, product pages and their specifications, the department links in the header, the desk edit, the demo checkout (progress steps, errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
 
 `npm run test:e2e` runs 45 Playwright tests against the production build, on a desktop and a phone screen (90 runs; one phone-only test is skipped on desktop):
 
@@ -165,7 +170,7 @@ GitHub Pages has no rewrites, so the build writes a real file for every page: `s
 
 ## Lighthouse
 
-Run on the live GitHub Pages site on 8 December 2026, Lighthouse 13:
+Run on the live GitHub Pages site on 8 December 2026, Lighthouse 13, before the editorial redesign (to be run again once it is deployed):
 
 | Page    | Mobile (perf / a11y / best practices / SEO) | Desktop               |
 | ------- | ------------------------------------------- | --------------------- |
@@ -190,28 +195,37 @@ Add an object to the `products` array in `public/data/products.json` and put the
   "stock": 20,
   "image": "/assets/images/product-21.webp",
   "description": "Small Bluetooth speaker with deep bass.",
-  "featured": false
+  "featured": false,
+  "specs": { "Battery life": "Up to 12 hours", "Connection": "Bluetooth 5.3", "Weight": "310 g" }
 }
 ```
 
 - `id` must be unique and `category` must match a name in `categories`
 - `discount` is a percentage; the sale price is calculated
 - `featured: true` puts the product in the editor's selection and the hero spotlight
+- `specs` is optional: text label and value pairs shown in the product page's specifications table (anything else is dropped)
 - Entries with missing fields are skipped instead of breaking the page; a missing image shows a placeholder
 
 ## Design
 
-- **Type:** Archivo only, as a variable font. Headings, the logo and big prices use the expanded width at weight 800–900; body text and labels use the normal width.
-- **Colour:** white `#ffffff` and black `#0a0a0a`, product tiles on light grey `#f0f0f0`, and one accent, signal yellow `#ffd60a`, always behind black text. The dark theme uses true black with the same yellow.
-- **Shape:** hard 0px corners, 2px borders and no soft shadows.
-- **Contrast:** black on yellow is about 14:1, and secondary text meets WCAG AA in both themes.
+Version 2.1 replaces the black, white and yellow look with a calmer, editorial one. The aim is a shop that feels chosen rather than stacked: fewer, larger images, more paper, and type that does the work.
+
+- **Type:** Inter Tight only, as a variable font. Large headings are set light (weight 250–300) with tight tracking, and the second half of a heading is set in a softer grey instead of italics. Body text is regular, labels and buttons medium to semibold; small uppercase labels with wide tracking mark each section.
+- **Colour:** monochrome. Warm paper `#f6f2eb`, charcoal ink `#1d1b18` with two greys for secondary text, and product plates in a stone tone `#ebe5da` (the white-background photos are blended into them). There is no colour accent: sale prices are semibold ink next to the struck-through old price, sale badges are outlined ink tags, and the bag count is an ink dot. Only form errors and the in-stock dot use colour. Dark sections use the same charcoal; the dark theme is a warm near-black that keeps the plates light so the photos still read.
+- **Shape and space:** square buttons and plates, 1px hairlines instead of boxes and shadows, generous spacing on an 8px scale, and a 1440px container.
+- **Layout:** each page has its own rhythm: an asymmetric hero, a numbered department index, a featured grid led by one large product, a two-image editorial, a dark offers band and a centred story. Product pages keep the gallery fixed while the details scroll.
+- **Motion:** short reveals, underline draws and image lifts on hover, all turned off with "reduce motion".
+- **Contrast:** every text colour meets WCAG AA in both themes (secondary text is 5.2:1 on paper), and axe finds no problems on any page.
+- **Tokens:** every colour, size, space and duration lives in `src/styles/tokens.css`.
+
+The art direction drew lessons from Aesop (paper tones and light, airy headings), COS (quiet grids and small product captions), the Apple Store (a fixed gallery with stepped buying details) and Bang & Olufsen (asymmetric image pairs and short statements), with the idea of mixing editorial pieces into the product grid taken from editorial shops such as SSENSE. Nothing is copied from them: the layout, wordmark, copy and palette are Haz Store's own.
 
 ## Future improvements
 
 - Real backend, accounts and order history
 - A real payment provider (in its test mode first)
 - Product reviews and more photos per product
-- Product data such as specs and release dates, so "new arrivals" and spec tables can be shown honestly
+- Release dates in the product data, so "new arrivals" can be shown honestly
 
 ## Author
 

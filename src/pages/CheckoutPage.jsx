@@ -61,6 +61,28 @@ function saveLastOrder(order) {
   }
 }
 
+// where the customer is in the flow: bag, details, confirmation
+const CHECKOUT_STEPS = ["Bag", "Details", "Confirmation"];
+
+function CheckoutSteps({ current }) {
+  return (
+    <ol className="checkout-steps" aria-label="Checkout progress">
+      {CHECKOUT_STEPS.map((label, index) => {
+        const state = index < current ? "done" : index === current ? "current" : "next";
+        return (
+          <li key={label} className={"is-" + state} aria-current={state === "current" ? "step" : undefined}>
+            <span className="checkout-step-num" aria-hidden="true">
+              {index < current ? <Icon name="check" /> : index + 1}
+            </span>
+            {index === 0 && state === "done" ? <Link to="/cart">{label}</Link> : label}
+            {state === "done" && <span className="visually-hidden"> (completed)</span>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function OrderSuccess({ order }) {
   const ref = useRef(null);
 
@@ -257,7 +279,12 @@ function CheckoutContent() {
   }
 
   if (order) {
-    return <OrderSuccess order={order} />;
+    return (
+      <>
+        <CheckoutSteps current={2} />
+        <OrderSuccess order={order} />
+      </>
+    );
   }
 
   if (lines.length === 0) {
@@ -281,114 +308,117 @@ function CheckoutContent() {
   });
 
   return (
-    <div className="checkout-layout">
-      <form className="checkout-form" noValidate onSubmit={handleSubmit} aria-busy={submitting}>
-        <fieldset className="form-step">
-          <legend className="form-title">
-            <span className="step-num">1</span> Customer information
-          </legend>
-          <div className="form-grid">
-            <FormField {...field("fullName")} label="Full name" autoComplete="name" full />
-            <FormField {...field("email")} label="Email" type="email" autoComplete="email" />
-            <FormField {...field("phone")} label="Phone number" type="tel" autoComplete="tel" placeholder="012-345 6789" />
-          </div>
-        </fieldset>
+    <>
+      <CheckoutSteps current={1} />
+      <div className="checkout-layout">
+        <form className="checkout-form" noValidate onSubmit={handleSubmit} aria-busy={submitting}>
+          <fieldset className="form-step">
+            <legend className="form-title">
+              <span className="step-num">1</span> Customer information
+            </legend>
+            <div className="form-grid">
+              <FormField {...field("fullName")} label="Full name" autoComplete="name" full />
+              <FormField {...field("email")} label="Email" type="email" autoComplete="email" />
+              <FormField {...field("phone")} label="Phone number" type="tel" autoComplete="tel" placeholder="012-345 6789" />
+            </div>
+          </fieldset>
 
-        <fieldset className="form-step">
-          <legend className="form-title">
-            <span className="step-num">2</span> Shipping address
-          </legend>
-          <div className="form-grid">
-            <FormField {...field("address")} label="Address" autoComplete="street-address" full />
-            <FormField {...field("city")} label="City" autoComplete="address-level2" />
-            <FormField {...field("postcode")} label="Postcode" inputMode="numeric" autoComplete="postal-code" maxLength={5} />
-            <FormField {...field("state")} label="State" as="select" autoComplete="address-level1" full>
-              <option value="">Select state</option>
-              {MALAYSIAN_STATES.map((state) => (
-                <option key={state} value={state}>
-                  {state}
-                </option>
-              ))}
-            </FormField>
-          </div>
-        </fieldset>
+          <fieldset className="form-step">
+            <legend className="form-title">
+              <span className="step-num">2</span> Shipping address
+            </legend>
+            <div className="form-grid">
+              <FormField {...field("address")} label="Address" autoComplete="street-address" full />
+              <FormField {...field("city")} label="City" autoComplete="address-level2" />
+              <FormField {...field("postcode")} label="Postcode" inputMode="numeric" autoComplete="postal-code" maxLength={5} />
+              <FormField {...field("state")} label="State" as="select" autoComplete="address-level1" full>
+                <option value="">Select state</option>
+                {MALAYSIAN_STATES.map((state) => (
+                  <option key={state} value={state}>
+                    {state}
+                  </option>
+                ))}
+              </FormField>
+            </div>
+          </fieldset>
 
-        <fieldset className="form-step payment-options" disabled={submitting}>
-          <legend className="form-title">
-            <span className="step-num">3</span> Payment method
-          </legend>
-          {PAYMENT_METHODS.map((method) => (
-            <label className="payment-option" key={method.value}>
-              <input
-                type="radio"
-                name="payment"
-                value={method.value}
-                checked={values.payment === method.value}
-                onChange={() => update("payment", method.value)}
-              />
-              <span className="payment-tile">
-                <Icon name={method.icon} /> {method.value}
-              </span>
-            </label>
-          ))}
-          <p className="form-note payment-note">Demo only: no card or bank details are asked for, and no payment is taken.</p>
-        </fieldset>
-
-        <button
-          type="submit"
-          className={"btn btn-primary btn-full btn-large place-order" + (submitting ? " is-loading" : "")}
-          disabled={submitting}
-        >
-          {submitting ? (
-            <>
-              <span className="spinner" aria-hidden="true" /> Placing demo order&hellip;
-            </>
-          ) : (
-            <>
-              Place demo order <span className="place-order-total">{formatPrice(totals.total)}</span>
-            </>
-          )}
-        </button>
-        <p className="form-note">By placing this demo order you agree that nothing will actually be charged or shipped.</p>
-      </form>
-
-      <aside className="order-summary" aria-labelledby="summaryTitle">
-        <h2 className="form-title" id="summaryTitle">
-          Order summary
-        </h2>
-        <ul className="summary-list">
-          {lines.map((line) => (
-            <li className="summary-item" key={line.id}>
-              <div className="summary-thumb">
-                <ProductImage src={line.product.image} alt="" />
-                <span className="summary-qty" aria-hidden="true">
-                  {line.quantity}
+          <fieldset className="form-step payment-options" disabled={submitting}>
+            <legend className="form-title">
+              <span className="step-num">3</span> Payment method
+            </legend>
+            {PAYMENT_METHODS.map((method) => (
+              <label className="payment-option" key={method.value}>
+                <input
+                  type="radio"
+                  name="payment"
+                  value={method.value}
+                  checked={values.payment === method.value}
+                  onChange={() => update("payment", method.value)}
+                />
+                <span className="payment-tile">
+                  <Icon name={method.icon} /> {method.value}
                 </span>
-              </div>
-              <span className="summary-name">
-                {line.product.name} × {line.quantity}
-                <span className="summary-unit">{formatPrice(line.unitPrice)} each</span>
-              </span>
-              <span className="price">{formatPrice(line.lineTotal)}</span>
+              </label>
+            ))}
+            <p className="form-note payment-note">Demo only: no card or bank details are asked for, and no payment is taken.</p>
+          </fieldset>
+
+          <button
+            type="submit"
+            className={"btn btn-primary btn-full btn-large place-order" + (submitting ? " is-loading" : "")}
+            disabled={submitting}
+          >
+            {submitting ? (
+              <>
+                <span className="spinner" aria-hidden="true" /> Placing demo order&hellip;
+              </>
+            ) : (
+              <>
+                Place demo order <span className="place-order-total">{formatPrice(totals.total)}</span>
+              </>
+            )}
+          </button>
+          <p className="form-note">By placing this demo order you agree that nothing will actually be charged or shipped.</p>
+        </form>
+
+        <aside className="order-summary" aria-labelledby="summaryTitle">
+          <h2 className="form-title" id="summaryTitle">
+            Order summary
+          </h2>
+          <ul className="summary-list">
+            {lines.map((line) => (
+              <li className="summary-item" key={line.id}>
+                <div className="summary-thumb">
+                  <ProductImage src={line.product.image} alt="" />
+                  <span className="summary-qty" aria-hidden="true">
+                    {line.quantity}
+                  </span>
+                </div>
+                <span className="summary-name">
+                  {line.product.name} × {line.quantity}
+                  <span className="summary-unit">{formatPrice(line.unitPrice)} each</span>
+                </span>
+                <span className="price">{formatPrice(line.lineTotal)}</span>
+              </li>
+            ))}
+          </ul>
+          <ShipProgress totals={totals} />
+          <PromoCode promo={promo} onApply={setPromo} onRemove={() => setPromo(null)} disabled={submitting} />
+          <CartTotals totals={totals} />
+          <Link to="/cart" className="btn-link btn-link-muted summary-edit">
+            Edit bag
+          </Link>
+          <ul className="summary-notes">
+            <li>
+              <Icon name="return" /> Returns within 14 days
             </li>
-          ))}
-        </ul>
-        <ShipProgress totals={totals} />
-        <PromoCode promo={promo} onApply={setPromo} onRemove={() => setPromo(null)} disabled={submitting} />
-        <CartTotals totals={totals} />
-        <Link to="/cart" className="btn-link btn-link-muted summary-edit">
-          Edit bag
-        </Link>
-        <ul className="summary-notes">
-          <li>
-            <Icon name="return" /> Returns within 14 days
-          </li>
-          <li>
-            <Icon name="shield" /> 1-year warranty included
-          </li>
-        </ul>
-      </aside>
-    </div>
+            <li>
+              <Icon name="shield" /> 1-year warranty included
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </>
   );
 }
 

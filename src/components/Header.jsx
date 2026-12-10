@@ -11,8 +11,7 @@ export function Logo({ className = "logo" }) {
   return (
     // the visible words are the link name, so speech users can say what they see
     <Link to="/" className={className}>
-      <span className="logo-word">Haz</span> <span className="logo-dot" aria-hidden="true" />
-      <span className="logo-sub">Store</span>
+      <span className="logo-word">Haz</span> <span className="logo-sub">Store</span>
     </Link>
   );
 }
@@ -26,14 +25,27 @@ function ThemeIcons() {
   );
 }
 
-// home sections are plain links with a hash, the shop is its own page
+// the shop is its own page, departments open it filtered to one or more categories
 const NAV_LINKS = [
-  { to: "/shop", label: "Shop", page: true },
-  { to: "/#categories", label: "Categories" },
-  { to: "/#featured", label: "Selection" },
-  { to: "/#deals", label: "Offers" },
-  { to: "/#about", label: "About" },
+  { to: "/shop", label: "Shop all", page: true },
+  { to: "/shop?category=Headphones", label: "Audio" },
+  { to: "/shop?category=Laptops", label: "Computing" },
+  { to: "/shop?category=Smartphones,Smartwatches", label: "Phones & watches" },
+  { to: "/shop?category=Keyboards,Mice,Accessories", label: "Desk" },
+  { to: "/#story", label: "Our story" },
 ];
+
+// "shop all" is current on the unfiltered shop, a department when the shop shows exactly its selection
+function getCurrent(location, link) {
+  const [path, rest = ""] = link.to.split(/(?=[?#])/);
+  if (location.pathname !== path) {
+    return undefined;
+  }
+  if (link.page) {
+    return new URLSearchParams(location.search).has("category") ? undefined : "page";
+  }
+  return decodeURIComponent(location.search + location.hash) === rest ? "location" : undefined;
+}
 
 export function Header() {
   const { totals } = useCart();
@@ -86,7 +98,7 @@ export function Header() {
       return undefined;
     }
     document.body.classList.add("no-scroll");
-    const media = window.matchMedia("(min-width: 901px)");
+    const media = window.matchMedia("(min-width: 1101px)");
     function onKey(event) {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -149,25 +161,30 @@ export function Header() {
   }
 
   const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-  const isHashActive = (to) => location.pathname === "/" && location.hash === to.slice(1);
 
   return (
     <header className={"header" + (scrolled ? " is-scrolled" : "")} id="header" ref={headerRef}>
       <div className="container nav">
+        <button
+          type="button"
+          ref={menuToggleRef}
+          className="icon-btn menu-toggle"
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="navLinks"
+        >
+          <Icon name={menuOpen ? "close" : "menu"} />
+        </button>
+
         <Logo />
 
         <nav className={"nav-links" + (menuOpen ? " open" : "")} id="navLinks" aria-label="Main navigation">
-          {NAV_LINKS.map((link) =>
-            link.page ? (
-              <NavLink key={link.to} to={link.to}>
-                {link.label}
-              </NavLink>
-            ) : (
-              <Link key={link.to} to={link.to} aria-current={isHashActive(link.to) ? "location" : undefined}>
-                {link.label}
-              </Link>
-            ),
-          )}
+          {NAV_LINKS.map((link) => (
+            <Link key={link.to} to={link.to} aria-current={getCurrent(location, link)}>
+              {link.label}
+            </Link>
+          ))}
           <div className="nav-extra">
             <NavLink className="nav-extra-btn" to="/wishlist">
               <Icon name="heart" /> Wishlist{wishlistCount > 0 ? " (" + wishlistCount + ")" : ""}
@@ -214,24 +231,14 @@ export function Header() {
             aria-controls="cartDrawer"
             onAnimationEnd={() => setBump(false)}
           >
+            <span className="bag-label">Bag</span>
             <Icon name="bag" />
-            <span className="bag-label">Bag</span>{" "}
+            {/* the space keeps the visible text ("Bag 2") matching the accessible name */}{" "}
             {totals.itemCount > 0 && (
               <span className="badge-count" data-testid="bag-count">
                 {totals.itemCount}
               </span>
             )}
-          </button>
-          <button
-            type="button"
-            ref={menuToggleRef}
-            className="icon-btn menu-toggle"
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            aria-controls="navLinks"
-          >
-            <Icon name={menuOpen ? "close" : "menu"} />
           </button>
         </div>
       </div>

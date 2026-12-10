@@ -18,29 +18,37 @@
     background: var(--paper-2);
 }
 
+/* small uppercase label above a heading */
 .kicker {
     display: inline-flex;
     align-items: center;
     justify-self: start;
-    gap: 8px;
-    padding: 5px 9px 4px;
-    background: var(--signal);
-    color: var(--on-signal);
-    font-size: var(--fs-xs);
-    font-weight: 700;
+    gap: 10px;
+    font-size: var(--fs-label);
+    font-weight: 600;
     line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+}
+
+.kicker::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
 }
 
 .section-header {
     display: grid;
     gap: var(--space-4);
-    margin-bottom: clamp(32px, 2rem + 2vw, 64px);
+    margin-bottom: clamp(32px, 1.5rem + 2.5vw, 72px);
     max-width: 760px;
 }
 
 .section-header-split {
     max-width: none;
-    grid-template-columns: 1fr minmax(0, 360px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
     align-items: end;
     column-gap: var(--space-7);
 }
@@ -50,22 +58,26 @@
     gap: var(--space-4);
 }
 
-.section-title {
+/* headings: light weight, tight leading and tracking */
+.section-title,
+.page-title {
     font-family: var(--font-display);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" var(--wdth-display);
-    font-weight: 800;
+    font-weight: 300;
     font-size: var(--fs-h2);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
 }
 
 .section-title em,
+.page-title em,
 .hero-title em,
-.about-statement em,
+.story-statement em,
+.editorial-title em,
 .footer-statement em {
-    color: inherit;
+    /* the second half of a heading is set in a softer grey, not italic */
+    font-style: normal;
+    color: var(--ink-3);
 }
 
 .section-title-small {
@@ -75,6 +87,7 @@
 .section-subtitle {
     color: var(--ink-2);
     font-size: var(--fs-body);
+    line-height: 1.65;
     max-width: 46ch;
 }
 

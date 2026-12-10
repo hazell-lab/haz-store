@@ -1,8 +1,8 @@
-/* 7. checkout */
+/* 7. checkout and order summary */
 .checkout-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
-    gap: clamp(32px, 5vw, 80px);
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+    gap: clamp(32px, 6vw, 112px);
     align-items: start;
 }
 
@@ -14,15 +14,15 @@
     display: none;
 }
 
-.checkout-section.is-empty .checkout-empty {
+.checkout-section.is-empty .checkout-empty,
+.checkout-empty.is-visible {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-5);
     padding: var(--space-6);
-    background: var(--surface);
-    border-radius: var(--radius-m);
+    border: var(--hairline);
     color: var(--ink-2);
 }
 
@@ -35,31 +35,41 @@
     gap: var(--space-7);
 }
 
+/* each step is a numbered fieldset; the legend carries the hairline
+   (a border on the fieldset itself would run through the legend) */
 .form-step {
     border: none;
     min-width: 0;
 }
 
+.form-step > legend.form-title {
+    width: 100%;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
 .form-title {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: baseline;
+    gap: 14px;
     margin-bottom: var(--space-5);
-    font-weight: 800;
-    font-size: 1.375rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.625rem;
     line-height: 1.1;
-    letter-spacing: -0.01em;
 }
 
 .step-num {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    background: var(--signal);
-    color: var(--on-signal);
-    font-size: var(--fs-sm);
-    font-weight: 800;
+    font-family: var(--font-text);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.step-num::before {
+    content: "0";
 }
 
 .form-grid {
@@ -125,11 +135,10 @@
     gap: 14px;
     height: 100%;
     padding: 18px 18px 20px;
-    border: 2px solid var(--line);
-    border-radius: var(--radius-s);
+    border: 1px solid var(--line);
     background: var(--surface);
     font-size: var(--fs-sm);
-    font-weight: 700;
+    font-weight: 500;
     transition:
         border-color var(--dur-2) var(--ease),
         box-shadow var(--dur-2) var(--ease);
@@ -138,7 +147,7 @@
 .payment-tile .icon {
     width: 26px;
     height: 26px;
-    stroke-width: 1.3;
+    stroke-width: 1.2;
 }
 
 .payment-option:hover .payment-tile {
@@ -147,12 +156,12 @@
 
 .payment-option input:checked + .payment-tile {
     border-color: var(--ink);
-    box-shadow: inset 0 -6px 0 var(--signal);
+    box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .payment-option input:focus-visible + .payment-tile {
-    outline: 3px solid var(--ink);
-    outline-offset: 2px;
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
 }
 
 .place-order {
@@ -160,8 +169,8 @@
 }
 
 .place-order-total {
-    font-size: 1.125rem;
-    font-weight: 900;
+    font-size: 1rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 
@@ -171,6 +180,7 @@
     color: var(--ink-3);
 }
 
+/* summary panel used by the bag page and checkout */
 .order-summary {
     position: sticky;
     top: calc(var(--header-h) + 24px);
@@ -178,7 +188,7 @@
     gap: var(--space-5);
     padding: var(--space-6);
     background: var(--surface);
-    border-top: 6px solid var(--line-strong);
+    border: var(--hairline);
 }
 
 .order-summary .form-title {
@@ -192,7 +202,7 @@
 
 .summary-item {
     display: grid;
-    grid-template-columns: 56px 1fr auto;
+    grid-template-columns: 60px 1fr auto;
     align-items: center;
     gap: 14px;
     font-size: var(--fs-sm);
@@ -200,32 +210,32 @@
 
 .summary-thumb {
     position: relative;
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    aspect-ratio: 4 / 5;
     background: var(--plate);
-    border-radius: var(--radius-s);
     display: grid;
     place-items: center;
 }
 
 .summary-thumb img {
-    width: 80%;
-    height: 80%;
+    width: 82%;
+    height: 82%;
     object-fit: contain;
     mix-blend-mode: multiply;
 }
 
 .summary-qty {
     position: absolute;
-    top: -6px;
-    right: -6px;
+    top: -7px;
+    right: -7px;
     min-width: 20px;
     height: 20px;
     padding: 0 5px;
+    border-radius: 10px;
     background: var(--ink);
     color: var(--paper);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 20px;
     text-align: center;
 }
@@ -263,18 +273,19 @@
 
 .totals-final {
     align-items: baseline;
-    padding-top: 12px;
-    margin-top: 2px;
-    border-top: 2px solid var(--line-strong);
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 1px solid var(--line-strong);
     color: var(--ink);
-    font-size: 1rem;
-    font-weight: 800;
+    font-size: var(--fs-sm);
+    font-weight: 600;
 }
 
 .totals-final span:last-child {
-    font-size: 1.75rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
 }
 
 .summary-notes {
@@ -297,16 +308,17 @@
     height: 18px;
 }
 
+/* demo order confirmation */
 .order-success {
     display: grid;
     justify-items: start;
     gap: var(--space-4);
-    max-width: 640px;
+    max-width: 680px;
     margin-bottom: var(--space-7);
-    padding: clamp(28px, 4vw, 48px);
+    padding: clamp(28px, 4vw, 56px);
     background: var(--surface);
-    border-top: 6px solid var(--signal);
-    animation: card-in 600ms var(--ease) both;
+    border: var(--hairline);
+    animation: card-in 700ms var(--ease-out) both;
 }
 
 .order-success:focus {
@@ -318,21 +330,23 @@
     place-items: center;
     width: 52px;
     height: 52px;
-    background: var(--signal);
-    color: var(--on-signal);
+    border: 1px solid var(--success);
+    border-radius: 50%;
+    color: var(--success);
 }
 
 .order-success-icon .icon {
-    width: 26px;
-    height: 26px;
-    stroke-width: 2;
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.6;
 }
 
+.order-success h2,
 .order-success h3 {
-    font-weight: 800;
+    font-family: var(--font-display);
+    font-weight: 300;
     font-size: var(--fs-h3);
     line-height: 1.05;
-    letter-spacing: -0.015em;
 }
 
 .order-success p:not(.kicker) {
@@ -355,8 +369,10 @@
 }
 
 .order-meta dt {
-    font-size: var(--fs-xs);
-    font-weight: 700;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--ink-3);
 }
 

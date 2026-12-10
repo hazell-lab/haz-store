@@ -92,7 +92,9 @@ function prerenderRoutes() {
   };
 }
 
-// preload the latin archivo file so text does not reflow when the font arrives late
+// preload the latin interface and heading fonts so text does not reflow when they arrive late
+const PRELOAD_FONTS = [/inter-tight-latin-wght-normal.*\.woff2$/];
+
 function preloadFont() {
   return {
     name: "hazstore-preload-font",
@@ -100,17 +102,14 @@ function preloadFont() {
     transformIndexHtml: {
       order: "post",
       handler(html, context) {
-        const file = Object.keys(context.bundle || {}).find((name) => /archivo-latin-wdth-normal.*\.woff2$/.test(name));
-        if (!file) {
-          return html;
-        }
-        return [
-          {
+        const files = Object.keys(context.bundle || {});
+        return PRELOAD_FONTS.map((pattern) => files.find((name) => pattern.test(name)))
+          .filter(Boolean)
+          .map((file) => ({
             tag: "link",
             attrs: { rel: "preload", href: BASE_PATH + file, as: "font", type: "font/woff2", crossorigin: "" },
             injectTo: "head-prepend",
-          },
-        ];
+          }));
       },
     },
   };
@@ -122,6 +121,18 @@ function siteUrl() {
     name: "hazstore-site-url",
     transformIndexHtml(html) {
       return html.replaceAll(DEFAULT_SITE_URL, SITE_URL);
+    },
+  };
+}
+
+// the dev server injects css as inline style tags, which the strict policy blocks.
+// allow inline styles in dev only, the build keeps style-src 'self'
+function devStylePolicy() {
+  return {
+    name: "hazstore-dev-style-policy",
+    apply: "serve",
+    transformIndexHtml(html) {
+      return html.replace("style-src 'self'", "style-src 'self' 'unsafe-inline'");
     },
   };
 }
@@ -142,7 +153,7 @@ export default defineConfig({
   base: BASE_PATH,
   // the app builds canonical and structured data urls from this too
   define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(SITE_URL) },
-  plugins: [react(), sitemap(), preloadFont(), siteUrl(), spaFallback(), prerenderProducts(), prerenderRoutes()],
+  plugins: [react(), sitemap(), preloadFont(), siteUrl(), devStylePolicy(), spaFallback(), prerenderProducts(), prerenderRoutes()],
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {

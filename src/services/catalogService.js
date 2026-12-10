@@ -16,6 +16,15 @@ function isValidProduct(product) {
   );
 }
 
+// specs are optional: keep only "label": "value" text pairs, drop anything else
+function cleanSpecs(specs) {
+  if (!specs || typeof specs !== "object" || Array.isArray(specs)) {
+    return undefined;
+  }
+  const entries = Object.entries(specs).filter(([label, value]) => label.trim() !== "" && typeof value === "string" && value.trim() !== "");
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
 // image paths in the json start at the site root ("/assets/..."),
 // so add the base path when the app is served from a sub folder (github pages)
 export function withBase(path, base = import.meta.env.BASE_URL) {
@@ -30,9 +39,12 @@ export function normalizeCatalog(data) {
   if (!data || !Array.isArray(data.products) || !Array.isArray(data.categories)) {
     throw new Error("The product catalog has an unexpected format.");
   }
-  const products = data.products
-    .filter(isValidProduct)
-    .map((product) => ({ ...product, image: withBase(product.image), featured: Boolean(product.featured) }));
+  const products = data.products.filter(isValidProduct).map((product) => ({
+    ...product,
+    image: withBase(product.image),
+    featured: Boolean(product.featured),
+    specs: cleanSpecs(product.specs),
+  }));
   const categories = data.categories
     .filter((category) => category && typeof category.name === "string")
     .map((category) => ({ name: category.name }));

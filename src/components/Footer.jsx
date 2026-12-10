@@ -1,16 +1,44 @@
 import { Link } from "react-router-dom";
+import { FREE_SHIPPING_LIMIT, SHIPPING_FEE } from "../config.js";
 import { Icon } from "./Icon.jsx";
 import { Logo } from "./Header.jsx";
 
-// links without a real page are shown as plain text, not dead links
-const SOON = ["Contact", "Shipping", "Returns", "FAQ"];
+// store promises shown on every page, all of them true for the demo store
+const SERVICES = [
+  { icon: "truck", title: "Free delivery", text: "On orders RM" + FREE_SHIPPING_LIMIT + " and above" },
+  { icon: "return", title: "14-day returns", text: "Changed your mind? Send it back" },
+  { icon: "shield", title: "1-year warranty", text: "On everything we sell" },
+  { icon: "card", title: "Demo checkout", text: "No payment is ever taken" },
+];
+
+const DEPARTMENTS = [
+  { to: "/shop", label: "Shop all" },
+  { to: "/shop?category=Headphones", label: "Audio" },
+  { to: "/shop?category=Laptops", label: "Computing" },
+  { to: "/shop?category=Smartphones,Smartwatches", label: "Phones & watches" },
+  { to: "/shop?category=Keyboards,Mice,Accessories", label: "Desk" },
+];
 
 export function Footer() {
   return (
     <footer className="footer">
+      <ul className="footer-service container" aria-label="Store promises">
+        {SERVICES.map((item) => (
+          <li key={item.title}>
+            <Icon name={item.icon} />
+            <span>
+              <strong>{item.title}</strong>
+              {item.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+
       <div className="container">
         <div className="footer-top">
-          <p className="footer-statement">Technology, edited.</p>
+          <p className="footer-statement">
+            Fewer things, <em>chosen better.</em>
+          </p>
           <Link to="/shop" className="btn btn-invert">
             Shop the collection <Icon name="arrow" />
           </Link>
@@ -19,29 +47,22 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo className="logo logo-footer" />
-            <p>Modern electronics and accessories for work, gaming, and everyday life.</p>
+            <p>A small, edited range of laptops, phones, audio and desk essentials, priced in ringgit and explained plainly.</p>
           </div>
 
-          <div className="footer-col">
-            <h2>Shop</h2>
+          <nav className="footer-col" aria-labelledby="footerShop">
+            <h2 id="footerShop">Shop</h2>
             <ul>
-              <li>
-                <Link to="/shop">All products</Link>
-              </li>
-              <li>
-                <Link to="/#featured">Featured</Link>
-              </li>
-              <li>
-                <Link to="/#deals">Deals</Link>
-              </li>
-              <li>
-                <Link to="/#categories">Categories</Link>
-              </li>
+              {DEPARTMENTS.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="footer-col">
-            <h2>Your account</h2>
+          <nav className="footer-col" aria-labelledby="footerAccount">
+            <h2 id="footerAccount">Your store</h2>
             <ul>
               <li>
                 <Link to="/cart">Bag</Link>
@@ -56,37 +77,26 @@ export function Footer() {
                 <Link to="/orders">Demo orders</Link>
               </li>
               <li>
-                <Link to="/checkout">Checkout</Link>
+                <Link to="/#story">Our story</Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           <div className="footer-col">
-            <h2>Support</h2>
-            <ul>
-              {SOON.map((label) => (
-                <li key={label}>
-                  <span className="footer-soon">
-                    {label} <span className="visually-hidden">(page not built yet)</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-col">
-            <h2>Company</h2>
-            <ul>
+            <h2>Delivery and returns</h2>
+            <ul className="footer-facts">
               <li>
-                <Link to="/#about">About</Link>
+                Free delivery from RM{FREE_SHIPPING_LIMIT}, otherwise a flat RM{SHIPPING_FEE}.
               </li>
+              <li>Returns within 14 days of delivery.</li>
+              <li>Every product carries a 1-year warranty.</li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2026 Haz Store. A fictional store built by Muhamad Hazim Aqil as a frontend portfolio project.</p>
-          <p className="footer-meta">Prices in Malaysian ringgit (RM). Demo shop, no real orders or payments.</p>
+          <p>&copy; 2026 Haz Store. A fictional store built by Muhamad Hazim Aqil as a front-end portfolio project.</p>
+          <p className="footer-meta">Prices in Malaysian ringgit (RM). Demo shop: no real orders, payments or deliveries.</p>
         </div>
       </div>
     </footer>

@@ -60,7 +60,8 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-ul {
+ul,
+ol {
     list-style: none;
 }
 

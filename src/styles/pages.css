@@ -1,15 +1,4 @@
-/* 12. page level styles (shop extras, product, bag, wishlist, checkout, compare, orders, 404) */
-
-.product-name a {
-    text-align: left;
-    font-weight: inherit;
-    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-    transition: background-size var(--dur-3) var(--ease-out);
-}
-
-.product-name a:hover {
-    background-size: 100% 1px;
-}
+/* 12. page level styles (search panel, bag, wishlist, compare, orders, 404) */
 
 .cart-item-name a:hover {
     text-decoration: underline;
@@ -24,11 +13,6 @@
 
 .icon-btn[aria-current="page"] {
     background: var(--paper-2);
-}
-
-.icon-btn.is-active {
-    background: var(--ink);
-    color: var(--paper);
 }
 
 /* panels become visible at once when opening, so focus can move inside right away
@@ -210,17 +194,6 @@ main h1:focus {
 .error-state p {
     color: var(--ink-2);
     max-width: 60ch;
-}
-
-/* shop extras */
-.chip-clear {
-    font-size: var(--fs-sm);
-}
-
-.shop-empty-actions {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-5);
 }
 
 .drawer-links {
@@ -412,12 +385,6 @@ main h1:focus {
 }
 
 @media (max-width: 1024px) {
-    .filter-panel.open {
-        transition:
-            transform 520ms var(--ease-out),
-            visibility 0s;
-    }
-
     .cart-page-layout {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -471,73 +438,6 @@ main h1:focus {
 
 .is-placeholder .stage-plate {
     background: var(--paper-2);
-}
-
-/* filter panel: category checkboxes and price sliders */
-fieldset.filter-group {
-    min-width: 0;
-    margin: 0;
-    border: 0;
-}
-
-.filter-group legend {
-    margin-bottom: 10px;
-    font-size: var(--fs-label);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-}
-
-.filter-group > label {
-    font-size: var(--fs-label);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-}
-
-.check-list {
-    display: grid;
-    gap: 4px;
-}
-
-.check-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 36px;
-    font-size: var(--fs-sm);
-    cursor: pointer;
-}
-
-.check-option input,
-.price-range input[type="range"] {
-    accent-color: var(--ink);
-}
-
-.check-option input {
-    width: 17px;
-    height: 17px;
-}
-
-.price-range label {
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
-    letter-spacing: 0;
-    text-transform: none;
-    font-weight: 400;
-}
-
-.price-range input[type="range"] {
-    width: 100%;
-    min-height: 32px;
-    margin: 0 0 4px;
-}
-
-.price-range-value {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
 }
 
 /* wishlist: move all to bag */

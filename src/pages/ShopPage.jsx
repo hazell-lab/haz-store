@@ -86,6 +86,19 @@ function ShopResults() {
             value={filters.q}
             onChange={(event) => setFilter("q", event.target.value)}
           />
+          {filters.q && (
+            <button
+              type="button"
+              className="search-clear"
+              aria-label="Clear search"
+              onClick={() => {
+                setFilter("q", "");
+                searchRef.current?.focus();
+              }}
+            >
+              <Icon name="close" />
+            </button>
+          )}
         </div>
         <button type="button" className="btn btn-outline filter-toggle" onClick={() => openPanel("filters")} aria-controls="filterPanel">
           <Icon name="filter" /> Filters
@@ -156,14 +169,11 @@ export default function ShopPage() {
       <div className="container">
         <header className="section-header section-header-split">
           <div>
-            <p className="kicker">The collection</p>
             <h1 className="section-title" id="shopTitle">
               Shop all products
             </h1>
           </div>
-          <p className="section-subtitle">
-            Search, filter and sort to find what you need. Filters are saved in the link, so you can share them.
-          </p>
+          <p className="section-subtitle">Twenty products in four departments. Filters stay in the link, so a search can be shared.</p>
         </header>
         <CatalogGate skeletons={8}>
           <ShopResults />

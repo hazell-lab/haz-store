@@ -10,10 +10,6 @@
 }
 
 @media (max-width: 1024px) {
-    .product-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
     .featured-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -34,71 +30,6 @@
 
     .deals-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* filters turn into a bottom sheet */
-    .shop-layout {
-        grid-template-columns: minmax(0, 1fr);
-        padding-top: var(--space-2);
-    }
-
-    .filter-toggle {
-        display: inline-flex;
-    }
-
-    .filter-panel {
-        position: fixed;
-        top: auto;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 100;
-        gap: 0;
-        max-height: 88vh;
-        max-height: 88dvh;
-        display: flex;
-        flex-direction: column;
-        background: var(--surface);
-        box-shadow: var(--shadow-pop);
-        transform: translateY(100%);
-        visibility: hidden;
-        transition:
-            transform 520ms var(--ease-out),
-            visibility 520ms;
-    }
-
-    .filter-panel.open {
-        transform: none;
-        visibility: visible;
-    }
-
-    .filter-panel .filter-panel-header {
-        display: flex;
-    }
-
-    .filter-body {
-        flex: 1;
-        overflow-y: auto;
-        padding: 0 28px;
-        border-top: 0;
-    }
-
-    .filter-group-category {
-        display: grid;
-    }
-
-    .filter-footer {
-        grid-template-columns: 1fr 1.4fr;
-        padding: 16px 28px max(16px, env(safe-area-inset-bottom));
-        border-top: 1px solid var(--line-soft);
-    }
-
-    .filter-apply {
-        display: inline-flex;
-    }
-
-    .shop-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .checkout-layout {
@@ -240,11 +171,8 @@
 }
 
 @media (max-width: 768px) {
-    .product-grid,
-    .shop-grid,
     .featured-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px 3px;
     }
 
     .featured-grid > .product-card:first-child .product-media {
@@ -278,39 +206,6 @@
 
     .recent-grid > :nth-child(n + 4) {
         display: none;
-    }
-
-    .shop-toolbar {
-        flex-wrap: wrap;
-    }
-
-    .search-box {
-        flex-basis: 100%;
-        max-width: none;
-    }
-
-    .filter-toggle {
-        flex: 1;
-    }
-
-    .sort-box {
-        flex: 1;
-        margin-left: 0;
-    }
-
-    /* hidden visually but still names the select for screen readers */
-    .sort-box label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-    }
-
-    .sort-box .form-control {
-        width: 100%;
-        min-width: 0;
     }
 
     .stage-caption {
@@ -387,23 +282,6 @@
 
     .stage-meta {
         inset: 16px 18px auto 18px;
-    }
-
-    .product-info {
-        padding: 12px 6px 0 2px;
-    }
-
-    .product-meta .rating {
-        display: none;
-    }
-
-    .product-name {
-        font-size: var(--fs-sm);
-    }
-
-    .deal-off {
-        left: 12px;
-        bottom: 8px;
     }
 
     .story-stat {

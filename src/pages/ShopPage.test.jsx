@@ -48,6 +48,21 @@ describe("shop page", () => {
     expect(count()).toBe("All 20 products");
   });
 
+  it("applies a typed price limit on enter and clears the search with its own button", async () => {
+    const { user } = renderApp("/shop");
+    const to = await screen.findByLabelText("To");
+    await user.clear(to);
+    await user.type(to, "300{Enter}");
+    expect(location()).toBe("/shop?max=300");
+    expect(count()).toBe("13 of 20 products match");
+
+    const search = screen.getByLabelText("Search products", { selector: "#searchInput" });
+    await user.type(search, "mouse");
+    await user.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+  });
+
   it("clears every filter at once but keeps the sort", async () => {
     const { user } = renderApp("/shop?category=Laptops&rating=4&sort=price-low");
     await screen.findByRole("heading", { level: 1 });

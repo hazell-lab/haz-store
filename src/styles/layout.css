@@ -89,7 +89,7 @@
 }
 
 .price {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums proportional-nums;
 }
 
 /* small print that says where content comes from (sample data, demo copy) */

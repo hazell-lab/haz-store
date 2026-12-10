@@ -87,7 +87,6 @@ export default function HomePage() {
             <ProductGrid
               products={getDeals(products, DEALS_LIMIT)}
               className="deals-grid"
-              variant="deal"
               emptyIcon="star"
               emptyMessage="No offers right now."
             />

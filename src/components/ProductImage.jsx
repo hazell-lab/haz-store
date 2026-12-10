@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const placeholderSvg =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#f0f0f0"/><text x="200" y="210" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" fill="#636363">No image</text></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#ebe5da"/><text x="200" y="210" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#6b655c">No image</text></svg>';
 const PLACEHOLDER_IMAGE = "data:image/svg+xml," + encodeURIComponent(placeholderSvg);
 
 // product photo that fades in once loaded and falls back to a placeholder

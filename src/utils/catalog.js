@@ -24,14 +24,6 @@ export function getDeals(products, limit) {
     .slice(0, limit);
 }
 
-// highest rated products that can be bought right now
-export function getTopRated(products, limit) {
-  return products
-    .filter((product) => product.stock > 0)
-    .sort((a, b) => b.rating - a.rating || a.id - b.id)
-    .slice(0, limit);
-}
-
 // featured products from different categories, for the hero
 export function pickSpotlight(products, limit) {
   const used = [];
@@ -63,4 +55,9 @@ export function getRelated(products, product, limit) {
 export function getStoreStats(products, categories) {
   const averageRating = products.length ? products.reduce((sum, product) => sum + product.rating, 0) / products.length : 0;
   return { productCount: products.length, categoryCount: categories.length, averageRating };
+}
+
+// products picked by id, in the given order (ids that no longer exist are skipped)
+export function getProductsByIds(products, ids) {
+  return ids.map((id) => getProductById(products, id)).filter(Boolean);
 }

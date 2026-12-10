@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import catalogJson from "../../public/data/products.json";
 import { renderApp } from "../test/renderApp.jsx";
@@ -57,7 +57,18 @@ describe("header", () => {
   it("marks the shop link as the current page", async () => {
     renderApp("/shop");
     await screen.findByRole("heading", { level: 1 });
-    expect(screen.getByRole("link", { name: "Shop" })).toHaveAttribute("aria-current", "page");
+    // the footer links to the shop too, so look in the main navigation
+    const nav = within(screen.getByRole("navigation", { name: "Main navigation" }));
+    expect(nav.getByRole("link", { name: "Shop all" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("marks a department link as current when the shop shows exactly that department", async () => {
+    renderApp("/shop?category=Keyboards,Mice,Accessories");
+    await screen.findByRole("heading", { level: 1 });
+    const nav = within(screen.getByRole("navigation", { name: "Main navigation" }));
+    expect(nav.getByRole("link", { name: "Desk" })).toHaveAttribute("aria-current", "location");
+    expect(nav.getByRole("link", { name: "Shop all" })).not.toHaveAttribute("aria-current");
+    expect(nav.getByRole("link", { name: "Audio" })).not.toHaveAttribute("aria-current");
   });
 });
 
@@ -65,7 +76,15 @@ describe("home page", () => {
   it("only shows sections the data supports", async () => {
     renderApp("/");
     expect(screen.getByRole("heading", { level: 1, name: "Technology, edited." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Highest rated, in stock." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A desk that gets out of the way." })).toBeInTheDocument();
+    // the desk editorial lists its three products with links to their pages
+    const desk = within(screen.getByRole("region", { name: "A desk that gets out of the way." }));
+    expect(desk.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Aero Slim Laptop 14"),
+      expect.stringContaining("Keystone Mechanical Keyboard"),
+      expect.stringContaining("Glide Wireless Mouse"),
+    ]);
+    expect(desk.getByRole("link", { name: /Glide Wireless Mouse/ })).toHaveAttribute("href", "/product/13");
     expect(screen.queryByText(/new arrivals|best sellers/i)).not.toBeInTheDocument();
     // recently viewed stays hidden until a product is opened
     expect(screen.queryByRole("heading", { name: "Recently viewed" })).not.toBeInTheDocument();

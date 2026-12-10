@@ -79,8 +79,15 @@ a {
 }
 
 :focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 2px;
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* headings are not bold by default, each component sets its own weight */
+h1,
+h2,
+h3 {
+    font-weight: inherit;
 }
 
 .visually-hidden {

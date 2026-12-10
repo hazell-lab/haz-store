@@ -1,14 +1,49 @@
-/* 8. footer */
+/* 8. footer: the charcoal band */
 .footer {
     --ink: var(--band-ink);
     --ink-2: var(--band-ink-2);
     --ink-3: var(--band-ink-3);
     --line: var(--band-line);
     --paper: var(--band);
-    --accent: var(--band-ink);
+    --paper-2: var(--band-2);
     background: var(--band);
     color: var(--ink);
-    padding: clamp(56px, 5vw, 96px) 0 32px;
+    padding: 0 0 32px;
+}
+
+/* service strip at the top of the footer */
+.footer-service {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+}
+
+.footer-service li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 28px 24px 28px 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+}
+
+.footer-service li + li {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+}
+
+.footer-service strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.footer-service .icon {
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    color: var(--ink);
 }
 
 .footer-top {
@@ -17,29 +52,24 @@
     align-items: flex-end;
     flex-wrap: wrap;
     gap: var(--space-6);
-    padding-bottom: clamp(40px, 4vw, 64px);
+    padding: clamp(56px, 6vw, 112px) 0 clamp(40px, 4vw, 72px);
 }
 
 .footer-statement {
+    max-width: 14ch;
     font-family: var(--font-display);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" var(--wdth-display);
-    font-weight: 900;
-    font-size: clamp(2.1rem, 0.6rem + 5.4vw, 6.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
-}
-
-.footer-statement em {
-    color: var(--accent);
+    font-weight: 300;
+    font-size: clamp(2.25rem, 1rem + 4.4vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr repeat(4, 1fr);
+    grid-template-columns: 1.6fr repeat(3, 1fr);
     gap: var(--space-6);
     padding: clamp(40px, 4vw, 64px) 0;
+    border-top: 1px solid var(--line);
 }
 
 .footer .logo {
@@ -48,16 +78,19 @@
 
 .footer-brand p {
     margin-top: var(--space-4);
-    max-width: 30ch;
+    max-width: 34ch;
     font-size: var(--fs-sm);
+    line-height: 1.65;
     color: var(--ink-2);
 }
 
 .footer-col h2 {
     margin-bottom: var(--space-4);
-    font-size: var(--fs-sm);
-    font-weight: 800;
-    color: var(--ink);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
 }
 
 .footer-col ul {
@@ -67,16 +100,20 @@
 
 .footer-col a {
     font-size: var(--fs-sm);
-    color: var(--ink-2);
-    transition: color var(--dur-2) var(--ease);
+    color: var(--ink);
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+    transition: background-size var(--dur-3) var(--ease-out);
 }
 
 .footer-col a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: #ffd60a;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    background-size: 100% 1px;
+}
+
+.footer-facts li {
+    max-width: 30ch;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--ink-2);
 }
 
 .footer-bottom {
@@ -88,8 +125,4 @@
     border-top: 1px solid var(--line);
     font-size: var(--fs-xs);
     color: var(--ink-3);
-}
-
-.footer-meta {
-    font-weight: 600;
 }

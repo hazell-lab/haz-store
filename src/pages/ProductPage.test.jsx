@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { STORAGE_KEYS } from "../config.js";
 import { renderApp } from "../test/renderApp.jsx";
@@ -28,6 +28,13 @@ describe("product page", () => {
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart))).toEqual([{ id: 1, quantity: 3 }]);
     expect(screen.getByText("3 already in your bag")).toBeInTheDocument();
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.recent))).toEqual([1]);
+  });
+
+  it("lists the product's specifications", async () => {
+    renderApp("/product/13");
+    const specs = within(await screen.findByRole("region", { name: "Specifications" }));
+    expect(specs.getByText("Battery life").nextElementSibling).toHaveTextContent("Up to 12 months, 1 × AA");
+    expect(specs.getAllByRole("term")).toHaveLength(5);
   });
 
   it("caps the quantity at what is left in stock", async () => {

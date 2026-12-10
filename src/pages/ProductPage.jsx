@@ -71,6 +71,9 @@ function ProductDetail({ product }) {
     facts.push(["Discount", product.discount + "% (save " + formatPrice(getSavings(product)) + ")"]);
   }
 
+  // technical details from the catalog (some products may not have any)
+  const specs = product.specs ? Object.entries(product.specs) : [];
+
   const addLabel = outOfStock
     ? "Out of stock"
     : maxAddable === 0
@@ -97,16 +100,32 @@ function ProductDetail({ product }) {
       </div>
 
       <div className="container pdp-layout">
-        <ProductGallery product={product} />
+        <div className="pdp-media">
+          <ProductGallery product={product} />
+          <ul className="pdp-promises" aria-label="Delivery and returns">
+            <li>
+              <Icon name="truck" />
+              <span>{salePrice >= FREE_SHIPPING_LIMIT ? "Ships free" : "Free delivery from RM" + FREE_SHIPPING_LIMIT}</span>
+            </li>
+            <li>
+              <Icon name="return" />
+              <span>14-day returns</span>
+            </li>
+            <li>
+              <Icon name="shield" />
+              <span>1-year warranty</span>
+            </li>
+          </ul>
+        </div>
 
         <div className="modal-details pdp-details">
-          <p className="modal-breadcrumb">
+          <div className="modal-breadcrumb">
             <span className="product-category">{product.category}</span>
-          </p>
+            <RatingStars rating={product.rating} />
+          </div>
           <h1 className="modal-title" id="productTitle">
             {product.name}
           </h1>
-          <RatingStars rating={product.rating} />
           <div className="modal-price">
             <PriceDisplay product={product} showBadge />
             {product.discount > 0 && <p className="save-text">You save {formatPrice(getSavings(product))}</p>}
@@ -198,6 +217,25 @@ function ProductDetail({ product }) {
           </div>
         </div>
       </div>
+
+      {specs.length > 0 && (
+        <section className="container pdp-specs" aria-labelledby="specsTitle">
+          <div className="pdp-specs-head">
+            <p className="kicker">At a glance</p>
+            <h2 className="section-title section-title-small" id="specsTitle">
+              Specifications
+            </h2>
+          </div>
+          <dl className="spec-table">
+            {specs.map(([term, detail]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {related.items.length > 0 && (
         <section className="section section-tight pdp-more" aria-labelledby="relatedTitle">

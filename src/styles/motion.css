@@ -1,10 +1,10 @@
 /* 10. motion */
 .js .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
     transition:
-        opacity 500ms var(--ease),
-        transform 500ms var(--ease);
+        opacity 700ms var(--ease-out),
+        transform 900ms var(--ease-out);
     transition-delay: var(--delay, 0ms);
 }
 
@@ -45,6 +45,17 @@
     }
     to {
         background-position: -120% 0;
+    }
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
@@ -140,7 +151,13 @@
         transform: none;
     }
 
-    .product-card:hover .product-media img {
+    .product-card:hover .product-media img,
+    .editorial-plate:hover img {
+        transform: none;
+    }
+
+    .category-card:hover .category-name,
+    .category-card.is-preview .category-name {
         transform: none;
     }
 }
@@ -150,16 +167,17 @@
     .wishlist-btn {
         opacity: 1;
         transform: none;
-        background: rgba(255, 255, 255, 0.85);
+        background: rgba(251, 249, 245, 0.85);
     }
 
     .quick-add {
         left: auto;
         right: 8px;
         bottom: 8px;
-        width: 42px;
-        min-height: 42px;
+        width: 44px;
+        min-height: 44px;
         padding: 0;
+        border-radius: 50%;
         opacity: 1;
         transform: none;
     }

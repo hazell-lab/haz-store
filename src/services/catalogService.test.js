@@ -15,6 +15,21 @@ describe("catalog service", () => {
     expect(result.categories).toEqual([{ name: "Mice" }]);
   });
 
+  it("keeps text specs and drops malformed ones", () => {
+    const base = { name: "A", category: "Mice", price: 10, discount: 0, rating: 4, stock: 1, image: "/a.jpg", description: "x" };
+    const result = normalizeCatalog({
+      categories: [{ name: "Mice" }],
+      products: [
+        { ...base, id: 1, specs: { Weight: "86 g", Buttons: 3, "": "empty label", Sensor: " " } },
+        { ...base, id: 2, specs: ["not", "an", "object"] },
+        { ...base, id: 3 },
+      ],
+    });
+    expect(result.products[0].specs).toEqual({ Weight: "86 g" });
+    expect(result.products[1].specs).toBeUndefined();
+    expect(result.products[2].specs).toBeUndefined();
+  });
+
   it("rejects data with the wrong shape", () => {
     expect(() => normalizeCatalog({ items: [] })).toThrow(/unexpected format/);
   });

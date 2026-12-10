@@ -15,8 +15,9 @@ export const FREE_SHIPPING_LIMIT = 300;
 export const RECENT_LIMIT = 6;
 export const FEATURED_LIMIT = 5;
 export const DEALS_LIMIT = 4;
-export const TOP_RATED_LIMIT = 4;
 export const SPOTLIGHT_LIMIT = 3;
+// the three products in the desk editorial on the home page (missing ids are skipped)
+export const DESK_EDIT_IDS = [4, 10, 13];
 export const RELATED_LIMIT = 4;
 export const ORDER_HISTORY_LIMIT = 10;
 export const COMPARE_LIMIT = 3;

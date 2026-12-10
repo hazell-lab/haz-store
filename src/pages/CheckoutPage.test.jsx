@@ -22,6 +22,14 @@ describe("demo checkout", () => {
     expect(main.getByText("Demo checkout.")).toBeInTheDocument();
   });
 
+  it("shows where the customer is in the checkout", async () => {
+    window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify([{ id: 1, quantity: 1 }]));
+    renderApp("/checkout");
+    const steps = within(await screen.findByRole("list", { name: "Checkout progress" }));
+    expect(steps.getByRole("link", { name: "Bag" })).toHaveAttribute("href", "/cart");
+    expect(steps.getByText("Details").closest("li")).toHaveAttribute("aria-current", "step");
+  });
+
   it("validates every field, focuses the first error and clears errors while typing", async () => {
     window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify([{ id: 1, quantity: 1 }]));
     const { user } = renderApp("/checkout");

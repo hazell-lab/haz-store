@@ -69,7 +69,8 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
             className={"quick-add" + (added ? " added" : "")}
             onClick={handleAdd}
             disabled={outOfStock}
-            aria-label={outOfStock ? product.name + " is out of stock" : "Add " + product.name + " to your bag"}
+            // the spoken name starts with the visible word, so voice control users can say what they see
+            aria-label={outOfStock ? "Sold out: " + product.name : (added ? "Added " : "Add ") + product.name + " to your bag"}
           >
             <Icon name={outOfStock ? "close" : added ? "check" : "plus"} />
             <span className="quick-add-label">{outOfStock ? "Sold out" : added ? "Added" : "Add"}</span>

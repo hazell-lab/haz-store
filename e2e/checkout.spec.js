@@ -38,6 +38,11 @@ test("never asks for card details", async ({ page }) => {
 
 test("a demo order with the promo code shows up in the order history", async ({ page }) => {
   await openPage(page, "/checkout");
+  // phones and tablets fold the order summary (with the promo code) away
+  const summaryToggle = page.getByRole("button", { name: /items? RM/ });
+  if (await summaryToggle.isVisible()) {
+    await summaryToggle.click();
+  }
   await page.getByLabel("Promo code").fill("HAZDEMO10");
   await page.getByRole("button", { name: "Apply" }).click();
   await expect(page.getByText("HAZDEMO10 applied")).toBeVisible();

@@ -2,33 +2,38 @@
 
 [![CI](https://github.com/hazell-lab/haz-store/actions/workflows/ci.yml/badge.svg)](https://github.com/hazell-lab/haz-store/actions/workflows/ci.yml)
 
-Haz Store is a responsive e-commerce frontend for a fictional electronics shop, with a quiet, editorial look: warm paper tones, charcoal type with no colour accent, and one clean sans typeface. Version 2 rebuilds the original vanilla JavaScript site as a **React + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite.
+Haz Store is a responsive e-commerce frontend for a fictional technology shop, built as a **React + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite. Version 3, "The long test", gives it an editorial voice: every product has a one-line verdict and notes on what it is like after a week, a month and a year, and every product is shown as an original labelled drawing.
 
-It is a portfolio project. Products, prices and stock are sample data, and the checkout is a clearly labelled demo: no order is sent anywhere, no payment is taken and nothing is shipped.
+It is a portfolio project. The products, brands, prices, stock, ratings and long-test notes are all sample content written for this demo and are labelled as such on the site. The checkout is a clearly marked demo: no order is sent anywhere, no payment is taken and nothing is shipped.
 
 **[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazell-lab.github.io)
 
-![Haz Store home page](docs/screenshot.png)
+![Haz Store home page: the headline Technology, edited and a labelled drawing of the Nova Wireless Headphones](docs/screenshot.png)
 
-| Product page                                                                             | The desk edit                                                                            | Phone                                               |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| ![Product page with gallery, delivery promises and buy box](docs/screenshot-product.png) | ![Editorial section pairing a laptop, keyboard and mouse](docs/screenshot-editorial.png) | ![Home page on a phone](docs/screenshot-mobile.png) |
+| Product page                                                                                | Shop                                                                                   | Dark theme                                                  |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| ![Product page with the labelled drawing, verdict and buy box](docs/screenshot-product.png) | ![Shop with department pills, price range and product cards](docs/screenshot-shop.png) | ![Product page in the dark theme](docs/screenshot-dark.png) |
+
+| The desk spread                                                                      | Product page on a phone                                | Checkout on a phone                                                                       |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| ![Editorial spread with a laptop, keyboard and mouse](docs/screenshot-editorial.png) | ![Product page on a phone](docs/screenshot-mobile.png) | ![Checkout on a phone with the folded order summary](docs/screenshot-checkout-mobile.png) |
 
 ## Features
 
 **Shopping**
 
-- Home page in editorial sections: an asymmetric hero with a numbered spotlight index, a department index with a live preview, the featured edit, "The desk edit" (a laptop, keyboard and mouse shown together), offers on a dark band, the store story with real catalog numbers, and recently viewed
-- Shop page with search, several categories at once, a price range slider, rating and availability filters that all combine, five sort options, a result count, removable filter chips, "clear all", an empty state and "show more" paging
+- Home page: a hero where you pick one of three products and its drawing labels its own features, the four departments, editor's picks, a desk spread written as a short piece, current offers, a plain "how the long test works" section and recently viewed
+- Shop page with search (with its own clear button), category pills grouped by department, one price track with two handles plus typed "from" and "to" limits, rating and availability filters that all combine, five sort options, a result count, removable filter chips, "clear all", an empty state and "show more" paging
 - Filters live in the URL (`/shop?category=Mice,Laptops&max=300`), so results can be shared, bookmarked and restored with the back button; old links with fixed price ranges still work
 - Header search with live product suggestions (keyboard friendly combobox)
-- Product pages (`/product/:id`) with a sticky gallery and image zoom, delivery, returns and warranty notes, price and discount, stock, quantity selector, add to bag, wishlist, a specifications table from the product data, related products and recently viewed
+- Product pages (`/product/:id`) built around the drawing: labelled features you can hide, a close-up view and zoom, then the verdict, price, stock, quantity, add to bag, wishlist and comparison. Below sit "The long test" (first week, first month, long term), the specifications, related products (same category, then same department) and recently viewed. On phones a buy bar appears once the main button scrolls away
 - Header departments (Audio, Computing, Phones & watches, Desk) open the shop with the matching categories, and the current one is marked
 - Compare up to three products side by side (`/compare`): price, discount, rating, stock, category and description
 
 **Bag, wishlist and checkout**
 
-- Slide-in bag drawer and a full bag page, with quantity limits based on stock and a free shipping progress bar (free from RM300, otherwise RM10)
+- Slide-in bag drawer and a full bag page, with quantity limits based on stock and a free shipping progress bar (free from RM300, otherwise RM10). Removing a product or clearing the bag can be undone from the message that follows
+- Demo checkout where the order summary folds away on phones, so the form comes first
 - Wishlist page with a heart toggle on every product card and "Move all to bag" (out of stock products stay saved)
 - Recently viewed products (newest first, no duplicates, last six)
 - Demo checkout with a Bag → Details → Confirmation progress bar, field validation (Malaysian phone numbers, 5-digit postcodes), a loading state and a confirmation that survives a page refresh; no card or bank details are ever asked for
@@ -43,7 +48,7 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - Keyboard accessible throughout: focus moves to the page heading after navigation, drawers trap focus and close with Escape, labels and live regions everywhere
 - Animations are turned off for users who enable "reduce motion"
 - Pages other than home are code split and load on first visit
-- Self-hosted, preloaded variable font (Inter Tight) and WebP photos; space is reserved while content loads, so the page does not jump
+- Self-hosted variable fonts (Schibsted Grotesk, preloaded, and Literata) and SVG product drawings; space is reserved while content loads, so the page does not jump
 - Page titles and descriptions per route, a link preview image, `robots.txt` and a `sitemap.xml` generated from the catalog at build time
 - Every product page is pre-rendered at build time with its own title, description, link preview tags and schema.org product data, so search engines and link previews see the product without running JavaScript
 - A strict Content Security Policy in a meta tag: scripts, styles, fonts and data only load from the site itself, and the inline theme script is allowed by its hash
@@ -57,7 +62,7 @@ It is a portfolio project. Products, prices and stock are sample data, and the c
 - ESLint (with the React hooks rules) and Prettier
 - GitHub Actions for continuous integration
 - CSS with custom properties, grid and flexbox (no CSS framework)
-- Inter Tight variable font, self-hosted with Fontsource, and inline SVG icons
+- Schibsted Grotesk and Literata variable fonts, self-hosted with Fontsource, and inline SVG icons
 
 ## Getting started
 
@@ -87,6 +92,7 @@ npm install
 | `npm run lint`          | Check the code with ESLint                              |
 | `npm run format`        | Format every file with Prettier                         |
 | `npm run check`         | Lint, format check, unit tests and build (what CI runs) |
+| `npm run draw:products` | Redraw the product drawings and link preview images     |
 
 On Windows PowerShell 5.1, run commands one at a time (`&&` is not supported there). `npm run check` works everywhere, because npm runs its steps itself.
 
@@ -109,7 +115,7 @@ haz-store/
 ├── index.html                 # vite entry (theme script, csp, meta tags, root element)
 ├── public/
 │   ├── og-image.jpg           # link preview image
-│   ├── assets/images/         # product photos (webp)
+│   ├── assets/products/       # product drawings (svg) and link preview images (png)
 │   └── data/products.json     # the product catalog
 ├── src/
 │   ├── main.jsx               # renders the app
@@ -127,10 +133,11 @@ haz-store/
 │   │                          # product seo (meta tags and schema.org data)
 │   └── test/                  # test setup and helpers
 ├── e2e/                       # playwright browser and accessibility tests
+├── scripts/                   # draw-products.mjs and the drawing kit it uses
 ├── .github/workflows/
 │   ├── ci.yml                 # lint, tests, build and browser tests on every push
 │   └── pages.yml              # publishes the site to github pages
-├── docs/                      # screenshots
+├── docs/                      # screenshots (docs/before: the previous design)
 ├── .gitattributes             # lf line endings on every os
 ├── eslint.config.js
 ├── playwright.config.js
@@ -142,10 +149,10 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 111 tests in 16 files (about 89% of lines covered):
+`npm test` runs 119 tests in 18 files (about 90% of lines covered):
 
-- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader (including cleaning product specs), product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
-- DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, wishlist and "move all", compare, product pages and their specifications, the department links in the header, the desk edit, the demo checkout (progress steps, errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
+- unit tests for pricing, price formatting, search, every filter and sort, URL filter parsing (including old links), cart maths, the promo discount, adding several products at once, saved data cleaning, order history, recently viewed order, form validation, the catalog loader (including cleaning product specs), product meta tags and schema.org data, that every product has its drawing, close-up, link preview image, verdict and three long-test notes, related products widening from category to department, and the security policy (every inline script's hash is allowed)
+- DOM tests that render the whole app and use it like a person would: filtering and clearing, search suggestions, adding to the bag, quantity and stock limits, undoing a removal or a cleared bag, typed price limits, the search clear button, wishlist and "move all", compare, product pages and their specifications, the department links in the header, the desk edit, the demo checkout (progress steps, errors, promo code, loading, confirmation, keeping it after a refresh), order history and "buy again", loading and error states, the mobile menu and the 404 page
 
 `npm run test:e2e` runs 45 Playwright tests against the production build, on a desktop and a phone screen (90 runs; one phone-only test is skipped on desktop):
 
@@ -170,7 +177,7 @@ GitHub Pages has no rewrites, so the build writes a real file for every page: `s
 
 ## Lighthouse
 
-Run on the live GitHub Pages site on 10 December 2026, after the editorial redesign, Lighthouse 13.8:
+Run on the live GitHub Pages site on 10 December 2026, on the previous (version 2.1) design, Lighthouse 13.8:
 
 | Page    | Mobile (perf / a11y / best practices / SEO) | Desktop               |
 | ------- | ------------------------------------------- | --------------------- |
@@ -182,7 +189,7 @@ The bag and checkout pages score lower on SEO on purpose: `robots.txt` keeps the
 
 ## Adding products
 
-Add an object to the `products` array in `public/data/products.json` and put the photo in `public/assets/images/` (WebP is smallest, JPG and PNG also work):
+Add an object to the `products` array in `public/data/products.json`:
 
 ```json
 {
@@ -193,38 +200,78 @@ Add an object to the `products` array in `public/data/products.json` and put the
   "discount": 0,
   "rating": 4.3,
   "stock": 20,
-  "image": "/assets/images/product-21.webp",
+  "image": "/assets/products/product-21.svg",
+  "imageAlt": "Drawing of the Nova Speaker Mini",
+  "verdict": "A small speaker that is louder than it looks.",
+  "notes": [
+    { "when": "First week", "text": "..." },
+    { "when": "First month", "text": "..." },
+    { "when": "Long term", "text": "..." }
+  ],
+  "callouts": [{ "x": 40, "y": 55, "label": "Fabric grille" }],
   "description": "Small Bluetooth speaker with deep bass.",
   "featured": false,
   "specs": { "Battery life": "Up to 12 hours", "Connection": "Bluetooth 5.3", "Weight": "310 g" }
 }
 ```
 
-- `id` must be unique and `category` must match a name in `categories`
+- `id` must be unique and `category` must match a name in `categories` (each category belongs to a department)
 - `discount` is a percentage; the sale price is calculated
-- `featured: true` puts the product in the editor's selection and the hero spotlight
+- `featured: true` puts the product in the editor's picks and the hero
+- `verdict`, `notes`, `callouts`, `gallery` and `shareImage` are optional; `callouts` are percentages across and down the drawing
 - `specs` is optional: text label and value pairs shown in the product page's specifications table (anything else is dropped)
 - Entries with missing fields are skipped instead of breaking the page; a missing image shows a placeholder
+- Add a drawing for it in `scripts/illustrations/products.mjs` and run `npm run draw:products`, or point `image` at any SVG, PNG, JPG or WebP you have the rights to use
 
-## Design
+## Design: "The long test"
 
-Version 2.1 replaces the black, white and yellow look with a calmer, editorial one. The aim is a shop that feels chosen rather than stacked: fewer, larger images, more paper, and type that does the work.
+Version 3 is built around one idea: most product pages describe the first day, so this store describes the year after. Each product gets a one-line verdict and three short notes (first week, first month, long term). The design is there to make that writing easy to read and honest about what it is.
 
-- **Type:** Inter Tight only, as a variable font. Large headings are set light (weight 250–300) with tight tracking, and the second half of a heading is set in a softer grey instead of italics. Body text is regular, labels and buttons medium to semibold; small uppercase labels with wide tracking mark each section.
-- **Colour:** monochrome. Warm paper `#f6f2eb`, charcoal ink `#1d1b18` with two greys for secondary text, and product plates in a stone tone `#ebe5da` (the white-background photos are blended into them). There is no colour accent: sale prices are semibold ink next to the struck-through old price, sale badges are outlined ink tags, and the bag count is an ink dot. Only form errors and the in-stock dot use colour. Dark sections use the same charcoal; the dark theme is a warm near-black that keeps the plates light so the photos still read.
-- **Shape and space:** square buttons and plates, 1px hairlines instead of boxes and shadows, generous spacing on an 8px scale, and a 1440px container.
-- **Layout:** each page has its own rhythm: an asymmetric hero, a numbered department index, a featured grid led by one large product, a two-image editorial, a dark offers band and a centred story. Product pages keep the gallery fixed while the details scroll.
-- **Motion:** short reveals, underline draws and image lifts on hover, all turned off with "reduce motion".
-- **Contrast:** every text colour meets WCAG AA in both themes (secondary text is 5.2:1 on paper), and axe finds no problems on any page.
-- **Tokens:** every colour, size, space and duration lives in `src/styles/tokens.css`.
+**Colour.** Six named colours, all in `src/styles/tokens.css`:
 
-The art direction drew lessons from Aesop (paper tones and light, airy headings), COS (quiet grids and small product captions), the Apple Store (a fixed gallery with stepped buying details) and Bang & Olufsen (asymmetric image pairs and short statements), with the idea of mixing editorial pieces into the product grid taken from editorial shops such as SSENSE. Nothing is copied from them: the layout, wordmark, copy and palette are Haz Store's own.
+| Name      | Hex       | Used for                                                        |
+| --------- | --------- | --------------------------------------------------------------- |
+| Porcelain | `#F4F4F0` | page background                                                 |
+| Bench     | `#E2E5E3` | the plates the drawings sit on                                  |
+| Inkwell   | `#1B2130` | text, the bag button, the announcement bar and footer           |
+| Graphite  | `#545B66` | secondary text (6.2:1 on Porcelain)                             |
+| Cobalt    | `#2340D9` | buttons, links, focus, callout dots, the long-test rail (6.8:1) |
+| Marker    | `#F2DE4B` | the verdict highlight, sale badges, the bag count               |
+
+The dark theme swaps Porcelain for a blue-black `#11151E`, keeps the plates lit with a soft glow so the drawings still read, and uses a lighter periwinkle `#8EA2FF` for Cobalt. Every text colour meets WCAG AA in both themes, and control borders meet the 3:1 rule for non-text contrast.
+
+**Type.** Schibsted Grotesk for the interface and headings (heavy, tight and plain, like a reviewer's headline) and Literata for anything meant to be read (verdicts, long-test notes, editorial copy). Labels are sentence case, never tracked-out capitals, and nothing is smaller than 13px.
+
+**Drawings, not photos.** The original version used product photos that showed real brands' logos and designs under made-up names. They are replaced by original drawings made in code (`scripts/draw-products.mjs`), each one matching its product's name, description and specifications. Each says it is a drawing of a fictional product, and the product page labels the features the specifications mention.
+
+**Decisions.**
+
+- Product cards show the verdict instead of a list of badges, so the grid reads like a shortlist.
+- Ratings are labelled as sample ratings, not customer reviews, everywhere they appear. The long test is labelled as an illustrative review written for the demo, and the specifications as sample data for a fictional product.
+- The header and the shop use the same four departments (Audio, Computing, Phones & watches, Desk), and the product page breadcrumb follows them too.
+- One load animation: the hero drawing settles and its feature labels draw in one after another. Other motion only answers something you did (opening the bag, adding to it). All of it stops with "reduce motion".
+- Numbers only where there is a real order: the checkout steps and the long-test timeline. No numbered section markers.
+- Every control is at least 44px tall, focus is a visible cobalt ring, and the phone buy bar is hidden from screen readers and the keyboard until it is on screen.
+
+### Before and after
+
+| Before (version 2.1)                                         | After (version 3)                                |
+| ------------------------------------------------------------ | ------------------------------------------------ |
+| ![Previous home page](docs/before/screenshot.png)            | ![New home page](docs/screenshot.png)            |
+| ![Previous product page](docs/before/screenshot-product.png) | ![New product page](docs/screenshot-product.png) |
+
+### Limitations
+
+- The drawings are illustrations, not photographs. A real store would need licensed photography of real products.
+- The long-test notes, verdicts, ratings and specifications are written for this demo. Nobody has used these products, and the site says so.
+- The checkout, promo code and order history only work in your browser; there is no backend or payment provider.
+- The Lighthouse scores above were measured on the previous design and have not been re-run yet.
 
 ## Future improvements
 
 - Real backend, accounts and order history
 - A real payment provider (in its test mode first)
-- Product reviews and more photos per product
+- Real, licensed product photography alongside the drawings
 - Release dates in the product data, so "new arrivals" can be shown honestly
 
 ## Author

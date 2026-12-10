@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <ellipse cx="600" cy="860" rx="330" ry="30" fill="#1B2130" opacity="0.22" filter="url(#blur)"/>
+    <!-- slab: top face, side and front face -->
+    <path d="M250 540 L 340 470 L 950 470 L 860 540 Z" fill="#4A515E"/>
+    <path d="M860 540 L 950 470 L 950 630 L 860 700 Z" fill="#232831"/>
+    <rect x="250" y="530" width="610" height="170" rx="22" fill="#2E333D"/>
+    <path d="M272 531 L 838 531" stroke="#7D8592" stroke-width="4"/>
+    <!-- ports on the front edge: two usb-c, one usb-a -->
+    <rect x="300" y="600" width="60" height="22" rx="11" fill="#0E1118"/>
+    <rect x="380" y="600" width="60" height="22" rx="11" fill="#0E1118"/>
+    <rect x="460" y="596" width="80" height="30" rx="3" fill="#0E1118"/>
+    <rect x="470" y="603" width="60" height="8" rx="2" fill="#59616E"/>
+    <!-- charge level lights -->
+    <circle cx="700" cy="611" r="7" fill="#7CC58B"/><circle cx="730" cy="611" r="7" fill="#7CC58B"/><circle cx="760" cy="611" r="7" fill="#7CC58B"/><circle cx="790" cy="611" r="7" fill="#59616E"/></svg>

@@ -6,7 +6,7 @@ import { PriceDisplay } from "../components/PriceDisplay.jsx";
 import { ProductGallery } from "../components/ProductGallery.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
 import { QuantitySelector } from "../components/QuantitySelector.jsx";
-import { RatingStars } from "../components/Rating.jsx";
+import { RatingNote } from "../components/Rating.jsx";
 import { EmptyState } from "../components/States.jsx";
 import { StockText } from "../components/StockText.jsx";
 import { FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE } from "../config.js";
@@ -121,7 +121,7 @@ function ProductDetail({ product }) {
         <div className="modal-details pdp-details">
           <div className="modal-breadcrumb">
             <span className="product-category">{product.category}</span>
-            <RatingStars rating={product.rating} />
+            <RatingNote rating={product.rating} />
           </div>
           <h1 className="modal-title" id="productTitle">
             {product.name}

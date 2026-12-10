@@ -58,3 +58,17 @@ export const MALAYSIAN_STATES = [
   "Selangor",
   "Terengganu",
 ];
+
+// four departments group the seven categories, used the same way in the header, home, shop and footer
+// (products.json repeats the department on each category; a test keeps the two in step)
+export const DEPARTMENTS = [
+  { name: "Audio", categories: ["Headphones"] },
+  { name: "Computing", categories: ["Laptops"] },
+  { name: "Phones & watches", categories: ["Smartphones", "Smartwatches"] },
+  { name: "Desk", categories: ["Keyboards", "Mice", "Accessories"] },
+];
+
+// link to the shop filtered to one department
+export function departmentUrl(department) {
+  return "/shop?category=" + department.categories.map(encodeURIComponent).join(",");
+}

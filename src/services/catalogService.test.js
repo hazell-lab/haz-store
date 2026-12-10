@@ -12,7 +12,8 @@ describe("catalog service", () => {
     });
     expect(result.products).toHaveLength(1);
     expect(result.products[0].featured).toBe(false);
-    expect(result.categories).toEqual([{ name: "Mice" }]);
+    // a category without a department is its own department
+    expect(result.categories).toEqual([{ name: "Mice", department: "Mice" }]);
   });
 
   it("keeps text specs and drops malformed ones", () => {
@@ -30,6 +31,34 @@ describe("catalog service", () => {
     expect(result.products[2].specs).toBeUndefined();
   });
 
+  it("keeps the gallery, notes and verdict, and fills in safe defaults", () => {
+    const base = { name: "A", category: "Mice", price: 10, discount: 0, rating: 4, stock: 1, image: "/a.svg", description: "x" };
+    const result = normalizeCatalog({
+      categories: [{ name: "Mice", department: "Desk" }],
+      products: [
+        {
+          ...base,
+          id: 1,
+          gallery: [{ src: "/a-detail.svg", alt: "Close-up" }, { src: "/no-alt.svg" }],
+          notes: [
+            { when: "First week", text: "Fit" },
+            { when: "", text: "x" },
+          ],
+          verdict: "Good",
+          shareImage: "/a.png",
+        },
+        { ...base, id: 2 },
+      ],
+    });
+    const [full, bare] = result.products;
+    expect(result.categories[0].department).toBe("Desk");
+    expect(full.gallery).toEqual([{ src: "/a-detail.svg", alt: "Close-up" }]);
+    expect(full.notes).toEqual([{ when: "First week", text: "Fit" }]);
+    expect(full.verdict).toBe("Good");
+    expect(full.shareImage).toBe("/a.png");
+    expect(bare).toMatchObject({ gallery: [], notes: [], verdict: "", imageAlt: "A", shareImage: "/a.svg" });
+  });
+
   it("rejects data with the wrong shape", () => {
     expect(() => normalizeCatalog({ items: [] })).toThrow(/unexpected format/);
   });
@@ -40,8 +69,8 @@ describe("catalog service", () => {
   });
 
   it("adds the base path to root image paths", () => {
-    expect(withBase("/assets/images/a.webp", "/haz-store/")).toBe("/haz-store/assets/images/a.webp");
-    expect(withBase("/assets/images/a.webp", "/")).toBe("/assets/images/a.webp");
+    expect(withBase("/assets/products/a.svg", "/haz-store/")).toBe("/haz-store/assets/products/a.svg");
+    expect(withBase("/assets/products/a.svg", "/")).toBe("/assets/products/a.svg");
     expect(withBase("https://cdn.example.com/a.webp", "/haz-store/")).toBe("https://cdn.example.com/a.webp");
     expect(withBase("//cdn.example.com/a.webp", "/haz-store/")).toBe("//cdn.example.com/a.webp");
   });

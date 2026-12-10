@@ -69,7 +69,11 @@ function prerenderProducts() {
       const dir = join(options.dir, "product");
       mkdirSync(dir, { recursive: true });
       for (const product of readProducts()) {
-        const page = renderProductHtml(html, { ...product, image: withBasePath(product.image) }, SITE_URL);
+        const page = renderProductHtml(
+          html,
+          { ...product, image: withBasePath(product.image), shareImage: withBasePath(product.shareImage || product.image) },
+          SITE_URL,
+        );
         writeFileSync(join(dir, product.id + ".html"), page);
       }
     },

@@ -13,7 +13,9 @@ const product = {
   discount: 10,
   rating: 4.1,
   stock: 0,
-  image: "/shop/assets/images/product-6.webp",
+  image: "/shop/assets/products/product-6.svg",
+  shareImage: "/shop/assets/products/share/product-6.png",
+  imageAlt: "Drawing of the laptop",
   description: "Budget friendly laptop & charger.",
 };
 
@@ -21,7 +23,12 @@ describe("product seo", () => {
   it("builds the page url, preview text and image", () => {
     const meta = getProductMeta(product, SITE);
     expect(meta.url).toBe("https://example.github.io/shop/product/6");
-    expect(meta.image).toBe("https://example.github.io/shop/assets/images/product-6.webp");
+    // previews use the png render, not the svg drawing
+    expect(meta.image).toBe("https://example.github.io/shop/assets/products/share/product-6.png");
+    expect(meta.imageAlt).toBe("Drawing of the laptop");
+    expect(getProductMeta({ ...product, shareImage: undefined }, SITE).image).toBe(
+      "https://example.github.io/shop/assets/products/product-6.svg",
+    );
     expect(meta.previewDescription).toBe("RM1,979.10 (10% off). Budget friendly laptop & charger.");
     expect(getProductMeta({ ...product, discount: 0 }, SITE).previewDescription).toBe("RM2,199.00. Budget friendly laptop & charger.");
   });
@@ -45,7 +52,8 @@ describe("product seo", () => {
     expect(html).toContain('<meta property="og:url" content="https://example.github.io/shop/product/6" />');
     expect(html).toMatch(/name="description"\s+content="Budget friendly laptop &amp; charger\."/);
     expect(html).toContain('<link rel="canonical" href="https://example.github.io/shop/product/6"');
-    expect(html).not.toContain("og:image:width");
+    expect(html).toContain('content="https://example.github.io/shop/assets/products/share/product-6.png"');
+    expect(html).toContain("og:image:width");
     expect(html.match(/<title>/g)).toHaveLength(1);
     const jsonLd = html.match(/<script type="application\/ld\+json" data-product-seo>(.*)<\/script>/)[1];
     expect(JSON.parse(jsonLd).name).toBe(product.name);

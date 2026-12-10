@@ -25,6 +25,21 @@ function cleanSpecs(specs) {
   return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 }
 
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+
+// extra views of the product: [{ src, alt }], entries without both are dropped
+function cleanGallery(gallery) {
+  if (!Array.isArray(gallery)) {
+    return [];
+  }
+  return gallery.filter((item) => item && isText(item.src) && isText(item.alt)).map((item) => ({ src: withBase(item.src), alt: item.alt }));
+}
+
+// illustrative journal notes: [{ when, text }]
+function cleanNotes(notes) {
+  return Array.isArray(notes) ? notes.filter((note) => note && isText(note.when) && isText(note.text)) : [];
+}
+
 // image paths in the json start at the site root ("/assets/..."),
 // so add the base path when the app is served from a sub folder (github pages)
 export function withBase(path, base = import.meta.env.BASE_URL) {
@@ -42,12 +57,17 @@ export function normalizeCatalog(data) {
   const products = data.products.filter(isValidProduct).map((product) => ({
     ...product,
     image: withBase(product.image),
+    imageAlt: isText(product.imageAlt) ? product.imageAlt : product.name,
+    gallery: cleanGallery(product.gallery),
+    shareImage: withBase(isText(product.shareImage) ? product.shareImage : product.image),
+    verdict: isText(product.verdict) ? product.verdict : "",
+    notes: cleanNotes(product.notes),
     featured: Boolean(product.featured),
     specs: cleanSpecs(product.specs),
   }));
   const categories = data.categories
     .filter((category) => category && typeof category.name === "string")
-    .map((category) => ({ name: category.name }));
+    .map((category) => ({ name: category.name, department: isText(category.department) ? category.department : category.name }));
   return { products, categories };
 }
 

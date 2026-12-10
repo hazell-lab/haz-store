@@ -61,7 +61,7 @@ export function CartDrawer() {
         <div className="drawer-footer">
           <CartTotals totals={totals} />
           <button type="button" className="btn btn-primary btn-full btn-large" onClick={() => goTo("/checkout")}>
-            Go to checkout <Icon name="arrow" />
+            Go to checkout
           </button>
           <div className="drawer-links">
             <button type="button" className="btn-link" onClick={() => goTo("/cart")}>

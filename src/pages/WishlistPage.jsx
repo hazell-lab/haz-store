@@ -63,7 +63,6 @@ export default function WishlistPage() {
       <div className="container">
         <header className="section-header section-header-split">
           <div>
-            <p className="kicker">Saved for later</p>
             <h1 className="section-title" id="wishlistPageTitle">
               Wishlist{count > 0 ? " (" + count + ")" : ""}
             </h1>

@@ -1,6 +1,8 @@
 import { useToast } from "../context/ToastContext.jsx";
+import { Icon } from "./Icon.jsx";
 
-// short messages at the bottom (top on phones), read out by screen readers
+// short messages at the bottom of the screen, read out by screen readers.
+// on phones they sit above the product page buy bar (see overlays.css)
 export function Toasts() {
   const { toasts, dismiss } = useToast();
 
@@ -21,6 +23,9 @@ export function Toasts() {
               {toast.action.label}
             </button>
           )}
+          <button type="button" className="toast-close" onClick={() => dismiss(toast.id)} aria-label="Dismiss message">
+            <Icon name="close" />
+          </button>
         </div>
       ))}
     </div>

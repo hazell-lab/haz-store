@@ -69,7 +69,7 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
             className={"quick-add" + (added ? " added" : "")}
             onClick={handleAdd}
             disabled={outOfStock}
-            aria-label={outOfStock ? product.name + " is out of stock" : "Add " + product.name + " to cart"}
+            aria-label={outOfStock ? product.name + " is out of stock" : "Add " + product.name + " to your bag"}
           >
             <Icon name={outOfStock ? "close" : added ? "check" : "plus"} />
             <span className="quick-add-label">{outOfStock ? "Sold out" : added ? "Added" : "Add"}</span>

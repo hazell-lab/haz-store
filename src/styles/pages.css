@@ -91,8 +91,9 @@ main h1:focus {
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-4);
-    padding: 13px 4px;
-    border-bottom: 1px solid var(--line-soft);
+    min-height: var(--tap);
+    padding: 10px 8px;
+    border-radius: var(--radius-control);
     cursor: pointer;
     transition:
         background-color var(--dur-1) ease,
@@ -102,20 +103,16 @@ main h1:focus {
 .search-suggestions li:hover,
 .search-suggestions li.is-active {
     background: var(--paper-2);
-    padding-left: 12px;
 }
 
 .suggestion-name {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 400;
+    font-weight: 600;
 }
 
 .suggestion-meta {
     flex-shrink: 0;
     font-size: var(--fs-xs);
     color: var(--ink-3);
-    font-variant-numeric: tabular-nums;
 }
 
 .suggestion-all {
@@ -132,7 +129,6 @@ main h1:focus {
 
 .search-suggestions .suggestion-empty:hover {
     background: none;
-    padding-left: 4px;
 }
 
 /* loading skeletons and error state */
@@ -149,11 +145,13 @@ main h1:focus {
 .skeleton-line {
     position: relative;
     overflow: hidden;
+    border-radius: 6px;
     background: var(--paper-2);
 }
 
 .skeleton-media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-plate);
 }
 
 .skeleton-line {
@@ -180,13 +178,13 @@ main h1:focus {
     justify-items: start;
     gap: var(--space-4);
     padding: var(--space-7) var(--space-6);
-    border: var(--hairline);
-    border-left: 2px solid var(--danger);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    box-shadow: inset 4px 0 0 var(--danger);
 }
 
 .error-state h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     font-size: var(--fs-h3);
     line-height: 1.1;
 }
@@ -217,14 +215,9 @@ main h1:focus {
 
 .cart-page-list,
 .wishlist-list {
-    list-style: none;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.cart-page-list .cart-item,
-.wishlist-list .cart-item {
-    border-bottom-color: var(--line);
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
 }
 
 .cart-page-list .cart-thumb,
@@ -241,10 +234,10 @@ main h1:focus {
 
 .cart-page-list .cart-item-name,
 .wishlist-list .cart-item-name {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 400;
-    line-height: 1.15;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
 }
 
 .wishlist-list {
@@ -258,125 +251,12 @@ main h1:focus {
     margin-top: var(--space-5);
 }
 
-.cart-page-layout .order-summary {
-    display: grid;
-    gap: var(--space-4);
-    order: 0; /* items first on small screens (checkout shows the summary first) */
-}
-
 .cart-page-actions .btn-link {
     white-space: nowrap;
 }
 
 .cart-page-layout .order-summary .totals {
     margin-bottom: var(--space-2);
-}
-
-/* checkout progress */
-.checkout-steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
-    margin-bottom: var(--space-7);
-    list-style: none;
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-}
-
-.checkout-steps li {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.checkout-steps li + li::before {
-    content: "";
-    width: clamp(20px, 4vw, 56px);
-    height: 1px;
-    margin-right: calc(var(--space-6) - 10px);
-    background: var(--line);
-}
-
-.checkout-step-num {
-    display: inline-grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    font-size: var(--fs-xs);
-    font-variant-numeric: tabular-nums;
-}
-
-.checkout-step-num .icon {
-    width: 13px;
-    height: 13px;
-    stroke-width: 2;
-}
-
-.checkout-steps .is-done {
-    color: var(--ink-2);
-}
-
-.checkout-steps .is-done a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.checkout-steps .is-current {
-    color: var(--ink);
-    font-weight: 600;
-}
-
-.checkout-steps .is-current .checkout-step-num,
-.checkout-steps .is-done .checkout-step-num {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-}
-
-.demo-banner {
-    margin-bottom: var(--space-6);
-    padding: 14px 18px;
-    border-left: 2px solid var(--accent);
-    background: var(--surface);
-    font-size: var(--fs-sm);
-    color: var(--ink-2);
-}
-
-.demo-banner strong {
-    color: var(--ink);
-    font-weight: 600;
-}
-
-.payment-note {
-    flex-basis: 100%;
-    margin-top: var(--space-2);
-}
-
-.summary-edit {
-    justify-self: start;
-    font-size: var(--fs-sm);
-}
-
-.place-order.is-loading {
-    cursor: progress;
-}
-
-.spinner {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    border: 1.5px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: spin 700ms linear infinite;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 /* 404 */
@@ -412,16 +292,6 @@ main h1:focus {
         flex-direction: column;
         gap: 2px;
     }
-
-    .checkout-steps {
-        gap: var(--space-3);
-        font-size: var(--fs-xs);
-    }
-
-    .checkout-steps li + li::before {
-        width: 16px;
-        margin-right: 2px;
-    }
 }
 
 /* keep the footer below the fold while a page loads, so it does not jump */
@@ -452,11 +322,12 @@ main h1:focus {
 /* compare page */
 .compare-scroll {
     overflow-x: auto;
-    border-top: 1px solid var(--line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
 }
 
 .compare-scroll:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -477,10 +348,8 @@ main h1:focus {
 
 .compare-table tbody th {
     width: 150px;
-    font-size: var(--fs-label);
+    font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--ink-3);
 }
 
@@ -491,16 +360,17 @@ main h1:focus {
 }
 
 .compare-product a {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
     color: var(--ink);
 }
 
 .compare-thumb {
     width: 100%;
     max-width: 180px;
-    aspect-ratio: 4 / 5;
-    padding: 14px;
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    border-radius: var(--radius-control);
     background: var(--plate);
 }
 
@@ -508,7 +378,6 @@ main h1:focus {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    mix-blend-mode: multiply;
 }
 
 .order-clear {
@@ -525,7 +394,7 @@ main h1:focus {
     display: grid;
     gap: var(--space-3);
     padding: var(--space-5);
-    border: var(--hairline);
+    border-radius: var(--radius-panel);
     background: var(--surface);
     justify-items: start;
 }
@@ -539,9 +408,8 @@ main h1:focus {
 }
 
 .order-card-title {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 400;
+    font-size: 1.25rem;
+    font-weight: 700;
 }
 
 .order-card-date,
@@ -569,54 +437,4 @@ main h1:focus {
 
 .order-card-items a {
     color: var(--ink);
-}
-
-.order-success-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-}
-
-/* checkout promo code */
-.promo-box {
-    display: grid;
-    gap: 6px;
-    margin: var(--space-2) 0;
-}
-
-/* the shared form note pulls itself up under the form, which is wrong here */
-.promo-box .form-note,
-.promo-box .error-message {
-    margin-top: 0;
-}
-
-.promo-box label {
-    font-size: var(--fs-sm);
-    font-weight: 500;
-}
-
-.promo-row {
-    display: flex;
-    gap: 8px;
-}
-
-.promo-row .form-control {
-    flex: 1;
-    min-width: 0;
-    text-transform: uppercase;
-}
-
-.promo-applied {
-    padding: 12px 14px;
-    background: var(--accent-soft);
-    color: var(--ink);
-}
-
-.promo-applied .btn-link {
-    justify-self: start;
-}
-
-.totals-discount span:last-child {
-    color: var(--accent);
-    font-weight: 500;
 }

@@ -33,7 +33,7 @@ export function CartItem({ line, onQuantity, onRemove, onNavigate }) {
           type="button"
           className="remove-btn"
           onClick={() => onRemove(product.id)}
-          aria-label={"Remove " + product.name + " from cart"}
+          aria-label={"Remove " + product.name + " from your bag"}
         >
           Remove
         </button>

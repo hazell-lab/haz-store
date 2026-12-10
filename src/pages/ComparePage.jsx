@@ -110,7 +110,6 @@ export default function ComparePage() {
       <div className="container">
         <header className="section-header section-header-split">
           <div>
-            <p className="kicker">Side by side</p>
             <h1 className="section-title" id="compareTitle">
               Compare products
             </h1>

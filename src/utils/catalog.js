@@ -6,12 +6,6 @@ export function getProductsInCategory(products, categoryName) {
   return products.filter((product) => product.category === categoryName);
 }
 
-// image that represents a category (a featured product if there is one)
-export function getCategoryCover(products, categoryName) {
-  const list = getProductsInCategory(products, categoryName);
-  return list.find((product) => product.featured) || list[0];
-}
-
 export function getFeatured(products, limit) {
   return products.filter((product) => product.featured).slice(0, limit);
 }
@@ -59,12 +53,6 @@ export function getRelated(products, product, limit, departments = []) {
     title = "More in " + department.name;
   }
   return { title, items: picked };
-}
-
-// numbers for the about section, calculated from the real data
-export function getStoreStats(products, categories) {
-  const averageRating = products.length ? products.reduce((sum, product) => sum + product.rating, 0) / products.length : 0;
-  return { productCount: products.length, categoryCount: categories.length, averageRating };
 }
 
 // products picked by id, in the given order (ids that no longer exist are skipped)

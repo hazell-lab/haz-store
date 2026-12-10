@@ -1,37 +1,5 @@
-/* 11. responsive: each breakpoint gets its own layout, not a shrunken desktop */
-@media (max-width: 1200px) {
-    .recent-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .recent-grid > :nth-child(n + 5) {
-        display: none;
-    }
-}
-
+/* 11. responsive rules still shared by the bag, drawer and checkout */
 @media (max-width: 1024px) {
-    .featured-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .featured-grid > .product-card:first-child {
-        grid-row: span 1;
-    }
-
-    .featured-grid > .product-card:first-child .product-media {
-        aspect-ratio: 16 / 11;
-        min-height: 0;
-    }
-
-    .featured-grid > .product-card:first-child .product-media img {
-        width: 56%;
-        height: 76%;
-    }
-
-    .deals-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .checkout-layout {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -42,192 +10,7 @@
     }
 }
 
-@media (max-width: 900px) {
-    /* hero stacks: statement, then the product, then the index */
-    .hero-inner {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-    }
-
-    .hero-text {
-        display: contents;
-    }
-
-    .hero-text > * {
-        margin-top: var(--space-5);
-    }
-
-    .hero-text > .kicker {
-        margin-top: 0;
-    }
-
-    .hero-stage {
-        order: 5;
-        margin: var(--space-7) calc(var(--gutter) * -1) 0;
-    }
-
-    .hero-index {
-        order: 6;
-        padding-top: 0;
-        margin-top: var(--space-6);
-    }
-
-    .hero-figure .stage-caption {
-        padding-inline: var(--gutter);
-    }
-
-    .stage-plate {
-        min-height: 0;
-        aspect-ratio: 4 / 3;
-    }
-
-    .hero-title em {
-        display: inline;
-    }
-
-    /* departments: a list with thumbnails, no preview plate */
-    .category-index {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .category-preview {
-        display: none;
-    }
-
-    .category-card {
-        grid-template-columns: 64px minmax(0, 1fr) auto 20px;
-        gap: var(--space-4);
-        padding: 12px 0;
-    }
-
-    .category-num {
-        display: none;
-    }
-
-    .category-thumb {
-        display: grid;
-        place-items: center;
-        aspect-ratio: 1 / 1;
-        background: var(--plate);
-    }
-
-    .category-thumb img {
-        width: 80%;
-        height: 80%;
-        object-fit: contain;
-        mix-blend-mode: multiply;
-    }
-
-    .category-card .icon {
-        opacity: 1;
-        transform: none;
-    }
-
-    .category-card:hover .category-name,
-    .category-card:focus-visible .category-name,
-    .category-card.is-preview .category-name {
-        font-style: normal;
-        transform: none;
-    }
-
-    /* editorial stacks: large plate, then the story, then the small plate */
-    .editorial-inner {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .editorial-side {
-        display: contents;
-    }
-
-    .editorial-plate-large {
-        aspect-ratio: 1 / 1;
-    }
-
-    .editorial-text {
-        order: 2;
-        padding-right: 0;
-    }
-
-    .editorial-plate-small {
-        order: 3;
-    }
-
-    .section-header-split {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: var(--space-4);
-    }
-
-    .story-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .story-stat:nth-child(3) {
-        border-left: 0;
-    }
-
-    .story-stat:nth-child(n + 3) {
-        border-top: 1px solid var(--line);
-    }
-}
-
 @media (max-width: 768px) {
-    .featured-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .featured-grid > .product-card:first-child .product-media {
-        aspect-ratio: 1 / 0.9;
-    }
-
-    /* offers become a swipeable rail */
-    .deals-grid {
-        display: flex;
-        gap: 3px;
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-padding-inline: var(--gutter);
-        scrollbar-width: none;
-    }
-
-    .deals-grid::-webkit-scrollbar {
-        display: none;
-    }
-
-    .deals-grid > .product-card {
-        flex: 0 0 72%;
-        scroll-snap-align: start;
-    }
-
-    .recent-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .recent-grid > :nth-child(n + 4) {
-        display: none;
-    }
-
-    .stage-caption {
-        flex-direction: column;
-        align-items: stretch;
-        gap: var(--space-4);
-    }
-
-    .stage-buy {
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        justify-items: stretch;
-    }
-
-    .stage-buy .btn {
-        justify-self: end;
-    }
-
-    .stage-buy .price-row {
-        justify-content: flex-start;
-    }
-
     .form-grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -258,10 +41,6 @@
 }
 
 @media (max-width: 600px) {
-    .stage-plate {
-        aspect-ratio: 1 / 1;
-    }
-
     /* on phones toasts sit at the top so they never cover checkout buttons */
     .toast-container {
         top: max(12px, env(safe-area-inset-top));
@@ -270,22 +49,6 @@
 
     .toast {
         animation-name: toast-in-top;
-    }
-
-    .hero-buttons {
-        gap: var(--space-4);
-    }
-
-    .hero-buttons .btn {
-        width: 100%;
-    }
-
-    .stage-meta {
-        inset: 16px 18px auto 18px;
-    }
-
-    .story-stat {
-        padding: var(--space-5) var(--space-3);
     }
 
     .cart-item {

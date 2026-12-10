@@ -2,7 +2,6 @@ import { Suspense, useEffect, useRef } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
-import { useReveal } from "../hooks/useReveal.js";
 import { CartDrawer } from "./CartDrawer.jsx";
 import { Footer } from "./Footer.jsx";
 import { Header } from "./Header.jsx";
@@ -54,11 +53,9 @@ function useRouteFocus() {
 
 export function Layout() {
   const location = useLocation();
-  const { status } = useCatalog();
   const { panel, closePanel } = useUI();
 
   useRouteFocus();
-  useReveal(location.pathname + "|" + status);
 
   // a page change closes any open panel
   useEffect(() => {

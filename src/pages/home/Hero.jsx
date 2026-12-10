@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Icon } from "../../components/Icon.jsx";
 import {
   SpotlightStage,
   SpotlightStagePlaceholder,
@@ -11,8 +10,7 @@ import {
 import { SPOTLIGHT_LIMIT } from "../../config.js";
 import { pickSpotlight } from "../../utils/catalog.js";
 
-// asymmetric hero: the statement and an index of three products on the left,
-// the selected product large on the right
+// the statement and three products to pick from on the left, the picked product annotated on the right
 export function Hero({ products, loading }) {
   const spotlightProducts = useMemo(() => pickSpotlight(products, SPOTLIGHT_LIMIT), [products]);
   const spotlight = useSpotlight(spotlightProducts);
@@ -21,24 +19,22 @@ export function Hero({ products, loading }) {
     <section className="hero" id="home" aria-labelledby="heroTitle">
       <div className="container hero-inner">
         <div className="hero-text">
-          <p className="kicker reveal">The winter edit, 2026</p>
-          <h1 className="hero-title reveal" id="heroTitle">
-            Technology, <em>edited.</em>
+          <h1 className="hero-title" id="heroTitle">
+            Technology, edited.
           </h1>
-          <p className="hero-lead reveal">
-            Twenty pieces of everyday technology, chosen for how they feel to use years from now. Laptops, phones, audio and the small
-            things on your desk.
+          <p className="hero-lead">
+            Twenty everyday products, each with a plain verdict and notes on what matters after a year of use, not just the first week.
           </p>
-          <div className="hero-buttons reveal">
+          <div className="hero-buttons">
             <Link to="/shop" className="btn btn-primary btn-large">
-              Shop the collection <Icon name="arrow" />
+              Shop all products
             </Link>
-            <Link to="/#deals" className="btn-link">
-              This season&rsquo;s offers
+            <Link to="/#story" className="btn-link">
+              How the long test works
             </Link>
           </div>
-          <div className="hero-index reveal">
-            <p className="hero-index-label">In the spotlight</p>
+          <div className="hero-index">
+            <p className="hero-index-label">Three to start with</p>
             {spotlightProducts.length > 0 && <SpotlightTabs spotlight={spotlight} />}
             {loading && <SpotlightTabsPlaceholder count={SPOTLIGHT_LIMIT} />}
           </div>

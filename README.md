@@ -170,13 +170,13 @@ GitHub Pages has no rewrites, so the build writes a real file for every page: `s
 
 ## Lighthouse
 
-Run on the live GitHub Pages site on 8 December 2026, Lighthouse 13, before the editorial redesign (to be run again once it is deployed):
+Run on the live GitHub Pages site on 10 December 2026, after the editorial redesign, Lighthouse 13.8:
 
 | Page    | Mobile (perf / a11y / best practices / SEO) | Desktop               |
 | ------- | ------------------------------------------- | --------------------- |
-| Home    | 99 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
-| Shop    | 100 / 100 / 100 / 100                       | 100 / 100 / 100 / 100 |
-| Product | 100 / 100 / 100 / 100                       | 99 / 100 / 100 / 100  |
+| Home    | 98 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
+| Shop    | 99 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
+| Product | 99 / 100 / 100 / 100                        | 100 / 100 / 100 / 100 |
 
 The bag and checkout pages score lower on SEO on purpose: `robots.txt` keeps them out of search results. Performance can move a point or two between runs because of network conditions.
 

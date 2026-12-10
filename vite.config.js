@@ -97,7 +97,7 @@ function prerenderRoutes() {
 }
 
 // preload the latin interface and heading fonts so text does not reflow when they arrive late
-const PRELOAD_FONTS = [/inter-tight-latin-wght-normal.*\.woff2$/];
+const PRELOAD_FONTS = [/schibsted-grotesk-latin-wght-normal.*\.woff2$/];
 
 function preloadFont() {
   return {

@@ -2,8 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 // self-hosted fonts (no google fonts request):
-// archivo for the interface, newsreader (with optical sizes) for headings
-import "@fontsource-variable/inter-tight/wght.css";
+// schibsted grotesk for the interface and headings, literata for editorial text
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "@fontsource-variable/literata/wght.css";
 import "./styles/index.css";
 
 createRoot(document.getElementById("root")).render(

@@ -9,117 +9,6 @@
     }
 }
 
-/* the header switches to a menu: toggle on the left, wordmark centred, actions on the right */
-@media (max-width: 1100px) {
-    :root {
-        --header-h: 64px;
-    }
-
-    .nav {
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        grid-template-areas: "toggle logo actions";
-        gap: var(--space-3);
-    }
-
-    .menu-toggle {
-        display: grid;
-        justify-self: start;
-        margin-left: -10px;
-    }
-
-    .logo-word {
-        font-size: 1.625rem;
-    }
-
-    .hide-md {
-        display: none;
-    }
-
-    /* full screen menu panel */
-    .nav-links {
-        position: fixed;
-        top: var(--nav-top, var(--header-h));
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 45;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px var(--gutter) 40px;
-        background: var(--paper);
-        overflow-y: auto;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-        transition:
-            opacity var(--dur-2) var(--ease),
-            transform var(--dur-3) var(--ease-out),
-            visibility var(--dur-2);
-    }
-
-    .nav-links.open {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
-
-    .nav-links > a {
-        padding: 16px 0;
-        border-bottom: 1px solid var(--line);
-        font-family: var(--font-display);
-        font-weight: 300;
-        font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-        line-height: 1.1;
-        letter-spacing: -0.035em;
-        color: var(--ink);
-    }
-
-    .nav-links > a::after {
-        display: none;
-    }
-
-    .nav-links > a[aria-current] {
-        font-weight: 500;
-    }
-
-    .nav-links.open > a {
-        animation: card-in 600ms var(--ease-out) both;
-    }
-
-    .nav-links.open > a:nth-child(2) {
-        animation-delay: 40ms;
-    }
-    .nav-links.open > a:nth-child(3) {
-        animation-delay: 80ms;
-    }
-    .nav-links.open > a:nth-child(4) {
-        animation-delay: 120ms;
-    }
-    .nav-links.open > a:nth-child(5) {
-        animation-delay: 160ms;
-    }
-    .nav-links.open > a:nth-child(6) {
-        animation-delay: 200ms;
-    }
-
-    .nav-extra {
-        display: grid;
-        gap: 4px;
-        margin-top: 28px;
-    }
-
-    .nav-extra-btn {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 48px;
-        font-size: 1rem;
-        color: var(--ink-2);
-        text-align: left;
-    }
-}
-
 @media (max-width: 1024px) {
     .product-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -227,27 +116,6 @@
 
     .related-grid > :nth-child(4) {
         display: none;
-    }
-
-    .footer-service {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .footer-service li:nth-child(3) {
-        padding-left: 0;
-        border-left: 0;
-    }
-
-    .footer-service li:nth-child(n + 3) {
-        border-top: 1px solid var(--line);
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
     }
 }
 
@@ -546,14 +414,6 @@
         display: none;
     }
 
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .footer-top .btn {
-        width: 100%;
-    }
-
     .drawer {
         width: 100%;
     }
@@ -562,19 +422,6 @@
 @media (max-width: 600px) {
     .stage-plate {
         aspect-ratio: 1 / 1;
-    }
-
-    .hide-sm {
-        display: none;
-    }
-
-    /* phones: the wordmark sits next to the menu button so all three actions fit */
-    .nav {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-    }
-
-    .logo {
-        justify-self: start;
     }
 
     /* on phones toasts sit at the top so they never cover checkout buttons */
@@ -616,20 +463,6 @@
         bottom: 8px;
     }
 
-    .footer-service {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .footer-service li,
-    .footer-service li + li {
-        padding: 18px 0;
-        border-left: 0;
-    }
-
-    .footer-service li + li {
-        border-top: 1px solid var(--line);
-    }
-
     .story-stat {
         padding: var(--space-5) var(--space-3);
     }
@@ -657,29 +490,5 @@
     .drawer-footer {
         padding-left: 20px;
         padding-right: 20px;
-    }
-}
-
-@media (max-width: 420px) {
-    .logo-sub {
-        letter-spacing: 0.2em;
-    }
-
-    .nav-actions {
-        gap: 0;
-    }
-
-    .icon-btn {
-        width: 40px;
-    }
-
-    .bag-btn {
-        margin-left: 0;
-        padding: 0 4px 0 8px;
-        border-left: 0;
-    }
-
-    .bag-label {
-        display: none;
     }
 }

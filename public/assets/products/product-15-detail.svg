@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="360 520 540 380" width="1200" height="844"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="vshell" x1="0.5868240888334652" y1="0.00759612349389599" x2="0.41317591116653485" y2="0.9924038765061041"><stop offset="0" stop-color="#5B6370" stop-opacity="1"/><stop offset="1" stop-color="#2C313A" stop-opacity="1"/></linearGradient></defs>
-    <ellipse cx="600" cy="905" rx="290" ry="30" fill="#1B2130" opacity="0.24" filter="url(#blur)"/>
+    <ellipse data-shadow="1" cx="600" cy="905" rx="290" ry="30" fill="#1B2130" opacity="0.24" filter="url(#blur)"/><ellipse data-shadow="1" cx="600" cy="896" rx="226.20000000000002" ry="12.6" fill="#1B2130" opacity="0.36" filter="url(#blur-s)"/>
     <!-- side view, thumb side facing the viewer, 57 degree grip -->
     <path d="M330 880 C 320 700, 400 420, 560 330 C 660 280, 790 330, 840 470 C 880 590, 880 760, 860 880 Z" fill="url(#vshell)"/>
     <path d="M560 330 C 660 280, 790 330, 840 470" fill="none" stroke="#8C95A3" stroke-width="10" stroke-linecap="round"/>

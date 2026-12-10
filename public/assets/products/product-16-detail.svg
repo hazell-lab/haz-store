@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="430 420 340 300" width="1200" height="1059"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="wcase" x1="0.7499999999999999" y1="0.06698729810778065" x2="0.2500000000000001" y2="0.9330127018922194"><stop offset="0" stop-color="#DADDE0" stop-opacity="1"/><stop offset="1" stop-color="#8F969E" stop-opacity="1"/></linearGradient><linearGradient id="strap" x1="0.49999999999999994" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#A9B8C6" stop-opacity="1"/><stop offset="1" stop-color="#8496A8" stop-opacity="1"/></linearGradient></defs>
-    <ellipse cx="600" cy="1040" rx="160" ry="22" fill="#1B2130" opacity="0.18" filter="url(#blur)"/>
+    <ellipse data-shadow="1" cx="600" cy="1040" rx="160" ry="22" fill="#1B2130" opacity="0.18" filter="url(#blur)"/><ellipse data-shadow="1" cx="600" cy="1033.4" rx="124.80000000000001" ry="9.24" fill="#1B2130" opacity="0.27" filter="url(#blur-s)"/>
     <!-- straps -->
     <rect x="490" y="120" width="220" height="360" rx="40" fill="url(#strap)"/>
     <rect x="490" y="720" width="220" height="330" rx="40" fill="url(#strap)"/>

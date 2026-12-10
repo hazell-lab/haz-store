@@ -22,9 +22,13 @@ export function rad(id, stops, cx = 0.5, cy = 0.5, r = 0.5) {
   return `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${body}</radialGradient>`;
 }
 
-// soft contact shadow under an object
+// two shadows under an object: a wide soft one from the room light and a tight dark one where it
+// touches the surface. both are marked so the framing step can leave them out of the object's size
 export function shadow(cx, cy, rx, ry, opacity = 0.2) {
-  return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${opacity}" filter="url(#blur)"/>`;
+  return (
+    `<ellipse data-shadow="1" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${opacity}" filter="url(#blur)"/>` +
+    `<ellipse data-shadow="1" cx="${cx}" cy="${cy - ry * 0.3}" rx="${rx * 0.78}" ry="${ry * 0.42}" fill="${INK}" opacity="${Math.min(opacity * 1.5, 0.4)}" filter="url(#blur-s)"/>`
+  );
 }
 
 export const BASE_DEFS = `<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>`;

@@ -10,8 +10,8 @@ import {
 import { SPOTLIGHT_LIMIT } from "../../config.js";
 import { pickSpotlight } from "../../utils/catalog.js";
 
-// the test bench: one surface that holds the statement, the product on test and its file.
-// the drawing takes most of the bench, the words sit on the same surface instead of in a column beside it
+// a cover on the test bench: the statement across the top as a masthead, the product on test standing
+// in front of it, the opening words on the left and the product's file as a tag on the right
 export function Hero({ products, loading }) {
   const spotlightProducts = useMemo(() => pickSpotlight(products, SPOTLIGHT_LIMIT), [products]);
   const spotlight = useSpotlight(spotlightProducts);
@@ -20,10 +20,10 @@ export function Hero({ products, loading }) {
     <section className="hero" id="home" aria-labelledby="heroTitle">
       <div className="container">
         <div className="hero-bench">
+          <h1 className="hero-title" id="heroTitle">
+            Technology, edited.
+          </h1>
           <div className="hero-text">
-            <h1 className="hero-title" id="heroTitle">
-              Technology, edited.
-            </h1>
             <p className="hero-lead">
               Twenty everyday products, each with a plain verdict and notes on what matters after a year of use, not just the first week.
             </p>

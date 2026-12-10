@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="265.8 266.3 682.4 682.4" width="1200" height="1200"><defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter><filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="sshell" x1="0.49999999999999994" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#E7E1D4" stop-opacity="1"/><stop offset="1" stop-color="#C8C0AE" stop-opacity="1"/></linearGradient></defs>
+    <ellipse data-shadow="1" cx="600" cy="690" rx="280" ry="18" fill="#1B2130" opacity="0.22" filter="url(#blur)"/><ellipse data-shadow="1" cx="600" cy="684.6" rx="218.4" ry="7.56" fill="#1B2130" opacity="0.33" filter="url(#blur-s)"/>
+    <!-- the wheel sits inside the shell, only its top shows -->
+    <circle cx="689.6" cy="528" r="24" fill="#3A404B"/>
+    <path d="M340 680 C 310 566, 395.20000000000005 490, 555.2 490
+    C 705.2 490, 880 575.5, 880 650 L 870 680 Z" fill="url(#sshell)"/>
+    <!-- button split, glide feet and side buttons -->
+    <path d="M667.2 503.29999999999995 C 712 547, 768 585, 874 600.2" fill="none" stroke="#C8C0AE" stroke-width="4" opacity="0.8"/>
+    <rect x="370" y="674" width="450" height="10" rx="5" fill="#1B2130" opacity="0.55"/>
+    </svg>

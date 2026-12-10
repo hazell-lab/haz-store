@@ -59,6 +59,8 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
           <Link to={url}>{product.name}</Link>
         </h3>
         {product.verdict && <p className="product-verdict">{product.verdict}</p>}
+        {/* stock sits above the foot, so the price and button stay on the card's bottom edge */}
+        <StockText product={product} onlyWhenLow />
         <div className="product-foot">
           <PriceDisplay product={product} />
           <button
@@ -73,7 +75,6 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
             <span className="quick-add-label">{outOfStock ? "Sold out" : added ? "Added" : "Add"}</span>
           </button>
         </div>
-        <StockText product={product} onlyWhenLow />
       </div>
     </article>
   );

@@ -32,7 +32,10 @@ function cleanGallery(gallery) {
   if (!Array.isArray(gallery)) {
     return [];
   }
-  return gallery.filter((item) => item && isText(item.src) && isText(item.alt)).map((item) => ({ src: withBase(item.src), alt: item.alt }));
+  // label names the view ("Close-up", "Side view"); old data without one is a close-up
+  return gallery
+    .filter((item) => item && isText(item.src) && isText(item.alt))
+    .map((item) => ({ src: withBase(item.src), alt: item.alt, label: isText(item.label) ? item.label : "Close-up" }));
 }
 
 // illustrative journal notes: [{ when, text }]

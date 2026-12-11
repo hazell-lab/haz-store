@@ -10,26 +10,14 @@ export function getFeatured(products, limit) {
   return products.filter((product) => product.featured).slice(0, limit);
 }
 
-// biggest discounts first
-export function getDeals(products, limit) {
-  return products
-    .filter((product) => product.discount > 0)
-    .sort((a, b) => b.discount - a.discount)
-    .slice(0, limit);
+// most recently added first
+export function getNewest(products, limit) {
+  return [...products].sort((a, b) => Date.parse(b.added) - Date.parse(a.added) || a.id - b.id).slice(0, limit);
 }
 
-// featured products from different categories, for the hero
-export function pickSpotlight(products, limit) {
-  const used = [];
-  return products
-    .filter((product) => {
-      if (!product.featured || used.includes(product.category)) {
-        return false;
-      }
-      used.push(product.category);
-      return true;
-    })
-    .slice(0, limit);
+// the full display name, e.g. "Sony WH-1000XM6"
+export function fullName(product) {
+  return product.name.startsWith(product.brand) ? product.name : product.brand + " " + product.name;
 }
 
 // "more like this": same category, or featured products when there are too few

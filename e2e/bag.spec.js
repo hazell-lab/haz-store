@@ -15,8 +15,9 @@ test("adding from a product page fills the bag drawer with correct totals", asyn
   await bagButton.click();
   const drawer = page.getByRole("dialog", { name: /bag/i });
   await expect(drawer).toBeVisible();
-  // 2 x RM199.20 = RM398.40, free shipping from RM300
-  await expect(drawer.getByText("RM398.40").first()).toBeVisible();
+  // 2 x RM999 = RM1,998, free shipping from RM1,000
+  await expect(drawer.getByText("RM1,998.00").first()).toBeVisible();
+  await expect(drawer.getByText("White", { exact: true })).toBeVisible();
 
   // focus is inside the drawer and escape gives it back
   await expect.poll(() => drawer.evaluate((node) => node.contains(document.activeElement))).toBe(true);
@@ -26,8 +27,8 @@ test("adding from a product page fills the bag drawer with correct totals", asyn
 });
 
 test("quantity cannot go past the stock", async ({ page }) => {
-  // product 1 has 15 in stock
-  await seedStorage(page, { cart: [{ id: 1, quantity: 15 }] });
+  // product 1 has 18 in stock
+  await seedStorage(page, { cart: [{ id: 1, quantity: 18 }] });
   await openPage(page, "/product/1");
   // desktop shows the full button, phones the sticky buy bar
   const button = page
@@ -53,8 +54,8 @@ test("the bag survives a reload and the bag page updates totals", async ({ page 
 
 test("the wishlist heart saves a product to the wishlist page", async ({ page }) => {
   await openPage(page, "/shop");
-  await page.locator("main").getByRole("button", { name: "Add Nova Wireless Headphones to wishlist" }).click();
+  await page.locator("main").getByRole("button", { name: "Add WH-1000XM6 to wishlist" }).click();
   await expect(page.getByRole("link", { name: /wishlist, 1 item/i })).toBeAttached();
   await openPage(page, "/wishlist");
-  await expect(page.locator("main").getByText("Nova Wireless Headphones").first()).toBeVisible();
+  await expect(page.locator("main").getByText("WH-1000XM6").first()).toBeVisible();
 });

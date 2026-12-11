@@ -5,7 +5,19 @@
       "department": "Audio"
     },
     {
+      "name": "Earbuds",
+      "department": "Audio"
+    },
+    {
+      "name": "Speakers",
+      "department": "Audio"
+    },
+    {
       "name": "Laptops",
+      "department": "Computing"
+    },
+    {
+      "name": "Tablets",
       "department": "Computing"
     },
     {
@@ -23,1164 +35,1118 @@
     {
       "name": "Mice",
       "department": "Desk"
-    },
-    {
-      "name": "Accessories",
-      "department": "Desk"
     }
   ],
   "products": [
     {
       "id": 1,
-      "name": "Nova Wireless Headphones",
-      "category": "Headphones",
-      "price": 249,
-      "discount": 20,
-      "rating": 4.7,
-      "stock": 15,
-      "description": "Comfortable over-ear headphones with clear sound, active noise cancelling and 40 hours of battery life.",
-      "featured": true,
+      "name": "AirPods Pro 3",
+      "brand": "Apple",
+      "category": "Earbuds",
+      "price": 999,
+      "discount": 0,
+      "stock": 18,
+      "added": "2026-10-02",
+      "featured": false,
+      "description": "Apple's noise cancelling earbuds, now with heart rate sensing for workouts. The case charges over MagSafe, Qi or USB-C and has a built-in speaker so Find My can locate it.",
+      "highlights": [
+        "Heart rate sensing during workouts with compatible fitness apps",
+        "Active Noise Cancellation with Adaptive Audio and Transparency mode",
+        "Hearing Test and Hearing Aid features where they are approved"
+      ],
+      "image": "/assets/products/airpods-pro-3-white.webp",
+      "imageAlt": "AirPods Pro 3 earbuds beside their open white charging case",
+      "colours": [
+        {
+          "name": "White",
+          "swatch": "#f2f2f0",
+          "image": "/assets/products/airpods-pro-3-white.webp",
+          "imageAlt": "AirPods Pro 3 earbuds beside their open white charging case"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Type": "Over-ear, closed back",
-        "Connection": "Bluetooth 5.3, 3.5mm cable",
-        "Noise cancelling": "Active, with transparency mode",
-        "Battery life": "Up to 40 hours",
-        "Weight": "254 g"
+        "Chip": "Apple H2",
+        "Noise cancelling": "Active Noise Cancellation, Adaptive Audio, Transparency",
+        "Battery life": "Up to 8 hours with ANC, 24 hours with the case",
+        "Weight": "5.55 g per earbud, case 43.99 g",
+        "Connectivity": "Bluetooth 5.3",
+        "Water resistance": "IP57, earbuds and case",
+        "Charging": "MagSafe, Qi or USB-C"
       },
-      "image": "/assets/products/product-1.svg",
-      "imageAlt": "Drawing of the Nova Wireless Headphones",
-      "gallery": [
-        {
-          "src": "/assets/products/product-1-detail.svg",
-          "alt": "Close-up of the ear cup, with the noise cancelling switch and power button on its lower edge",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-1.png",
-      "verdict": "Quiet, light and easy to forget you are wearing.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Fit is the first thing to judge: the cushions should seal without pressing on glasses."
-        },
-        {
-          "when": "First month",
-          "text": "Noise cancelling matters most on the commute, and transparency mode for quick conversations."
-        },
-        {
-          "when": "Long term",
-          "text": "Cushions are the part that wears first on any over-ear pair, so check that they can be replaced."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 33.5,
-          "y": 80.7,
-          "label": "Noise cancelling switch"
-        },
-        {
-          "x": 38.2,
-          "y": 60.9,
-          "label": "Closed-back ear cups"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-airpods/airpods-pro-3",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 2,
-      "name": "Nova Buds Pro",
+      "name": "AirPods Max 2",
+      "brand": "Apple",
       "category": "Headphones",
-      "price": 159,
+      "price": 2299,
       "discount": 0,
-      "rating": 4.4,
-      "stock": 30,
-      "description": "Compact true wireless earbuds with a pocket-sized charging case and quick pairing.",
-      "featured": false,
+      "stock": 7,
+      "added": "2026-11-24",
+      "featured": true,
+      "description": "Over-ear headphones with an H2 chip in each ear cup and eight microphones for noise cancelling. A USB-C cable carries lossless, ultra-low latency audio when you plug in.",
+      "highlights": [
+        "Lossless and ultra-low latency audio over a USB-C cable",
+        "Personalised Spatial Audio with dynamic head tracking",
+        "Adaptive Audio and Transparency mode with current firmware"
+      ],
+      "image": "/assets/products/airpods-max-2-midnight.webp",
+      "imageAlt": "AirPods Max 2 in Midnight, seen from the side and the front",
+      "colours": [
+        {
+          "name": "Midnight",
+          "swatch": "#2e3440",
+          "image": "/assets/products/airpods-max-2-midnight.webp",
+          "imageAlt": "AirPods Max 2 in Midnight, seen from the side and the front"
+        },
+        {
+          "name": "Starlight",
+          "swatch": "#e9e1d4",
+          "image": "/assets/products/airpods-max-2-starlight.webp",
+          "imageAlt": "AirPods Max 2 in Starlight, seen from the side and the front"
+        },
+        {
+          "name": "Blue",
+          "swatch": "#a9bfcf",
+          "image": "/assets/products/airpods-max-2-blue.webp",
+          "imageAlt": "AirPods Max 2 in Blue, seen from the side and the front"
+        },
+        {
+          "name": "Purple",
+          "swatch": "#c9c0dd",
+          "image": "/assets/products/airpods-max-2-purple.webp",
+          "imageAlt": "AirPods Max 2 in Purple, seen from the side and the front"
+        },
+        {
+          "name": "Orange",
+          "swatch": "#f0a37f",
+          "image": "/assets/products/airpods-max-2-orange.webp",
+          "imageAlt": "AirPods Max 2 in Orange, seen from the side and the front"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Type": "True wireless in-ear",
-        "Connection": "Bluetooth 5.3",
-        "Battery life": "6 hours, 24 hours with case",
-        "Charging": "USB-C and wireless",
-        "Water resistance": "IPX4"
+        "Chip": "Apple H2 in each ear cup",
+        "Noise cancelling": "Active Noise Cancellation, eight microphones",
+        "Battery life": "Up to 20 hours with ANC",
+        "Weight": "386.2 g with cushions",
+        "Connectivity": "Bluetooth 5.3, USB-C",
+        "Wired audio": "Lossless and ultra-low latency over USB-C",
+        "Case": "Smart Case with a low-power storage state"
       },
-      "image": "/assets/products/product-2.svg",
-      "imageAlt": "Drawing of the Nova Buds Pro",
-      "gallery": [
-        {
-          "src": "/assets/products/product-2-detail.svg",
-          "alt": "Close-up of both earbuds resting in the open charging case",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-2.png",
-      "verdict": "Pocketable, and the case does the heavy lifting.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Try every ear tip size: a good seal changes the bass more than any setting."
-        },
-        {
-          "when": "First month",
-          "text": "Wireless charging means the case lives on the same pad as the phone."
-        },
-        {
-          "when": "Long term",
-          "text": "IPX4 covers sweat and light rain, not swimming."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 38.9,
-          "y": 51.4,
-          "label": "True wireless buds"
-        },
-        {
-          "x": 50,
-          "y": 82.1,
-          "label": "USB-C and wireless charging"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-airpods/airpods-max-2",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 3,
-      "name": "Pulse Gaming Headset",
+      "name": "WH-1000XM6",
+      "brand": "Sony",
       "category": "Headphones",
-      "price": 199,
-      "discount": 10,
-      "rating": 4.5,
-      "stock": 8,
-      "description": "Gaming headset with surround sound, a soft headband and a detachable microphone.",
-      "featured": false,
+      "price": 2099,
+      "discount": 0,
+      "stock": 11,
+      "added": "2026-10-14",
+      "featured": true,
+      "description": "Sony's flagship noise cancelling headphones, tuned with mastering engineers. They fold for travel, play LDAC over Bluetooth and get about three hours from a three-minute charge with a USB-PD adapter.",
+      "highlights": [
+        "Noise cancelling adjusts in real time with an adaptive microphone system",
+        "Folding design for travel",
+        "Three minutes of charging gives about three hours of play with a USB-PD adapter (not included)"
+      ],
+      "image": "/assets/products/sony-wh-1000xm6-black.webp",
+      "imageAlt": "Sony WH-1000XM6 headphones in Black",
+      "colours": [
+        {
+          "name": "Black",
+          "swatch": "#222326",
+          "image": "/assets/products/sony-wh-1000xm6-black.webp",
+          "imageAlt": "Sony WH-1000XM6 headphones in Black"
+        },
+        {
+          "name": "Platinum Silver",
+          "swatch": "#d6d3cd",
+          "image": "/assets/products/sony-wh-1000xm6-platinum-silver.webp",
+          "imageAlt": "Sony WH-1000XM6 headphones in Platinum Silver"
+        },
+        {
+          "name": "Midnight Blue",
+          "swatch": "#2f3a52",
+          "image": "/assets/products/sony-wh-1000xm6-midnight-blue.webp",
+          "imageAlt": "Sony WH-1000XM6 headphones in Midnight Blue"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Type": "Over-ear, wired",
-        "Connection": "USB and 3.5mm",
-        "Sound": "Virtual 7.1 surround",
-        "Microphone": "Detachable, noise reducing",
-        "Weight": "310 g"
+        "Driver": "30 mm",
+        "Noise cancelling": "Active, optimised in real time",
+        "Battery life": "Up to 30 hours with noise cancelling, 40 hours without",
+        "Weight": "About 254 g",
+        "Connectivity": "Bluetooth 5.3",
+        "Codecs": "SBC, AAC, LDAC, LC3",
+        "Charging": "USB-C, about 3.5 hours for a full charge"
       },
-      "image": "/assets/products/product-3.svg",
-      "imageAlt": "Drawing of the Pulse Gaming Headset",
-      "gallery": [
-        {
-          "src": "/assets/products/product-3-detail.svg",
-          "alt": "Close-up of the ear cup and the detachable microphone",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-3.png",
-      "verdict": "Built for long sessions, with a microphone that comes off when it is not needed.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "The suspension band spreads the weight, which matters more than the spec sheet weight suggests."
-        },
-        {
-          "when": "First month",
-          "text": "Virtual surround helps in some games and flattens music, so it is worth toggling per use."
-        },
-        {
-          "when": "Long term",
-          "text": "A detachable mic is one less thing to break when the headset goes in a bag."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 47.5,
-          "y": 80.8,
-          "label": "Detachable microphone"
-        },
-        {
-          "x": 48.6,
-          "y": 62.1,
-          "label": "Volume wheel"
-        }
-      ]
+      "source": {
+        "store": "Sony Store Malaysia",
+        "url": "https://store.sony.com.my/search?q=WH-1000XM6",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 4,
-      "name": "Aero Slim Laptop 14",
-      "category": "Laptops",
-      "price": 3299,
+      "name": "Headphone (1)",
+      "brand": "Nothing",
+      "category": "Headphones",
+      "price": 1099,
       "discount": 0,
-      "rating": 4.8,
-      "stock": 6,
-      "description": "Light 14 inch laptop with a sharp display, 16GB memory and a fast 512GB SSD for work and study.",
-      "featured": true,
+      "stock": 9,
+      "added": "2026-11-03",
+      "featured": false,
+      "description": "Nothing's first over-ear headphones, with sound tuned by KEF and adaptive noise cancelling. Up to 80 hours of playback with ANC off, and a USB-C or 3.5 mm cable when you want one.",
+      "highlights": [
+        "Sound by KEF",
+        "Real-time adaptive noise cancelling",
+        "Five minutes of charging gives up to five hours of listening"
+      ],
+      "image": "/assets/products/nothing-headphone-1-white.webp",
+      "imageAlt": "Nothing Headphone (1) in White, seen at three quarters",
+      "colours": [
+        {
+          "name": "White",
+          "swatch": "#e9e9e6",
+          "image": "/assets/products/nothing-headphone-1-white.webp",
+          "imageAlt": "Nothing Headphone (1) in White, seen at three quarters"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "14\" 2.8K, 90Hz",
-        "Memory": "16GB",
-        "Storage": "512GB SSD",
-        "Battery life": "Up to 14 hours",
-        "Weight": "1.3 kg"
+        "Driver": "40 mm custom dynamic driver",
+        "Noise cancelling": "Real-time adaptive ANC",
+        "Battery life": "Up to 35 hours with ANC, 80 hours without",
+        "Charging": "5 minutes for up to 5 hours",
+        "Connectivity": "Bluetooth with LDAC, USB-C audio, 3.5 mm jack",
+        "Tuning": "Sound by KEF"
       },
-      "image": "/assets/products/product-4.svg",
-      "imageAlt": "Drawing of the Aero Slim Laptop 14",
-      "gallery": [
-        {
-          "src": "/assets/products/product-4-detail.svg",
-          "alt": "Close-up of the hinge and keyboard deck",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-4-angle.svg",
-          "alt": "The laptop closed, seen from above and to the side",
-          "label": "Closed"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-4.png",
-      "verdict": "The laptop that disappears into a bag and lasts the working day.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "A 2.8K screen at 14 inches is sharp enough that scaling needs a minute of setup."
-        },
-        {
-          "when": "First month",
-          "text": "16GB is the comfortable floor for browser-heavy work in 2026."
-        },
-        {
-          "when": "Long term",
-          "text": "Battery claims are best-case figures; plan around less in real use."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 50,
-          "y": 39.7,
-          "label": "14\" 2.8K, 90Hz display"
-        },
-        {
-          "x": 50,
-          "y": 69.2,
-          "label": "Weighs 1.3 kg"
-        }
-      ]
+      "source": {
+        "store": "Nothing Malaysia",
+        "url": "https://my.nothing.tech/products/headphone-1",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 5,
-      "name": "Aero Book 15 Creator",
-      "category": "Laptops",
-      "price": 4599,
-      "discount": 15,
-      "rating": 4.6,
-      "stock": 4,
-      "description": "Powerful 15 inch laptop built for design, video editing and multitasking.",
-      "featured": true,
+      "name": "Galaxy Buds4 Pro",
+      "brand": "Samsung",
+      "category": "Earbuds",
+      "price": 999,
+      "discount": 0,
+      "stock": 0,
+      "added": "2026-10-20",
+      "featured": false,
+      "description": "Samsung's noise cancelling earbuds with a two-way speaker and six microphones. Rated IP57, with up to 26 hours of music from the earbuds and case together.",
+      "highlights": [
+        "Enhanced two-way speaker",
+        "Adaptive noise cancelling with six microphones",
+        "Samsung Seamless Codec UHQ on compatible Galaxy phones"
+      ],
+      "image": "/assets/products/galaxy-buds4-pro-white.webp",
+      "imageAlt": "Samsung Galaxy Buds4 Pro earbuds in White",
+      "colours": [
+        {
+          "name": "White",
+          "swatch": "#f0f0ee",
+          "image": "/assets/products/galaxy-buds4-pro-white.webp",
+          "imageAlt": "Samsung Galaxy Buds4 Pro earbuds in White"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "15.6\" 3K OLED",
-        "Memory": "32GB",
-        "Storage": "1TB SSD",
-        "Graphics": "Dedicated, 8GB",
-        "Weight": "1.9 kg"
+        "Speaker": "Enhanced 2-way",
+        "Noise cancelling": "Adaptive ANC, 6 microphones",
+        "Battery life": "Up to 6 hours with ANC, 26 hours with the case",
+        "Weight": "5.1 g per earbud, case 44.3 g",
+        "Connectivity": "Bluetooth 6.1, LE Audio",
+        "Water resistance": "IP57",
+        "Codecs": "AAC, SBC, SSC, SSC-UHQ, LC3"
       },
-      "image": "/assets/products/product-5.svg",
-      "imageAlt": "Drawing of the Aero Book 15 Creator",
-      "gallery": [
-        {
-          "src": "/assets/products/product-5-detail.svg",
-          "alt": "Close-up of the hinge, keyboard deck and side vents",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-5-angle.svg",
-          "alt": "The laptop closed, seen from above and to the side, with the vents along its edge",
-          "label": "Closed"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-5.png",
-      "verdict": "A portable studio for photo and video work, not for travelling light.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Calibrate the OLED panel before judging colour; default profiles tend to run vivid."
-        },
-        {
-          "when": "First month",
-          "text": "Dedicated graphics earn their keep in timeline scrubbing and exports."
-        },
-        {
-          "when": "Long term",
-          "text": "OLED rewards dark mode and a screen saver, both easy habits to build."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 50,
-          "y": 42,
-          "label": "15.6\" 3K OLED display"
-        },
-        {
-          "x": 19.6,
-          "y": 73.3,
-          "label": "Vented base for the graphics card"
-        }
-      ]
+      "source": {
+        "store": "Samsung Malaysia",
+        "url": "https://www.samsung.com/my/audio-sound/galaxy-buds/galaxy-buds4-pro-white-sm-r640nzwaxme/",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 6,
-      "name": "Nova Go Laptop 13",
-      "category": "Laptops",
-      "price": 2199,
-      "discount": 10,
-      "rating": 4.2,
-      "stock": 0,
-      "description": "Budget friendly 13 inch laptop with all day battery life for students.",
+      "name": "Charge 6",
+      "brand": "JBL",
+      "category": "Speakers",
+      "price": 999,
+      "discount": 0,
+      "stock": 14,
+      "added": "2026-10-08",
       "featured": false,
-      "specs": {
-        "Display": "13.3\" Full HD",
-        "Memory": "8GB",
-        "Storage": "256GB SSD",
-        "Battery life": "Up to 12 hours",
-        "Weight": "1.2 kg"
-      },
-      "image": "/assets/products/product-6.svg",
-      "imageAlt": "Drawing of the Nova Go Laptop 13",
+      "description": "A waterproof, dustproof and drop-proof Bluetooth speaker that doubles as a power bank. Two Charge 6 speakers pair in stereo over Auracast.",
+      "highlights": [
+        "Built-in power bank charges your phone while it plays",
+        "Stereo pairing with a second speaker over Auracast",
+        "Ten minutes of charging gives up to 150 minutes of play"
+      ],
+      "image": "/assets/products/jbl-charge-6-black.webp",
+      "imageAlt": "JBL Charge 6 speaker in Black, seen from the front",
+      "colours": [
+        {
+          "name": "Black",
+          "swatch": "#1f1f21",
+          "image": "/assets/products/jbl-charge-6-black.webp",
+          "imageAlt": "JBL Charge 6 speaker in Black, seen from the front"
+        }
+      ],
       "gallery": [
         {
-          "src": "/assets/products/product-6-detail.svg",
-          "alt": "Close-up of the hinge and keyboard deck",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-6-angle.svg",
-          "alt": "The laptop closed, seen from above and to the side",
-          "label": "Closed"
+          "src": "/assets/products/jbl-charge-6-black-side.webp",
+          "alt": "JBL Charge 6 in Black, seen from the left at three quarters",
+          "label": "Side"
         }
       ],
-      "shareImage": "/assets/products/share/product-6.png",
-      "verdict": "A sensible first laptop for notes, essays and the browser.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "8GB memory is fine for documents and a handful of tabs, not for heavy editing."
-        },
-        {
-          "when": "First month",
-          "text": "A light, small laptop gets carried more, which is the point for a student."
-        },
-        {
-          "when": "Long term",
-          "text": "256GB fills up; cloud storage or an external drive is worth budgeting for."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 50,
-          "y": 41.5,
-          "label": "13.3\" Full HD display"
-        },
-        {
-          "x": 50,
-          "y": 69.1,
-          "label": "Weighs 1.2 kg"
-        }
-      ]
+      "specs": {
+        "Drivers": "53 × 93 mm woofer, 20 mm tweeter",
+        "Output": "30 W + 15 W RMS",
+        "Battery life": "Up to 28 hours",
+        "Water resistance": "IP68, drop-proof",
+        "Connectivity": "Bluetooth 5.4, Auracast, USB-C",
+        "Weight": "0.99 kg",
+        "Charging": "About 3 hours"
+      },
+      "source": {
+        "store": "JBL Malaysia",
+        "url": "https://www.jbl.com.my/bluetooth-portables/CHARGE-6.html",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 7,
-      "name": "Nova Phone X",
-      "category": "Smartphones",
-      "price": 2799,
+      "name": "MacBook Air 13-inch (M5)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 5499,
       "discount": 0,
-      "rating": 4.7,
       "stock": 12,
-      "description": "Flagship smartphone with a bright OLED screen, a great camera and fast charging.",
+      "added": "2026-10-28",
       "featured": true,
+      "description": "The thin, fanless MacBook Air with the M5 chip, a 13.6-inch Liquid Retina display and up to 18 hours of video streaming on a charge.",
+      "highlights": [
+        "Apple N1 wireless chip for Wi-Fi 7 and Bluetooth 6",
+        "Drives up to two external displays",
+        "12 MP Center Stage camera and four speakers with Spatial Audio"
+      ],
+      "image": "/assets/products/macbook-air-13-m5-sky-blue.webp",
+      "imageAlt": "MacBook Air 13-inch in Sky Blue, open",
+      "colours": [
+        {
+          "name": "Sky Blue",
+          "swatch": "#c4d3df",
+          "image": "/assets/products/macbook-air-13-m5-sky-blue.webp",
+          "imageAlt": "MacBook Air 13-inch in Sky Blue, open"
+        },
+        {
+          "name": "Silver",
+          "swatch": "#dcdcdb",
+          "image": "/assets/products/macbook-air-13-m5-silver.webp",
+          "imageAlt": "MacBook Air 13-inch in Silver, open"
+        },
+        {
+          "name": "Midnight",
+          "swatch": "#2c3139",
+          "image": "/assets/products/macbook-air-13-m5-midnight.webp",
+          "imageAlt": "MacBook Air 13-inch in Midnight, open"
+        }
+      ],
+      "options": [
+        {
+          "label": "16 GB, 512 GB, 8-core GPU",
+          "price": 5499
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "6.7\" OLED, 120Hz",
-        "Storage": "256GB",
-        "Camera": "50MP main, 12MP ultra wide",
-        "Charging": "65W wired, 15W wireless",
-        "Battery": "5000mAh"
+        "Chip": "Apple M5, 10-core CPU, 8-core GPU",
+        "Display": "13.6-inch Liquid Retina, 2560 × 1664, 500 nits",
+        "Memory": "16 GB unified memory",
+        "Storage": "512 GB SSD",
+        "Battery life": "Up to 18 hours video streaming",
+        "Weight": "1.23 kg",
+        "Ports": "MagSafe 3, two Thunderbolt 4, 3.5 mm headphone jack"
       },
-      "image": "/assets/products/product-7.svg",
-      "imageAlt": "Drawing of the Nova Phone X",
-      "gallery": [
-        {
-          "src": "/assets/products/product-7-detail.svg",
-          "alt": "Close-up of the dual camera module",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-7.png",
-      "verdict": "Everything a flagship should be, without much to learn.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "120Hz is the change you notice first, and the one that costs battery."
-        },
-        {
-          "when": "First month",
-          "text": "The ultra wide lens is for rooms and buildings; the main camera does everything else."
-        },
-        {
-          "when": "Long term",
-          "text": "Fast charging is convenient; a slower overnight charge is kinder to the battery."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 29.8,
-          "y": 25.1,
-          "label": "50MP main, 12MP ultra wide"
-        },
-        {
-          "x": 64,
-          "y": 53.8,
-          "label": "6.7\" OLED, 120Hz"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-mac/macbook-air",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 8,
-      "name": "Nova Phone Lite",
-      "category": "Smartphones",
-      "price": 899,
-      "discount": 30,
-      "rating": 4.3,
-      "stock": 20,
-      "description": "Affordable smartphone with a smooth display and a battery that lasts two days.",
+      "name": "MacBook Pro 14-inch (M6)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 8299,
+      "discount": 0,
+      "stock": 6,
+      "added": "2026-11-18",
       "featured": false,
+      "description": "The 14-inch MacBook Pro with the M6 chip, a Liquid Retina XDR display with ProMotion, and the full set of ports, including HDMI and an SDXC card slot.",
+      "highlights": [
+        "Nano-texture display available as an option",
+        "Six-speaker sound system",
+        "Apple N1 wireless chip for Wi-Fi 7 and Bluetooth 6"
+      ],
+      "image": "/assets/products/macbook-pro-14-m6-space-black.webp",
+      "imageAlt": "Two MacBook Pro laptops in Space Black, open, one in front of the other",
+      "colours": [
+        {
+          "name": "Space Black",
+          "swatch": "#26272a",
+          "image": "/assets/products/macbook-pro-14-m6-space-black.webp",
+          "imageAlt": "Two MacBook Pro laptops in Space Black, open, one in front of the other"
+        }
+      ],
+      "options": [
+        {
+          "label": "16 GB, 1 TB",
+          "price": 8299
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "6.5\" LCD, 90Hz",
-        "Storage": "128GB",
-        "Camera": "48MP main",
-        "Charging": "25W wired",
-        "Battery": "5500mAh"
+        "Chip": "Apple M6, 12-core CPU, 12-core GPU",
+        "Display": "14.2-inch Liquid Retina XDR, 3024 × 1964, ProMotion up to 120 Hz",
+        "Memory": "16 GB unified memory",
+        "Storage": "1 TB SSD",
+        "Battery life": "Up to 24 hours video streaming",
+        "Weight": "1.55 kg",
+        "Ports": "MagSafe 3, three Thunderbolt 4, HDMI, SDXC, 3.5 mm jack"
       },
-      "image": "/assets/products/product-8.svg",
-      "imageAlt": "Drawing of the Nova Phone Lite",
-      "gallery": [
-        {
-          "src": "/assets/products/product-8-detail.svg",
-          "alt": "Close-up of the single camera and flash",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-8.png",
-      "verdict": "The phone to buy when battery matters more than the camera.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "A 90Hz LCD is smooth enough for scrolling and easy on the price."
-        },
-        {
-          "when": "First month",
-          "text": "A large battery and a modest screen are what make two-day use plausible."
-        },
-        {
-          "when": "Long term",
-          "text": "Check how many years of software updates are promised before buying any budget phone."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 27.1,
-          "y": 21,
-          "label": "48MP main camera"
-        },
-        {
-          "x": 64,
-          "y": 53.8,
-          "label": "6.5\" LCD, 90Hz"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-mac/macbook-pro",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 9,
-      "name": "Nova Phone Mini",
-      "category": "Smartphones",
-      "price": 1499,
+      "name": "iPad Air 11-inch (M4)",
+      "brand": "Apple",
+      "category": "Tablets",
+      "price": 3499,
       "discount": 0,
-      "rating": 3.9,
-      "stock": 0,
-      "description": "Small and light smartphone that fits easily in one hand.",
+      "stock": 15,
+      "added": "2026-10-05",
       "featured": false,
+      "description": "The 11-inch iPad Air with the M4 chip and 12 GB of memory. It works with Apple Pencil Pro and Apple Pencil (USB-C), and has Touch ID in the top button.",
+      "highlights": [
+        "Works with Apple Pencil Pro and Apple Pencil (USB-C)",
+        "Wi-Fi 7 and Bluetooth 6",
+        "Touch ID in the top button"
+      ],
+      "image": "/assets/products/ipad-air-11-m4-blue.webp",
+      "imageAlt": "iPad Air 11-inch in Blue, front and back",
+      "colours": [
+        {
+          "name": "Blue",
+          "swatch": "#a8bcd3",
+          "image": "/assets/products/ipad-air-11-m4-blue.webp",
+          "imageAlt": "iPad Air 11-inch in Blue, front and back"
+        },
+        {
+          "name": "Purple",
+          "swatch": "#c7b9dc",
+          "image": "/assets/products/ipad-air-11-m4-purple.webp",
+          "imageAlt": "iPad Air 11-inch in Purple, front and back"
+        },
+        {
+          "name": "Starlight",
+          "swatch": "#e6dccd",
+          "image": "/assets/products/ipad-air-11-m4-starlight.webp",
+          "imageAlt": "iPad Air 11-inch in Starlight, front and back"
+        }
+      ],
+      "options": [
+        {
+          "label": "128 GB, Wi-Fi",
+          "price": 3499
+        },
+        {
+          "label": "256 GB, Wi-Fi",
+          "price": 3899
+        },
+        {
+          "label": "512 GB, Wi-Fi",
+          "price": 4799
+        },
+        {
+          "label": "1 TB, Wi-Fi",
+          "price": 6099
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "5.8\" OLED",
-        "Storage": "128GB",
-        "Camera": "50MP main",
-        "Charging": "30W wired",
-        "Weight": "152 g"
+        "Chip": "Apple M4, 12 GB memory",
+        "Display": "11-inch Liquid Retina, 2360 × 1640, 500 nits",
+        "Camera": "12 MP Wide",
+        "Battery life": "Up to 10 hours web or video on Wi-Fi",
+        "Weight": "464 g (Wi-Fi)",
+        "Connectivity": "Wi-Fi 7, Bluetooth 6"
       },
-      "image": "/assets/products/product-9.svg",
-      "imageAlt": "Drawing of the Nova Phone Mini",
-      "gallery": [
-        {
-          "src": "/assets/products/product-9-detail.svg",
-          "alt": "Close-up of the camera on the small phone's back",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-9.png",
-      "verdict": "A small phone for people who miss small phones.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "One-handed typing is the reason to buy it, so try it before deciding."
-        },
-        {
-          "when": "First month",
-          "text": "A smaller body means a smaller battery: a midday top-up may become a habit."
-        },
-        {
-          "when": "Long term",
-          "text": "Small phones tend to be made in smaller numbers, so cases are worth buying early."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 24.6,
-          "y": 20.1,
-          "label": "50MP main camera"
-        },
-        {
-          "x": 65.8,
-          "y": 50.2,
-          "label": "5.8\" OLED"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-ipad/ipad-air",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 10,
-      "name": "Keystone Mechanical Keyboard",
-      "category": "Keyboards",
-      "price": 289,
+      "name": "ROG Zephyrus G16 (2026)",
+      "brand": "ASUS",
+      "category": "Laptops",
+      "price": 16999,
       "discount": 0,
-      "rating": 4.6,
-      "stock": 25,
-      "description": "Full size mechanical keyboard with tactile switches and soft white backlight.",
-      "featured": true,
-      "specs": {
-        "Layout": "Full size, 104 keys",
-        "Switches": "Tactile mechanical",
-        "Backlight": "White, adjustable",
-        "Connection": "USB-C cable",
-        "Keycaps": "PBT"
-      },
-      "image": "/assets/products/product-10.svg",
-      "imageAlt": "Drawing of the Keystone Mechanical Keyboard",
+      "stock": 4,
+      "added": "2026-11-10",
+      "featured": false,
+      "description": "A slim 16-inch gaming laptop with an Intel Core Ultra 9 processor, NVIDIA GeForce RTX graphics and a 240 Hz OLED display. The price is ASUS Malaysia's starting price; graphics, memory and storage depend on the configuration.",
+      "highlights": [
+        "16-inch 2.5K OLED at 240 Hz with G-SYNC",
+        "Slash Lighting on the lid with 35 zones",
+        "Fast charging to 50% in about 30 minutes, says ASUS"
+      ],
+      "image": "/assets/products/rog-zephyrus-g16-2026-front.webp",
+      "imageAlt": "ASUS ROG Zephyrus G16 in Eclipse Grey, open, seen from the front",
+      "colours": [
+        {
+          "name": "Eclipse Grey",
+          "swatch": "#3b3d42",
+          "image": "/assets/products/rog-zephyrus-g16-2026-front.webp",
+          "imageAlt": "ASUS ROG Zephyrus G16 in Eclipse Grey, open, seen from the front"
+        }
+      ],
+      "options": [
+        {
+          "label": "Starting configuration",
+          "price": 16999
+        }
+      ],
       "gallery": [
         {
-          "src": "/assets/products/product-10-detail.svg",
-          "alt": "Close-up of the keycaps",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-10-angle.svg",
-          "alt": "Side view of the keyboard, showing the key height and the typing angle",
-          "label": "Side view"
+          "src": "/assets/products/rog-zephyrus-g16-2026-angle.webp",
+          "alt": "ROG Zephyrus G16 open, seen from the left",
+          "label": "Side"
         }
       ],
-      "shareImage": "/assets/products/share/product-10.png",
-      "verdict": "A full-size board with a feel that rewards a lot of typing.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Tactile switches give a bump at the actuation point without the click."
-        },
-        {
-          "when": "First month",
-          "text": "PBT keycaps resist the shine that cheaper caps pick up."
-        },
-        {
-          "when": "Long term",
-          "text": "A full layout keeps the number pad, at the cost of mouse room."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 36.4,
-          "y": 48.5,
-          "label": "Tactile switches, PBT keycaps"
-        },
-        {
-          "x": 81.7,
-          "y": 41.8,
-          "label": "Number pad"
-        }
-      ]
+      "specs": {
+        "Processor": "Intel Core Ultra 9 386H",
+        "Graphics": "GeForce RTX 5060 to RTX 5090 Laptop GPU, by configuration",
+        "Display": "16-inch 2.5K OLED, 2560 × 1600, 240 Hz, G-SYNC",
+        "Memory": "32 GB or 64 GB LPDDR5X",
+        "Storage": "1 TB or 2 TB PCIe 4.0 SSD",
+        "Battery": "90 Wh",
+        "Weight": "1.85 to 1.95 kg, by configuration"
+      },
+      "source": {
+        "store": "ASUS ROG Malaysia",
+        "url": "https://rog.asus.com/my/laptops/rog-zephyrus/rog-zephyrus-g16-2026/",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 11,
-      "name": "Keystone Wireless 75 Keyboard",
-      "category": "Keyboards",
-      "price": 219,
-      "discount": 20,
-      "rating": 4.4,
-      "stock": 18,
-      "description": "Compact wireless keyboard that connects to three devices and switches with one key.",
-      "featured": false,
+      "name": "iPhone 18 Pro",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "price": 5499,
+      "discount": 0,
+      "stock": 20,
+      "added": "2026-12-01",
+      "featured": true,
+      "description": "The 6.3-inch iPhone Pro with the A20 Pro chip and a 48 MP Fusion main camera whose aperture moves between ƒ/1.48 and ƒ/4.0.",
+      "highlights": [
+        "48 MP main camera with a variable aperture",
+        "Action button and Camera Control",
+        "MagSafe and Qi2 wireless charging up to 25 W"
+      ],
+      "image": "/assets/products/iphone-18-pro-black.webp",
+      "imageAlt": "iPhone 18 Pro in Black, back and front",
+      "colours": [
+        {
+          "name": "Black",
+          "swatch": "#2a2b2e",
+          "image": "/assets/products/iphone-18-pro-black.webp",
+          "imageAlt": "iPhone 18 Pro in Black, back and front"
+        },
+        {
+          "name": "Silver",
+          "swatch": "#e3e3e1",
+          "image": "/assets/products/iphone-18-pro-silver.webp",
+          "imageAlt": "iPhone 18 Pro in Silver, back and front"
+        },
+        {
+          "name": "Glacier",
+          "swatch": "#c6d5e2",
+          "image": "/assets/products/iphone-18-pro-glacier.webp",
+          "imageAlt": "iPhone 18 Pro in Glacier, back and front"
+        },
+        {
+          "name": "Burgundy",
+          "swatch": "#6e2a33",
+          "image": "/assets/products/iphone-18-pro-burgundy.webp",
+          "imageAlt": "iPhone 18 Pro in Burgundy, back and front"
+        }
+      ],
+      "options": [
+        {
+          "label": "256 GB",
+          "price": 5499
+        },
+        {
+          "label": "512 GB",
+          "price": 6499
+        },
+        {
+          "label": "1 TB",
+          "price": 8499
+        },
+        {
+          "label": "2 TB",
+          "price": 11499
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Layout": "75%, 84 keys",
-        "Connection": "Bluetooth, 2.4GHz, USB-C",
-        "Devices": "Pairs with up to 3",
-        "Battery life": "Up to 3 months",
-        "Backlight": "None"
+        "Chip": "A20 Pro",
+        "Display": "6.3-inch Super Retina XDR, ProMotion up to 120 Hz",
+        "Main camera": "48 MP Fusion, ƒ/1.48 to ƒ/4.0",
+        "Battery": "Up to 34 hours video playback",
+        "Weight": "211 g",
+        "Water resistance": "IP68, 6 m for up to 30 minutes",
+        "Charging": "MagSafe and Qi2, up to 25 W"
       },
-      "image": "/assets/products/product-11.svg",
-      "imageAlt": "Drawing of the Keystone Wireless 75 Keyboard",
-      "gallery": [
-        {
-          "src": "/assets/products/product-11-detail.svg",
-          "alt": "Close-up of the keycaps and the device switch key",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-11-angle.svg",
-          "alt": "Side view of the keyboard, showing the key height and the typing angle",
-          "label": "Side view"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-11.png",
-      "verdict": "One keyboard for the laptop, the tablet and the desktop.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Pair all three devices once; switching is then a single key."
-        },
-        {
-          "when": "First month",
-          "text": "A 75% layout keeps the arrows and function row and drops the rest."
-        },
-        {
-          "when": "Long term",
-          "text": "No backlight is the trade for months between charges."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 14.6,
-          "y": 40.3,
-          "label": "Device switch key"
-        },
-        {
-          "x": 52,
-          "y": 48.6,
-          "label": "75% layout, 84 keys"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-iphone/iphone-18-pro",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 12,
-      "name": "Typemate Compact Keyboard",
-      "category": "Keyboards",
-      "price": 89,
+      "name": "Galaxy S26 Ultra",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 5999,
       "discount": 0,
-      "rating": 3.8,
-      "stock": 40,
-      "description": "Slim and quiet keyboard that is perfect for the office or home desk.",
-      "featured": false,
+      "stock": 13,
+      "added": "2026-10-11",
+      "featured": true,
+      "description": "Samsung's largest Galaxy phone, with a 6.9-inch QHD+ display, a 200 MP main camera and the S Pen built in.",
+      "highlights": [
+        "S Pen built in",
+        "200 MP main camera with 3× and 5× optical zoom",
+        "Privacy Display hides the screen from side angles"
+      ],
+      "image": "/assets/products/galaxy-s26-ultra-black.webp",
+      "imageAlt": "Samsung Galaxy S26 Ultra in Black, back and front",
+      "imageFit": "cover",
+      "colours": [
+        {
+          "name": "Black",
+          "swatch": "#232427",
+          "image": "/assets/products/galaxy-s26-ultra-black.webp",
+          "imageAlt": "Samsung Galaxy S26 Ultra in Black, back and front"
+        },
+        {
+          "name": "Cobalt Violet",
+          "swatch": "#5b5480",
+          "image": "/assets/products/galaxy-s26-ultra-cobalt-violet.webp",
+          "imageAlt": "Samsung Galaxy S26 Ultra in Cobalt Violet, back and front"
+        },
+        {
+          "name": "Sky Blue",
+          "swatch": "#a9c3d8",
+          "image": "/assets/products/galaxy-s26-ultra-sky-blue.webp",
+          "imageAlt": "Samsung Galaxy S26 Ultra in Sky Blue, back and front"
+        },
+        {
+          "name": "Silver Shadow",
+          "swatch": "#b9bbbd",
+          "image": "/assets/products/galaxy-s26-ultra-silver-shadow.webp",
+          "imageAlt": "Samsung Galaxy S26 Ultra in Silver Shadow, back and front"
+        }
+      ],
+      "options": [
+        {
+          "label": "12 GB, 256 GB",
+          "price": 5999
+        },
+        {
+          "label": "12 GB, 512 GB",
+          "price": 6799
+        },
+        {
+          "label": "16 GB, 1 TB",
+          "price": 8399
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Layout": "Compact, 87 keys",
-        "Switches": "Low-profile scissor",
-        "Connection": "USB-C cable",
-        "Noise": "Quiet keys",
-        "Weight": "420 g"
+        "Chip": "Snapdragon 8 Elite Gen 5 for Galaxy",
+        "Display": "6.9-inch QHD+ Dynamic AMOLED 2X, 120 Hz",
+        "Main camera": "200 MP, with 50 MP, 50 MP and 10 MP",
+        "Memory": "12 GB, or 16 GB with 1 TB",
+        "Battery": "5,000 mAh, up to 31 hours video playback",
+        "Weight": "214 g",
+        "Connectivity": "5G, Wi-Fi 7, Bluetooth 6.0, UWB"
       },
-      "image": "/assets/products/product-12.svg",
-      "imageAlt": "Drawing of the Typemate Compact Keyboard",
-      "gallery": [
-        {
-          "src": "/assets/products/product-12-detail.svg",
-          "alt": "Close-up of the low-profile keys",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-12-angle.svg",
-          "alt": "Side view of the keyboard, showing the low keys and the slight typing angle",
-          "label": "Side view"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-12.png",
-      "verdict": "Quiet enough for a shared office, flat enough for laptop typists.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Scissor switches feel familiar to anyone coming from a laptop."
-        },
-        {
-          "when": "First month",
-          "text": "Tenkeyless leaves room for the mouse closer to the body."
-        },
-        {
-          "when": "Long term",
-          "text": "A wired board never needs charging, which is easy to underrate."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 41.6,
-          "y": 48.6,
-          "label": "Low-profile scissor keys"
-        },
-        {
-          "x": 83.3,
-          "y": 40.3,
-          "label": "Tenkeyless, 87 keys"
-        }
-      ]
+      "source": {
+        "store": "Samsung Malaysia",
+        "url": "https://www.samsung.com/my/smartphones/galaxy-s26-ultra/buy/",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 13,
-      "name": "Glide Wireless Mouse",
-      "category": "Mice",
-      "price": 79,
+      "name": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "category": "Smartphones",
+      "price": 5499,
       "discount": 0,
-      "rating": 4.5,
-      "stock": 50,
-      "description": "Quiet wireless mouse with a comfortable shape and a battery that lasts months.",
+      "stock": 8,
+      "added": "2026-11-27",
       "featured": false,
-      "specs": {
-        "Sensor": "Optical, 1600 DPI",
-        "Connection": "2.4GHz receiver",
-        "Buttons": "3",
-        "Battery life": "Up to 12 months, 1 × AA",
-        "Weight": "86 g"
-      },
-      "image": "/assets/products/product-13.svg",
-      "imageAlt": "Drawing of the Glide Wireless Mouse",
+      "description": "A camera-first phone with Leica optics: a 1-inch 50 MP main camera, a 200 MP telephoto that covers 75 to 100 mm, and a 6,000 mAh battery.",
+      "highlights": [
+        "Leica 1-inch 50 MP main camera",
+        "200 MP telephoto from 75 to 100 mm",
+        "6,000 mAh battery"
+      ],
+      "image": "/assets/products/xiaomi-17-ultra-starlit-green.webp",
+      "imageAlt": "Xiaomi 17 Ultra in Starlit Green, back and front",
+      "colours": [
+        {
+          "name": "Starlit Green",
+          "swatch": "#2f4a3f",
+          "image": "/assets/products/xiaomi-17-ultra-starlit-green.webp",
+          "imageAlt": "Xiaomi 17 Ultra in Starlit Green, back and front"
+        }
+      ],
+      "options": [
+        {
+          "label": "16 GB, 512 GB",
+          "price": 5499
+        },
+        {
+          "label": "16 GB, 1 TB",
+          "price": 5999
+        }
+      ],
       "gallery": [
         {
-          "src": "/assets/products/product-13-detail.svg",
-          "alt": "Close-up of the buttons and scroll wheel",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-13-angle.svg",
-          "alt": "Side view of the mouse, showing its height and the curve under the palm",
-          "label": "Side view"
+          "src": "/assets/products/xiaomi-17-ultra-starlit-green-back.webp",
+          "alt": "Xiaomi 17 Ultra in Starlit Green, seen from the back at an angle",
+          "label": "Back"
         }
       ],
-      "shareImage": "/assets/products/share/product-13.png",
-      "verdict": "A mouse you set up once and stop thinking about.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "A symmetrical shape suits most hands and either side of the keyboard."
-        },
-        {
-          "when": "First month",
-          "text": "Quiet clicks matter in shared rooms and on late calls."
-        },
-        {
-          "when": "Long term",
-          "text": "Keep a spare AA in the drawer; it will be needed eventually."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 50,
-          "y": 22.9,
-          "label": "3 buttons and a scroll wheel"
-        }
-      ]
+      "specs": {
+        "Chip": "Snapdragon 8 Elite Gen 5",
+        "Display": "6.9-inch HyperRGB OLED, 2608 × 1200, 1 to 120 Hz",
+        "Main camera": "50 MP 1-inch, with 200 MP telephoto and 50 MP ultra-wide",
+        "Memory": "16 GB",
+        "Battery": "6,000 mAh",
+        "Weight": "219 g (Starlit Green)",
+        "Water resistance": "IP68"
+      },
+      "source": {
+        "store": "Xiaomi Malaysia",
+        "url": "https://www.mi.com/my/product/xiaomi-17-ultra/buy/",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 14,
-      "name": "Glide Pro Gaming Mouse",
-      "category": "Mice",
-      "price": 159,
-      "discount": 15,
-      "rating": 4.8,
-      "stock": 14,
-      "description": "Lightweight gaming mouse with a precise sensor and programmable buttons.",
-      "featured": true,
+      "name": "Phone (3)",
+      "brand": "Nothing",
+      "category": "Smartphones",
+      "price": 2599,
+      "discount": 0,
+      "stock": 10,
+      "added": "2026-10-17",
+      "featured": false,
+      "description": "Nothing's flagship phone with a new Glyph Interface on its transparent back, four 50 MP cameras and a Snapdragon 8s Gen 4 chip.",
+      "highlights": [
+        "New Glyph Interface on the back",
+        "Four 50 MP cameras",
+        "Charges from 1 to 50% in under 20 minutes"
+      ],
+      "image": "/assets/products/nothing-phone-3-white.webp",
+      "imageAlt": "Nothing Phone (3) in White, seen from the back",
+      "colours": [
+        {
+          "name": "White",
+          "swatch": "#eceeee",
+          "image": "/assets/products/nothing-phone-3-white.webp",
+          "imageAlt": "Nothing Phone (3) in White, seen from the back"
+        },
+        {
+          "name": "Black",
+          "swatch": "#26272a",
+          "image": "/assets/products/nothing-phone-3-black.webp",
+          "imageAlt": "Nothing Phone (3) in Black, seen from the back"
+        }
+      ],
+      "options": [
+        {
+          "label": "12 GB, 256 GB",
+          "price": 2599
+        },
+        {
+          "label": "16 GB, 512 GB",
+          "price": 2999
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Sensor": "Optical, 26,000 DPI",
-        "Connection": "2.4GHz, Bluetooth, USB-C",
-        "Buttons": "6, programmable",
-        "Battery life": "Up to 70 hours",
-        "Weight": "63 g"
+        "Chip": "Snapdragon 8s Gen 4",
+        "Display": "6.67-inch Flexible AMOLED, 1260 × 2800, 120 Hz",
+        "Main camera": "Four 50 MP cameras",
+        "Memory": "12 GB or 16 GB",
+        "Storage": "256 GB or 512 GB, UFS 4.0",
+        "Water resistance": "IP68",
+        "Charging": "1 to 50% in under 20 minutes"
       },
-      "image": "/assets/products/product-14.svg",
-      "imageAlt": "Drawing of the Glide Pro Gaming Mouse",
-      "gallery": [
-        {
-          "src": "/assets/products/product-14-detail.svg",
-          "alt": "Close-up of the scroll wheel and the vented shell",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-14-angle.svg",
-          "alt": "Side view of the mouse, with its two thumb buttons",
-          "label": "Side view"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-14.png",
-      "verdict": "Light, fast and set up for the games that need it.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Programmable buttons are worth mapping before the first match, not during."
-        },
-        {
-          "when": "First month",
-          "text": "A vented shell keeps the weight down; it also needs the occasional clean."
-        },
-        {
-          "when": "Long term",
-          "text": "Sensor resolution past a certain point matters less than a consistent surface."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 31.4,
-          "y": 48.2,
-          "label": "Programmable side buttons"
-        },
-        {
-          "x": 50.5,
-          "y": 63.2,
-          "label": "Vented 63 g shell"
-        }
-      ]
+      "source": {
+        "store": "Nothing Malaysia",
+        "url": "https://my.nothing.tech/products/phone-3",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 15,
-      "name": "Glide Ergonomic Mouse",
-      "category": "Mice",
-      "price": 129,
+      "name": "Apple Watch Series 12",
+      "brand": "Apple",
+      "category": "Smartwatches",
+      "price": 1799,
       "discount": 0,
-      "rating": 4.1,
-      "stock": 0,
-      "description": "Vertical mouse designed to reduce wrist strain during long work days.",
+      "stock": 16,
+      "added": "2026-11-06",
       "featured": false,
+      "description": "The Apple Watch with the S11 chip, an Always-On display up to 2,000 nits, and ECG, blood oxygen and temperature sensing.",
+      "highlights": [
+        "ECG, blood oxygen and temperature sensing",
+        "Charges to 80% in about 30 minutes",
+        "Up to 38 hours in Low Power Mode"
+      ],
+      "image": "/assets/products/apple-watch-series-12.webp",
+      "imageAlt": "Three Apple Watch Series 12 cases with different bands, side by side",
+      "colours": [
+        {
+          "name": "Aluminium cases",
+          "swatch": "#c9c2b6",
+          "image": "/assets/products/apple-watch-series-12.webp",
+          "imageAlt": "Three Apple Watch Series 12 cases with different bands, side by side"
+        }
+      ],
+      "options": [
+        {
+          "label": "42 mm, GPS",
+          "price": 1799
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Shape": "Vertical, 57° grip",
-        "Sensor": "Optical, 2400 DPI",
-        "Connection": "Bluetooth, 2.4GHz",
-        "Buttons": "6",
-        "Battery": "Rechargeable, USB-C"
+        "Chip": "S11",
+        "Display": "Always-On Retina, up to 2,000 nits",
+        "Case sizes": "42 mm or 46 mm",
+        "Battery life": "Up to 24 hours, 38 hours in Low Power Mode",
+        "Weight": "32.2 g (42 mm aluminium, GPS)",
+        "Water resistance": "50 m, IP6X dust resistant",
+        "Storage": "64 GB"
       },
-      "image": "/assets/products/product-15.svg",
-      "imageAlt": "Drawing of the Glide Ergonomic Mouse",
-      "gallery": [
-        {
-          "src": "/assets/products/product-15-detail.svg",
-          "alt": "Close-up of the thumb buttons on the vertical grip",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-15-angle.svg",
-          "alt": "The mouse from the front, showing how the grip turns the hand on its side",
-          "label": "Front view"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-15.png",
-      "verdict": "An upright grip for anyone whose wrist complains by Friday.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Vertical mice take a few days to feel natural; precision returns after that."
-        },
-        {
-          "when": "First month",
-          "text": "Thumb buttons for back and forward make browsing faster."
-        },
-        {
-          "when": "Long term",
-          "text": "Any ergonomic change works best together with desk height and posture."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 45,
-          "y": 49.4,
-          "label": "Thumb buttons"
-        },
-        {
-          "x": 75.1,
-          "y": 29.8,
-          "label": "57° vertical grip"
-        }
-      ]
+      "source": {
+        "store": "Apple Malaysia",
+        "url": "https://www.apple.com/my/shop/buy-watch/apple-watch",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 16,
-      "name": "Nova Watch S2",
+      "name": "Galaxy Watch9",
+      "brand": "Samsung",
       "category": "Smartwatches",
-      "price": 599,
+      "price": 1499,
       "discount": 0,
-      "rating": 4.5,
-      "stock": 10,
-      "description": "Smartwatch with heart rate tracking, GPS, sleep tracking and a bright always-on display.",
-      "featured": true,
+      "stock": 9,
+      "added": "2026-11-14",
+      "featured": false,
+      "description": "Samsung's Wear OS watch with a Snapdragon Wear Elite processor and sleep tracking that can flag signs of obstructive sleep apnea risk.",
+      "highlights": [
+        "Tracks heart rate, HRV, skin temperature and blood oxygen in sleep",
+        "Checks for signs of obstructive sleep apnea risk",
+        "Bioelectrical impedance sensor for body composition"
+      ],
+      "image": "/assets/products/galaxy-watch9-graphite.webp",
+      "imageAlt": "Samsung Galaxy Watch9 in Graphite, seen at an angle",
+      "colours": [
+        {
+          "name": "Graphite",
+          "swatch": "#3a3b3e",
+          "image": "/assets/products/galaxy-watch9-graphite.webp",
+          "imageAlt": "Samsung Galaxy Watch9 in Graphite, seen at an angle"
+        }
+      ],
+      "options": [
+        {
+          "label": "40 mm, Bluetooth",
+          "price": 1499
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "1.4\" always-on AMOLED",
-        "Sensors": "Heart rate, GPS, SpO2",
-        "Battery life": "Up to 4 days",
-        "Water resistance": "5 ATM",
-        "Compatibility": "Android and iOS"
+        "Processor": "Snapdragon Wear Elite",
+        "Display": "1.3-inch (34 mm)",
+        "Weight": "31.5 g (40 mm)",
+        "Size": "42.7 × 40.4 × 8.6 mm",
+        "Storage": "32 GB",
+        "Connectivity": "Bluetooth 6.0, NFC",
+        "Sensors": "Optical and electrical heart, temperature, bioelectrical impedance"
       },
-      "image": "/assets/products/product-16.svg",
-      "imageAlt": "Drawing of the Nova Watch S2",
-      "gallery": [
-        {
-          "src": "/assets/products/product-16-detail.svg",
-          "alt": "Close-up of the always-on display",
-          "label": "Close-up"
-        },
-        {
-          "src": "/assets/products/product-16-angle.svg",
-          "alt": "Side view of the watch, with the crown and the side button",
-          "label": "Side view"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-16.png",
-      "verdict": "A watch that tracks a lot and still reads like a watch.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Always-on is the setting that most changes battery life; try a week with it on."
-        },
-        {
-          "when": "First month",
-          "text": "Sleep tracking is most useful as a trend over weeks, not as one night's score."
-        },
-        {
-          "when": "Long term",
-          "text": "5 ATM covers swimming in a pool, not diving."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 43.6,
-          "y": 50,
-          "label": "1.4\" always-on AMOLED"
-        },
-        {
-          "x": 64.1,
-          "y": 44.4,
-          "label": "Crown and button"
-        }
-      ]
+      "source": {
+        "store": "Samsung Malaysia",
+        "url": "https://www.samsung.com/my/watches/galaxy-watch/galaxy-watch9-40mm-graphite-bluetooth-sm-l340nzkaxme/",
+        "checked": "2026-12-11",
+        "demo": false
+      }
     },
     {
       "id": 17,
-      "name": "Nova Fit Band",
-      "category": "Smartwatches",
-      "price": 149,
-      "discount": 15,
-      "rating": 3.7,
-      "stock": 35,
-      "description": "Simple fitness band that tracks steps, workouts and notifications.",
-      "featured": false,
+      "name": "MX Master 4",
+      "brand": "Logitech",
+      "category": "Mice",
+      "price": 549,
+      "discount": 0,
+      "stock": 22,
+      "added": "2026-10-23",
+      "featured": true,
+      "description": "Logitech's flagship work mouse, now with a haptic panel under the thumb and an Actions Ring that puts shortcuts at the cursor.",
+      "highlights": [
+        "Haptic Sense Panel with feedback you can tune in Logi Options+",
+        "Actions Ring brings shortcuts to the cursor",
+        "MagSpeed scroll wheel, up to 1,000 lines a second"
+      ],
+      "image": "/assets/products/logitech-mx-master-4-graphite.webp",
+      "imageAlt": "Logitech MX Master 4 mouse in Graphite, seen from above",
+      "colours": [
+        {
+          "name": "Graphite",
+          "swatch": "#3c3e42",
+          "image": "/assets/products/logitech-mx-master-4-graphite.webp",
+          "imageAlt": "Logitech MX Master 4 mouse in Graphite, seen from above"
+        },
+        {
+          "name": "Pale Grey",
+          "swatch": "#d7d7d4",
+          "image": "/assets/products/logitech-mx-master-4-pale-grey.webp",
+          "imageAlt": "Logitech MX Master 4 mouse in Pale Grey, seen from above"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Display": "1.1\" AMOLED",
-        "Tracking": "Steps, workouts, sleep",
-        "Battery life": "Up to 14 days",
-        "Water resistance": "5 ATM",
-        "Weight": "24 g"
+        "Sensor": "Darkfield, 200 to 8,000 DPI",
+        "Buttons": "8, with a gesture button",
+        "Scrolling": "MagSpeed wheel and thumb wheel",
+        "Battery": "650 mAh, up to 70 days",
+        "Connectivity": "Bluetooth Low Energy or Logi Bolt receiver",
+        "Weight": "150 g",
+        "Size": "128.15 × 88.35 × 50.8 mm"
       },
-      "image": "/assets/products/product-17.svg",
-      "imageAlt": "Drawing of the Nova Fit Band",
-      "gallery": [
-        {
-          "src": "/assets/products/product-17-detail.svg",
-          "alt": "Close-up of the band's display",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-17.png",
-      "verdict": "Steps, sleep and notifications, and almost nothing else to manage.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "A band is light enough to sleep in, which is where most of its data comes from."
-        },
-        {
-          "when": "First month",
-          "text": "Notifications on the wrist are best trimmed to the few that matter."
-        },
-        {
-          "when": "Long term",
-          "text": "Long battery life means charging becomes a once-in-a-while chore."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 50,
-          "y": 47.1,
-          "label": "1.1\" AMOLED display"
-        },
-        {
-          "x": 50,
-          "y": 76.8,
-          "label": "Weighs 24 g"
-        }
-      ]
+      "source": {
+        "store": "Logitech Malaysia",
+        "url": "https://www.logitech.com/en-my/shop/p/mx-master-4",
+        "checked": "2026-12-11",
+        "demo": true
+      }
     },
     {
       "id": 18,
-      "name": "USB-C Fast Charger 65W",
-      "category": "Accessories",
-      "price": 79,
+      "name": "MX Keys S",
+      "brand": "Logitech",
+      "category": "Keyboards",
+      "price": 499,
       "discount": 0,
-      "rating": 4.6,
-      "stock": 60,
-      "description": "Small 65W charger that can charge a laptop, phone and tablet.",
+      "stock": 17,
+      "added": "2026-10-23",
       "featured": false,
+      "description": "A full-size wireless keyboard with dished keys and backlighting that turns on as your hands come close. It switches between three devices.",
+      "highlights": [
+        "Backlighting turns on as your hands approach",
+        "Switches between up to three devices",
+        "Up to five months on a charge with the backlight off"
+      ],
+      "image": "/assets/products/logitech-mx-keys-s-graphite.webp",
+      "imageAlt": "Logitech MX Keys S keyboard in Graphite, seen from above",
+      "colours": [
+        {
+          "name": "Graphite",
+          "swatch": "#3c3e42",
+          "image": "/assets/products/logitech-mx-keys-s-graphite.webp",
+          "imageAlt": "Logitech MX Keys S keyboard in Graphite, seen from above"
+        },
+        {
+          "name": "Pale Grey",
+          "swatch": "#d7d7d4",
+          "image": "/assets/products/logitech-mx-keys-s-pale-grey.webp",
+          "imageAlt": "Logitech MX Keys S keyboard in Pale Grey, seen from above"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Output": "65W total",
-        "Ports": "2 × USB-C, 1 × USB-A",
-        "Technology": "GaN, USB Power Delivery",
-        "Size": "5 × 5 × 3 cm",
-        "Weight": "120 g",
-        "Plug": "Three-pin, UK and Malaysia (type G)"
+        "Layout": "Full size",
+        "Backlighting": "Proximity and ambient light sensors",
+        "Battery": "1,500 mAh, up to 10 days, or 5 months with the backlight off",
+        "Charging": "USB-C",
+        "Connectivity": "Bluetooth Low Energy or Logi Bolt, up to 3 devices",
+        "Weight": "810 g",
+        "Size": "430.2 × 131.63 × 20.5 mm"
       },
-      "image": "/assets/products/product-18.svg",
-      "imageAlt": "Drawing of the USB-C Fast Charger 65W",
-      "gallery": [
-        {
-          "src": "/assets/products/product-18-detail.svg",
-          "alt": "Close-up of the two USB-C ports and one USB-A port",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-18.png",
-      "verdict": "One small charger for the laptop, the phone and the tablet.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "65W is shared between ports; one laptop alone gets the most."
-        },
-        {
-          "when": "First month",
-          "text": "A GaN charger stays small enough to live in a bag permanently."
-        },
-        {
-          "when": "Long term",
-          "text": "Malaysian three-pin plug, so no adapter is needed at home."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 45.5,
-          "y": 48,
-          "label": "2 × USB-C"
-        },
-        {
-          "x": 45.5,
-          "y": 65,
-          "label": "1 × USB-A"
-        },
-        {
-          "x": 48.6,
-          "y": 18.7,
-          "label": "Three-pin plug"
-        }
-      ]
+      "source": {
+        "store": "Logitech Malaysia",
+        "url": "https://www.logitech.com/en-my/shop/p/mx-keys-s",
+        "checked": "2026-12-11",
+        "demo": true
+      }
     },
     {
       "id": 19,
-      "name": "Nova Power Bank 20000",
-      "category": "Accessories",
-      "price": 129,
-      "discount": 20,
-      "rating": 4.4,
-      "stock": 22,
-      "description": "20000mAh power bank with fast charging and two USB-C ports.",
-      "featured": true,
+      "name": "MX Mechanical Mini",
+      "brand": "Logitech",
+      "category": "Keyboards",
+      "price": 649,
+      "discount": 0,
+      "stock": 3,
+      "added": "2026-11-21",
+      "featured": false,
+      "description": "A compact wireless keyboard with low-profile mechanical switches, in tactile quiet, clicky or linear. Backlit, and good for up to 15 days on a charge.",
+      "highlights": [
+        "Low-profile mechanical switches",
+        "Compact layout without a number pad",
+        "Up to 10 months on a charge with the backlight off"
+      ],
+      "image": "/assets/products/logitech-mx-mechanical-mini-graphite.webp",
+      "imageAlt": "Logitech MX Mechanical Mini keyboard in Graphite, seen at three quarters",
+      "colours": [
+        {
+          "name": "Graphite",
+          "swatch": "#3c3e42",
+          "image": "/assets/products/logitech-mx-mechanical-mini-graphite.webp",
+          "imageAlt": "Logitech MX Mechanical Mini keyboard in Graphite, seen at three quarters"
+        }
+      ],
+      "options": [
+        {
+          "label": "Tactile Quiet switches",
+          "price": 649
+        },
+        {
+          "label": "Clicky switches",
+          "price": 649
+        },
+        {
+          "label": "Linear switches",
+          "price": 649
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Capacity": "20000mAh",
-        "Ports": "2 × USB-C, 1 × USB-A",
-        "Output": "Up to 30W",
-        "Recharge": "About 4 hours at 30W",
-        "Weight": "360 g",
-        "Display": "4 charge level lights"
+        "Layout": "Compact, no number pad",
+        "Switches": "Low-profile tactile quiet, clicky or linear",
+        "Battery": "1,500 mAh, up to 15 days, or 10 months with the backlight off",
+        "Charging": "USB-C",
+        "Connectivity": "Bluetooth Low Energy or Logi Bolt, up to 3 devices",
+        "Weight": "612 g",
+        "Size": "312.6 × 131.55 × 26.1 mm"
       },
-      "image": "/assets/products/product-19.svg",
-      "imageAlt": "Drawing of the Nova Power Bank 20000",
-      "gallery": [
-        {
-          "src": "/assets/products/product-19-detail.svg",
-          "alt": "Close-up of the ports and charge level lights",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-19.png",
-      "verdict": "A spare day of phone battery, with a port for the laptop in a pinch.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Charge level lights make it easy to see when it needs a top-up."
-        },
-        {
-          "when": "First month",
-          "text": "30W is plenty for phones and enough to keep a small laptop going."
-        },
-        {
-          "when": "Long term",
-          "text": "Power banks are limited in carry-on luggage by capacity, so check airline rules."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 22.6,
-          "y": 50.1,
-          "label": "2 × USB-C, 1 × USB-A"
-        },
-        {
-          "x": 67.8,
-          "y": 50.1,
-          "label": "Charge level lights"
-        }
-      ]
+      "source": {
+        "store": "Logitech Malaysia",
+        "url": "https://www.logitech.com/en-my/shop/p/mx-mechanical-mini",
+        "checked": "2026-12-11",
+        "demo": true
+      }
     },
     {
       "id": 20,
-      "name": "Laptop Sleeve 14 inch",
-      "category": "Accessories",
-      "price": 59,
-      "discount": 10,
-      "rating": 4,
-      "stock": 45,
-      "description": "Padded water resistant sleeve that protects your 14 inch laptop.",
+      "name": "DeathAdder V4 Pro",
+      "brand": "Razer",
+      "category": "Mice",
+      "price": 799,
+      "discount": 0,
+      "stock": 12,
+      "added": "2026-11-30",
       "featured": false,
+      "description": "A light wireless esports mouse with Razer's Focus Pro 45K sensor and up to 8,000 Hz polling over HyperSpeed Wireless.",
+      "highlights": [
+        "Focus Pro 45K Optical Sensor Gen-2",
+        "Up to 8,000 Hz wireless polling",
+        "Up to 150 hours of battery life"
+      ],
+      "image": "/assets/products/razer-deathadder-v4-pro-black.webp",
+      "imageAlt": "Razer DeathAdder V4 Pro mouse in Black, seen from above",
+      "colours": [
+        {
+          "name": "Black",
+          "swatch": "#1f2022",
+          "image": "/assets/products/razer-deathadder-v4-pro-black.webp",
+          "imageAlt": "Razer DeathAdder V4 Pro mouse in Black, seen from above"
+        },
+        {
+          "name": "White",
+          "swatch": "#eeeeec",
+          "image": "/assets/products/razer-deathadder-v4-pro-white.webp",
+          "imageAlt": "Razer DeathAdder V4 Pro mouse in White, seen from above"
+        }
+      ],
+      "gallery": [],
       "specs": {
-        "Fits": "Laptops up to 14\"",
-        "Material": "Water resistant polyester",
-        "Padding": "Foam lined",
-        "Pocket": "Front zip pocket",
-        "Weight": "210 g"
+        "Sensor": "Focus Pro 45K Optical Sensor Gen-2",
+        "Max sensitivity": "45,000 DPI",
+        "Polling rate": "Up to 8,000 Hz wireless",
+        "Battery life": "Up to 150 hours",
+        "Weight": "57 g (White Edition)",
+        "Connectivity": "HyperSpeed Wireless Gen-2, wired"
       },
-      "image": "/assets/products/product-20.svg",
-      "imageAlt": "Drawing of the Laptop Sleeve 14 inch",
-      "gallery": [
-        {
-          "src": "/assets/products/product-20-detail.svg",
-          "alt": "Close-up of the front pocket zip",
-          "label": "Close-up"
-        }
-      ],
-      "shareImage": "/assets/products/share/product-20.png",
-      "verdict": "Padding and a pocket, which is all a sleeve needs.",
-      "notes": [
-        {
-          "when": "First week",
-          "text": "Check the fit with your laptop's exact size, not just the screen size."
-        },
-        {
-          "when": "First month",
-          "text": "The front pocket is the right size for a charger and cable."
-        },
-        {
-          "when": "Long term",
-          "text": "Water resistant fabric handles a shower, not a puddle."
-        }
-      ],
-      "callouts": [
-        {
-          "x": 64.4,
-          "y": 42.2,
-          "label": "Front zip pocket"
-        },
-        {
-          "x": 14,
-          "y": 20.6,
-          "label": "Foam-lined padding"
-        }
-      ]
+      "source": {
+        "store": "Razer",
+        "url": "https://www.razer.com/gaming-mice/razer-deathadder-v4-pro",
+        "checked": "2026-12-11",
+        "demo": true
+      }
     }
   ]
 }

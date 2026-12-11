@@ -106,7 +106,7 @@ main h1:focus {
 }
 
 .suggestion-name {
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .suggestion-meta {
@@ -117,7 +117,7 @@ main h1:focus {
 
 .suggestion-all {
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -151,7 +151,7 @@ main h1:focus {
 
 .skeleton-media {
     aspect-ratio: 1 / 1;
-    border-radius: var(--radius-plate);
+    border-radius: 0;
 }
 
 .skeleton-line {
@@ -184,7 +184,7 @@ main h1:focus {
 }
 
 .error-state h2 {
-    font-weight: 700;
+    font-weight: 500;
     font-size: var(--fs-h3);
     line-height: 1.1;
 }
@@ -235,7 +235,7 @@ main h1:focus {
 .cart-page-list .cart-item-name,
 .wishlist-list .cart-item-name {
     font-size: var(--fs-md);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.25;
 }
@@ -349,7 +349,7 @@ main h1:focus {
 .compare-table tbody th {
     width: 150px;
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-3);
 }
 
@@ -361,7 +361,7 @@ main h1:focus {
 
 .compare-product a {
     font-size: var(--fs-md);
-    font-weight: 700;
+    font-weight: 500;
     color: var(--ink);
 }
 
@@ -408,7 +408,7 @@ main h1:focus {
 
 .order-card-title {
     font-size: var(--fs-lg);
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .order-card-date,
@@ -419,7 +419,7 @@ main h1:focus {
 
 .order-card-total {
     font-size: var(--fs-md);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .order-card-items {

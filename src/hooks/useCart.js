@@ -3,8 +3,8 @@ import { useCatalog } from "../context/CatalogContext.jsx";
 import { useStore } from "../context/StoreContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
-import { getProductById } from "../utils/catalog.js";
-import { addManyToCart, addToCart, getCartLines, getCartTotals, removeFromCart, setCartQuantity } from "../utils/cart.js";
+import { fullName, getProductById } from "../utils/catalog.js";
+import { addManyToCart, addToCart, getCartLines, getCartTotals, quantityOf, removeFromCart, setCartQuantity } from "../utils/cart.js";
 
 // everything the ui needs for the shopping bag
 export function useCart() {
@@ -19,11 +19,11 @@ export function useCart() {
   // toast action that puts the bag back the way it was
   const undo = useCallback((previous) => ({ label: "Undo", onClick: () => setCart(previous) }), [setCart]);
 
-  // returns true when the product was added
+  // choice is { colour, option }; returns true when the product was added
   const add = useCallback(
-    (id, quantity = 1) => {
+    (id, quantity = 1, choice = {}) => {
       const product = getProductById(products, id);
-      const result = addToCart(cart, product, quantity);
+      const result = addToCart(cart, product, quantity, choice);
       if (!result.ok) {
         showToast(result.reason === "out-of-stock" ? "This product is out of stock" : "Only " + product.stock + " in stock");
         return false;
@@ -31,7 +31,7 @@ export function useCart() {
       setCart(result.cart);
       // no "view bag" link when the bag is already open
       showToast(
-        product.name + " added to your bag",
+        fullName(product) + " added to your bag",
         panel === "cart" ? undefined : { label: "View bag", onClick: () => openPanel("cart") },
       );
       return true;
@@ -60,32 +60,36 @@ export function useCart() {
     [products, cart, setCart, showToast, panel, openPanel],
   );
 
+  // key names one bag line (product, colour and configuration)
   const setQuantity = useCallback(
-    (id, quantity) => {
-      const product = getProductById(products, id);
-      const result = setCartQuantity(cart, product, quantity);
+    (key, quantity) => {
+      const line = lines.find((item) => item.key === key);
+      if (!line) {
+        return false;
+      }
+      const result = setCartQuantity(cart, line.product, key, quantity);
       if (!result.ok) {
         if (result.reason === "stock-limit") {
-          showToast("Only " + product.stock + " in stock");
+          showToast("Only " + line.product.stock + " in stock");
         }
         return false;
       }
       setCart(result.cart);
       if (result.removed) {
-        showToast(product.name + " removed from your bag", undo(cart));
+        showToast(line.product.name + " removed from your bag", undo(cart));
       }
       return true;
     },
-    [products, cart, setCart, showToast, undo],
+    [lines, cart, setCart, showToast, undo],
   );
 
   const remove = useCallback(
-    (id) => {
-      const product = getProductById(products, id);
-      setCart(removeFromCart(cart, id));
-      showToast((product ? product.name : "Product") + " removed from your bag", undo(cart));
+    (key) => {
+      const line = lines.find((item) => item.key === key);
+      setCart(removeFromCart(cart, key));
+      showToast((line ? line.product.name : "Product") + " removed from your bag", undo(cart));
     },
-    [products, cart, setCart, showToast, undo],
+    [lines, cart, setCart, showToast, undo],
   );
 
   // quiet clears the bag without a toast (used after the demo order)
@@ -99,13 +103,8 @@ export function useCart() {
     [cart, setCart, showToast, undo],
   );
 
-  const getQuantity = useCallback(
-    (id) => {
-      const item = cart.find((cartItem) => cartItem.id === id);
-      return item ? item.quantity : 0;
-    },
-    [cart],
-  );
+  // units of a product in the bag, over all its colours and configurations
+  const getQuantity = useCallback((id) => quantityOf(cart, id), [cart]);
 
   return { lines, totals, add, addMany, setQuantity, remove, clear, getQuantity };
 }

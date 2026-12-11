@@ -5,7 +5,7 @@ import { CatalogGate } from "../components/CatalogGate.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
 import { EmptyState } from "../components/States.jsx";
-import { FEATURED_LIMIT } from "../config.js";
+import { RELATED_LIMIT } from "../config.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
@@ -36,7 +36,7 @@ function CartContent() {
           <h2 className="section-title section-title-small" id="suggestTitle">
             Worth starting with
           </h2>
-          <ProductGrid products={getFeatured(products, FEATURED_LIMIT).slice(0, 4)} />
+          <ProductGrid products={getFeatured(products, RELATED_LIMIT)} />
         </section>
       </>
     );
@@ -48,7 +48,7 @@ function CartContent() {
         <h2 className="visually-hidden">Products in your bag</h2>
         <ul className="cart-page-list" aria-label="Products in your bag">
           {lines.map((line) => (
-            <CartItem key={line.id} line={line} onQuantity={setQuantity} onRemove={remove} />
+            <CartItem key={line.key} line={line} onQuantity={setQuantity} onRemove={remove} />
           ))}
         </ul>
         <div className="cart-page-actions">

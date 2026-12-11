@@ -69,13 +69,13 @@ export function Layout() {
         Skip to content
       </a>
       <div className="announce" role="region" aria-label="Store announcements">
-        {/* the one store-wide note: everything here is sample content */}
+        {/* the one store-wide note: real products, a store that only pretends to sell them */}
         <p className="container announce-inner">
           <span>
-            A demo store<span className="announce-long">: the products are fictional and nothing is charged or shipped</span>
+            Demo store<span className="announce-long">: real products at Malaysian list prices, but nothing is charged or shipped</span>
           </span>
-          <Link to="/#story" className="announce-link">
-            How it works
+          <Link to="/#prices" className="announce-link">
+            About prices
           </Link>
         </p>
       </div>

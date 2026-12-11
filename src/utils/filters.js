@@ -7,13 +7,13 @@ export const DEFAULT_FILTERS = {
   category: [],
   min: null,
   max: null,
-  rating: "all",
+  brand: [],
   availability: "all",
   sort: "featured",
 };
 
 // step of the price sliders, in RM
-export const PRICE_STEP = 10;
+export const PRICE_STEP = 50;
 
 // old links used fixed price ranges, they still open the same results
 const LEGACY_PRICE_RANGES = {
@@ -22,12 +22,6 @@ const LEGACY_PRICE_RANGES = {
   "300-1000": { min: 300, max: 1000 },
   above1000: { min: 1000, max: null },
 };
-
-export const RATING_OPTIONS = [
-  { value: "all", label: "All ratings" },
-  { value: "4", label: "4 stars and above" },
-  { value: "3", label: "3 stars and above" },
-];
 
 export const AVAILABILITY_OPTIONS = [
   { value: "all", label: "All" },
@@ -39,7 +33,7 @@ export const SORT_OPTIONS = [
   { value: "featured", label: "Featured" },
   { value: "price-low", label: "Price: low to high" },
   { value: "price-high", label: "Price: high to low" },
-  { value: "rating", label: "Sample rating" },
+  { value: "newest", label: "Newest" },
   { value: "name", label: "Name: A-Z" },
 ];
 
@@ -73,16 +67,19 @@ function readPrice(value) {
 }
 
 // read filters from the url, ignoring values that are not allowed
-export function parseFilters(searchParams, categoryNames) {
+// a comma separated list, keeping only allowed values, without duplicates
+function readList(value, allowed) {
+  return (value || "").split(",").filter((name, index, list) => allowed.includes(name) && list.indexOf(name) === index);
+}
+
+export function parseFilters(searchParams, categoryNames, brandNames = []) {
   const get = (key) => searchParams.get(key) || DEFAULT_FILTERS[key];
-  const rating = get("rating");
   const availability = get("availability");
   const sort = get("sort");
 
   // several categories are separated by commas, unknown ones are dropped
-  const category = (searchParams.get("category") || "")
-    .split(",")
-    .filter((name, index, list) => categoryNames.includes(name) && list.indexOf(name) === index);
+  const category = readList(searchParams.get("category"), categoryNames);
+  const brand = readList(searchParams.get("brand"), brandNames);
 
   let min = readPrice(searchParams.get("min"));
   let max = readPrice(searchParams.get("max"));
@@ -99,7 +96,7 @@ export function parseFilters(searchParams, categoryNames) {
     category,
     min,
     max,
-    rating: hasOption(RATING_OPTIONS, rating) ? rating : "all",
+    brand,
     availability: hasOption(AVAILABILITY_OPTIONS, availability) ? availability : "all",
     sort: hasOption(SORT_OPTIONS, sort) ? sort : "featured",
   };
@@ -112,7 +109,8 @@ export function filtersToParams(filters) {
   if (filters.category.length > 0) params.set("category", filters.category.join(","));
   if (filters.min !== null) params.set("min", String(filters.min));
   if (filters.max !== null) params.set("max", String(filters.max));
-  ["rating", "availability", "sort"].forEach((key) => {
+  if (filters.brand.length > 0) params.set("brand", filters.brand.join(","));
+  ["availability", "sort"].forEach((key) => {
     if (filters[key] !== DEFAULT_FILTERS[key]) {
       params.set(key, filters[key]);
     }
@@ -128,13 +126,23 @@ export function getPriceLabel(min, max) {
   return "Any price";
 }
 
-// search by name or category (case does not matter)
+// the words a product can be found by: brand, name and category
+function searchText(product) {
+  return (product.brand + " " + product.name + " " + product.category).toLowerCase();
+}
+
+// search by brand, name or category; every word must match (case does not matter)
 export function searchProducts(list, query) {
-  const term = query.trim().toLowerCase();
-  if (term === "") {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) {
     return list;
   }
-  return list.filter((product) => product.name.toLowerCase().includes(term) || product.category.toLowerCase().includes(term));
+  return list.filter((product) => words.every((word) => searchText(product).includes(word)));
+}
+
+// brands in the catalog, a to z
+export function getBrands(products) {
+  return [...new Set(products.map((product) => product.brand))].sort((a, b) => a.localeCompare(b));
 }
 
 // price limits use the sale price and include the limit itself
@@ -143,7 +151,7 @@ function matchesPrice(product, min, max) {
   return (min === null || price >= min) && (max === null || price <= max);
 }
 
-// category, price, rating and stock filters all combine
+// category, brand, price and stock filters all combine
 function filterProducts(list, filters) {
   return list.filter((product) => {
     if (filters.category.length > 0 && !filters.category.includes(product.category)) {
@@ -152,7 +160,7 @@ function filterProducts(list, filters) {
     if (!matchesPrice(product, filters.min, filters.max)) {
       return false;
     }
-    if (filters.rating !== "all" && product.rating < Number(filters.rating)) {
+    if (filters.brand.length > 0 && !filters.brand.includes(product.brand)) {
       return false;
     }
     if (filters.availability === "in-stock" && product.stock === 0) {
@@ -172,8 +180,8 @@ export function sortProducts(list, sort) {
       return sorted.sort((a, b) => getSalePrice(a) - getSalePrice(b));
     case "price-high":
       return sorted.sort((a, b) => getSalePrice(b) - getSalePrice(a));
-    case "rating":
-      return sorted.sort((a, b) => b.rating - a.rating);
+    case "newest":
+      return sorted.sort((a, b) => Date.parse(b.added) - Date.parse(a.added) || a.id - b.id);
     case "name":
       return sorted.sort((a, b) => a.name.localeCompare(b.name));
     default:
@@ -189,9 +197,9 @@ export function getShopResults(products, filters) {
 
 // the filters left after removing one chip
 export function removeChipFilter(filters, key) {
-  if (key.startsWith("category:")) {
-    const name = key.slice("category:".length);
-    return { ...filters, category: filters.category.filter((item) => item !== name) };
+  const [group, name] = key.split(":");
+  if (name !== undefined && (group === "category" || group === "brand")) {
+    return { ...filters, [group]: filters[group].filter((item) => item !== name) };
   }
   if (key === "price") {
     return { ...filters, min: null, max: null };
@@ -212,9 +220,9 @@ export function getActiveFilterChips(filters) {
   if (filters.min !== null || filters.max !== null) {
     chips.push({ key: "price", label: getPriceLabel(filters.min, filters.max) });
   }
-  if (filters.rating !== "all") {
-    chips.push({ key: "rating", label: labelOf(RATING_OPTIONS, filters.rating) });
-  }
+  filters.brand.forEach((name) => {
+    chips.push({ key: "brand:" + name, label: name });
+  });
   if (filters.availability !== "all") {
     chips.push({ key: "availability", label: labelOf(AVAILABILITY_OPTIONS, filters.availability) });
   }
@@ -227,6 +235,6 @@ export function getSearchSuggestions(products, query, limit = 6) {
   if (term === "") {
     return [];
   }
-  const startsWith = (product) => Number(product.name.toLowerCase().startsWith(term));
+  const startsWith = (product) => Number(product.name.toLowerCase().startsWith(term) || product.brand.toLowerCase().startsWith(term));
   return [...searchProducts(products, term)].sort((a, b) => startsWith(b) - startsWith(a) || a.id - b.id).slice(0, limit);
 }

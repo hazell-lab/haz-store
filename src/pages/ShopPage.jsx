@@ -13,8 +13,20 @@ import { useProductFilters } from "../hooks/useProductFilters.js";
 function ShopResults() {
   const { products, categories } = useCatalog();
   const { openPanel, closePanel } = useUI();
-  const { filters, results, chips, panelCount, priceBounds, setFilter, toggleCategory, setPrice, clearFilter, clearAll } =
-    useProductFilters(products, categories);
+  const {
+    filters,
+    results,
+    chips,
+    panelCount,
+    priceBounds,
+    brands,
+    setFilter,
+    toggleCategory,
+    toggleBrand,
+    setPrice,
+    clearFilter,
+    clearAll,
+  } = useProductFilters(products, categories);
   const pageSize = usePageSize();
   const [visible, setVisible] = useState(pageSize);
   const [animateFrom, setAnimateFrom] = useState(-1);
@@ -81,7 +93,7 @@ function ShopResults() {
             type="search"
             id="searchInput"
             className="form-control"
-            placeholder="Search by product name or category"
+            placeholder="Search by brand, product or category"
             autoComplete="off"
             value={filters.q}
             onChange={(event) => setFilter("q", event.target.value)}
@@ -110,10 +122,11 @@ function ShopResults() {
       <div className="shop-layout">
         <FilterPanel
           filters={filters}
-          categories={categories}
+          brands={brands}
+          products={products}
           priceBounds={priceBounds}
           onChange={setFilter}
-          onToggleCategory={toggleCategory}
+          onToggleBrand={toggleBrand}
           onPriceChange={setPrice}
           onClear={clearAll}
           resultCount={results.length}
@@ -132,7 +145,7 @@ function ShopResults() {
               products={shown}
               className="shop-grid"
               animateFrom={animateFrom}
-              emptyMessage="No products found. Try a different search or clear the filters."
+              emptyMessage="Nothing matches that search. Check the spelling, or clear a filter to widen it."
             />
           </div>
           {results.length === 0 && chips.length > 0 && (
@@ -167,13 +180,14 @@ export default function ShopPage() {
   return (
     <section className="section shop-page" id="shop" aria-labelledby="shopTitle">
       <div className="container">
-        <header className="section-header section-header-split">
-          <div>
-            <h1 className="section-title" id="shopTitle">
-              Shop all products
-            </h1>
-          </div>
-          <p className="section-subtitle">Twenty products in four departments. Filters stay in the link, so a search can be shared.</p>
+        <header className="shop-head">
+          <h1 className="page-title" id="shopTitle">
+            The shop
+          </h1>
+          <p className="shop-lede">
+            Twenty products from nine brands, each shown in the brand&rsquo;s own photographs. Prices are Malaysian list prices, checked
+            December 2026.
+          </p>
         </header>
         <CatalogGate skeletons={8}>
           <ShopResults />

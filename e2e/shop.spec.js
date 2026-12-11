@@ -31,8 +31,8 @@ test("a shared link restores the filters and chips can be removed", async ({ pag
 
 test("search with no results shows an empty state that can be cleared", async ({ page }) => {
   await openPage(page, "/shop");
-  await page.getByPlaceholder(/search by product/i).fill("zzzz");
-  await expect(page.getByText(/no products found/i)).toBeVisible();
+  await page.getByPlaceholder(/search by brand/i).fill("zzzz");
+  await expect(page.getByText(/nothing matches that search/i)).toBeVisible();
   await page.getByRole("button", { name: "Clear all filters" }).click();
   await expect(page.getByText("All 20 products")).toBeVisible();
 });
@@ -48,7 +48,7 @@ test("show more loads the next page of products", async ({ page }) => {
 test("header search suggests products and opens one", async ({ page }) => {
   await openPage(page, "/");
   await page.getByRole("button", { name: "Search products" }).click();
-  await page.keyboard.type("nova");
+  await page.keyboard.type("galaxy");
   await expect(page.getByRole("option").first()).toBeVisible();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
@@ -61,10 +61,10 @@ test("the mobile filter sheet opens and closes with escape", async ({ page }, te
   const toggle = page.locator("main").getByRole("button", { name: /^filters/i });
   await toggle.click();
   await expect(page.locator(".filter-panel.open")).toBeVisible();
-  // several categories and a price slider (moved with the keyboard)
-  await page.getByRole("checkbox", { name: "Mice" }).check();
-  await page.getByRole("checkbox", { name: "Laptops" }).check();
-  await expect(page).toHaveURL(/category=Mice%2CLaptops/);
+  // several brands and a price slider (moved with the keyboard)
+  await page.getByRole("checkbox", { name: /Logitech/ }).check();
+  await page.getByRole("checkbox", { name: /Razer/ }).check();
+  await expect(page).toHaveURL(/brand=Logitech%2CRazer/);
   await page.locator("#priceMax").focus();
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/max=\d+/);

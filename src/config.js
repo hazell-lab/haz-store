@@ -1,23 +1,35 @@
 // store rules and limits (kept the same as the original vanilla version)
 export const STORAGE_KEYS = {
-  cart: "HazStoreCart",
-  wishlist: "HazStoreWishlist",
-  recent: "HazStoreRecent",
+  // version 3: the catalog moved to real products, so saved ids from the old one are not reused
+  cart: "HazStore3Cart",
+  wishlist: "HazStore3Wishlist",
+  recent: "HazStore3Recent",
   theme: "HazStoreTheme",
   // session storage: the last demo order, so a refresh keeps the confirmation
-  lastOrder: "HazStoreLastOrder",
-  orders: "HazStoreOrders",
-  compare: "HazStoreCompare",
+  lastOrder: "HazStore3LastOrder",
+  orders: "HazStore3Orders",
+  compare: "HazStore3Compare",
 };
 
-export const SHIPPING_FEE = 10;
-export const FREE_SHIPPING_LIMIT = 300;
+export const SHIPPING_FEE = 15;
+export const FREE_SHIPPING_LIMIT = 1000;
 export const RECENT_LIMIT = 6;
-export const FEATURED_LIMIT = 5;
-export const DEALS_LIMIT = 4;
-export const SPOTLIGHT_LIMIT = 3;
-// the three products in the desk editorial on the home page (missing ids are skipped)
-export const DESK_EDIT_IDS = [4, 10, 13];
+export const NEW_IN_LIMIT = 5;
+// the home page collections: products picked by id (missing ids are skipped)
+export const COLLECTIONS = [
+  {
+    slug: "desk",
+    title: "A quiet desk",
+    text: "A fanless laptop, a keyboard that lights up as your hands arrive, and a mouse with a haptic thumb panel.",
+    ids: [7, 18, 17],
+  },
+  {
+    slug: "travel",
+    title: "Long flight",
+    text: "Noise cancelling for the cabin, a phone for the photos, and a speaker for wherever you end up.",
+    ids: [3, 13, 6],
+  },
+];
 export const RELATED_LIMIT = 4;
 export const ORDER_HISTORY_LIMIT = 10;
 export const COMPARE_LIMIT = 3;
@@ -59,19 +71,14 @@ export const MALAYSIAN_STATES = [
   "Terengganu",
 ];
 
-// four departments group the seven categories, used the same way in the header, home, shop and footer
+// four departments group the nine categories, used the same way in the header, home, shop and footer
 // (products.json repeats the department on each category; a test keeps the two in step)
 export const DEPARTMENTS = [
-  { name: "Audio", slug: "audio", categories: ["Headphones"] },
-  { name: "Computing", slug: "computing", categories: ["Laptops"] },
+  { name: "Audio", slug: "audio", categories: ["Headphones", "Earbuds", "Speakers"] },
+  { name: "Computing", slug: "computing", categories: ["Laptops", "Tablets"] },
   { name: "Phones & watches", slug: "phones", categories: ["Smartphones", "Smartwatches"] },
-  { name: "Desk", slug: "desk", categories: ["Keyboards", "Mice", "Accessories"] },
+  { name: "Desk", slug: "desk", categories: ["Keyboards", "Mice"] },
 ];
-
-// the department a category belongs to, as a short name the plates use for their tint
-export function departmentSlug(category) {
-  return DEPARTMENTS.find((department) => department.categories.includes(category))?.slug;
-}
 
 // link to the shop filtered to one department
 export function departmentUrl(department) {

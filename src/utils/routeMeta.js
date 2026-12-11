@@ -5,7 +5,7 @@ export const ROUTE_META = {
   shop: {
     path: "/shop",
     title: "Shop all products",
-    description: "Browse every Haz Store product. Filter by category, price, rating and stock, and sort by price or rating.",
+    description: "Browse every Haz Store product. Filter by category, brand, price and stock, and sort by price, date or name.",
   },
   cart: {
     path: "/cart",
@@ -30,7 +30,7 @@ export const ROUTE_META = {
   compare: {
     path: "/compare",
     title: "Compare products",
-    description: "Compare price, discount, rating and stock of up to three Haz Store products.",
+    description: "Compare the price, specifications and stock of up to three Haz Store products.",
   },
 };
 

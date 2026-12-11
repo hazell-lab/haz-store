@@ -2,30 +2,30 @@ import { Link } from "react-router-dom";
 import { CatalogGate } from "../components/CatalogGate.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
-import { RatingBadge } from "../components/Rating.jsx";
+import { getSharedSpecRows } from "../components/ProductComparison.jsx";
 import { EmptyState } from "../components/States.jsx";
-import { COMPARE_LIMIT, departmentSlug } from "../config.js";
+import { COMPARE_LIMIT } from "../config.js";
 import { useCart } from "../hooks/useCart.js";
 import { useCompare } from "../hooks/useCompare.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
 import { ROUTE_META } from "../utils/routeMeta.js";
+import { fullName } from "../utils/catalog.js";
 import { formatPrice } from "../utils/format.js";
-import { getSalePrice, getStockInfo } from "../utils/pricing.js";
+import { getSalePrice, getStockInfo, hasPriceRange } from "../utils/pricing.js";
 
-// rows of the comparison, all from real product fields
+// the first rows of the comparison; the specifications the products share follow them
 const ROWS = [
-  { label: "Price", value: (product) => formatPrice(getSalePrice(product)) },
-  { label: "Original price", value: (product) => (product.discount > 0 ? formatPrice(product.price) : "No discount") },
-  { label: "Discount", value: (product) => (product.discount > 0 ? product.discount + "% off" : "None") },
-  { label: "Rating", value: (product) => <RatingBadge rating={product.rating} /> },
-  { label: "Stock", value: (product) => getStockInfo(product).text },
+  { label: "Price", value: (product) => (hasPriceRange(product) ? "From " : "") + formatPrice(getSalePrice(product)) },
+  { label: "Brand", value: (product) => product.brand },
   { label: "Category", value: (product) => product.category },
-  { label: "Description", value: (product) => product.description },
+  { label: "Colours", value: (product) => product.colours.map((colour) => colour.name).join(", ") || "One finish" },
+  { label: "Stock", value: (product) => getStockInfo(product).text },
 ];
 
 function CompareContent() {
   const { items, remove, clear } = useCompare();
   const { add, getQuantity } = useCart();
+  const specRows = getSharedSpecRows(items);
 
   if (items.length === 0) {
     return (
@@ -55,10 +55,10 @@ function CompareContent() {
               {items.map((product) => (
                 <th scope="col" key={product.id}>
                   <div className="compare-product">
-                    <div className="compare-thumb" data-dept={departmentSlug(product.category)}>
+                    <div className={"compare-thumb" + (product.imageFit === "cover" ? " is-cover" : "")}>
                       <ProductImage src={product.image} alt="" />
                     </div>
-                    <Link to={"/product/" + product.id}>{product.name}</Link>
+                    <Link to={"/product/" + product.id}>{fullName(product)}</Link>
                     <button type="button" className="btn-link btn-link-muted" onClick={() => remove(product.id)}>
                       Remove <span className="visually-hidden">{product.name}</span>
                     </button>
@@ -73,6 +73,14 @@ function CompareContent() {
                 <th scope="row">{row.label}</th>
                 {items.map((product) => (
                   <td key={product.id}>{row.value(product)}</td>
+                ))}
+              </tr>
+            ))}
+            {specRows.map((key) => (
+              <tr key={key}>
+                <th scope="row">{key}</th>
+                {items.map((product) => (
+                  <td key={product.id}>{product.specs[key] ?? <span className="compare-none">Not listed</span>}</td>
                 ))}
               </tr>
             ))}
@@ -114,7 +122,9 @@ export default function ComparePage() {
               Compare products
             </h1>
           </div>
-          <p className="section-subtitle">Up to {COMPARE_LIMIT} products, using the details we have for each one.</p>
+          <p className="section-subtitle">
+            Up to {COMPARE_LIMIT} products side by side. Specifications appear where at least two of them list the same thing.
+          </p>
         </header>
         <CatalogGate skeletons={3}>
           <CompareContent />

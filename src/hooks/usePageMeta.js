@@ -3,13 +3,13 @@ import { getProductJsonLd, getProductMeta, serializeJsonLd } from "../utils/prod
 import { getPageTitle, SITE_NAME } from "../utils/routeMeta.js";
 
 const DEFAULT_DESCRIPTION =
-  "Haz Store is a fictional electronics store with a small, carefully edited range of laptops, phones, audio and accessories.";
+  "Haz Store is a demo electronics store: twenty real products from Apple, Sony, Samsung and more, at Malaysian list prices.";
 
 // page title and search description for each route
 // (screen readers announce the title on navigation)
 export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
   useEffect(() => {
-    document.title = title ? getPageTitle(title) : SITE_NAME + " | Technology, edited";
+    document.title = title ? getPageTitle(title) : SITE_NAME + " | Real products, list prices";
   }, [title]);
 
   useEffect(() => {

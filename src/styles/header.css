@@ -1,6 +1,6 @@
 /* 5. header and navigation */
 
-/* the one store-wide note */
+/* the one store-wide note: a thin graphite line above everything */
 .announce {
     background: var(--band);
     color: var(--band-ink);
@@ -11,18 +11,18 @@
     justify-content: center;
     align-items: center;
     gap: var(--space-4);
-    min-height: 40px;
-    font-size: var(--fs-xs);
+    min-height: 36px;
+    font-size: var(--fs-label);
 }
 
 .announce-link {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 36px;
     color: var(--band-ink);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 3px;
 }
 
 .announce-link:focus-visible {
@@ -33,8 +33,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-2) var(--ease);
+    border-bottom: 1px solid var(--line);
 }
 
 /* the background lives on a pseudo element: a backdrop-filter on the header itself
@@ -44,91 +43,49 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    backdrop-filter: saturate(1.2) blur(12px);
-    -webkit-backdrop-filter: saturate(1.2) blur(12px);
+    background: var(--paper);
 }
 
-.header.is-scrolled {
-    border-bottom-color: var(--line);
-}
-
-/* desktop: wordmark, departments, then actions on the right */
+/* desktop: departments on the left, the wordmark in the middle, actions on the right */
 .nav {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "logo links actions";
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "links logo actions";
     align-items: center;
     height: var(--header-h);
-    gap: clamp(24px, 3vw, 56px);
+    gap: var(--space-5);
 }
 
 .logo {
     grid-area: logo;
     display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
+    align-items: baseline;
+    gap: 0.22em;
     min-height: var(--tap);
+    align-items: center;
     color: var(--ink);
     white-space: nowrap;
-}
-
-/* the mark: a lowercase h over a marker stroke, same as the favicon */
-.logo-mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-control);
-    background: var(--inkwell);
-    color: var(--porcelain);
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--fs-lg);
+    font-size: 1.5rem;
     line-height: 1;
-    isolation: isolate;
-}
-
-.logo-mark::before {
-    content: "";
-    position: absolute;
-    left: 7px;
-    right: 7px;
-    top: 18px;
-    height: 6px;
-    border-radius: 2px;
-    background: var(--marker);
-    z-index: -1;
-}
-
-[data-theme="dark"] .logo-mark {
-    box-shadow: inset 0 0 0 1px var(--band-line);
+    letter-spacing: -0.045em;
 }
 
 .logo-word {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--fs-xl);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-weight: 700;
 }
 
 .logo-sub {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: var(--fs-xl);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--ink-2);
+    font-weight: 400;
 }
 
 .nav-links {
     grid-area: links;
     display: flex;
     align-items: center;
-    gap: clamp(4px, 0.8vw, 12px);
+    gap: clamp(2px, 0.6vw, 10px);
     min-width: 0;
+    margin-left: calc(var(--space-2) * -1);
 }
 
 .nav-links > a {
@@ -136,35 +93,31 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
-    padding: 0 var(--space-3);
-    border-radius: var(--radius-control);
+    padding: 0 var(--space-2);
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: 400;
     white-space: nowrap;
     color: var(--ink-2);
-    transition:
-        color var(--dur-2) var(--ease),
-        background-color var(--dur-2) var(--ease);
+    transition: color var(--dur-1) var(--ease);
 }
 
 .nav-links > a:hover {
     color: var(--ink);
-    background: var(--paper-2);
 }
 
 .nav-links > a[aria-current] {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 500;
 }
 
+/* the page you are on: a short oxblood rule under the word */
 .nav-links > a[aria-current]::after {
     content: "";
     position: absolute;
-    left: var(--space-3);
-    right: var(--space-3);
-    bottom: var(--space-2);
+    left: var(--space-2);
+    right: var(--space-2);
+    bottom: 6px;
     height: 2px;
-    border-radius: 2px;
     background: var(--accent);
 }
 
@@ -177,14 +130,20 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-1);
+    gap: 0;
+    margin-right: calc(var(--space-2) * -1);
 }
 
 .icon-btn.is-active {
-    background: var(--paper-2);
+    color: var(--accent);
 }
 
-/* the bag is an outlined pill: the solid ink fill is kept for the main action on each page */
+.nav-actions .icon-btn:hover {
+    background: none;
+    color: var(--accent);
+}
+
+/* the bag: a word and a count, no box. the count is the only filled shape in the header */
 .bag-btn {
     position: relative;
     display: inline-flex;
@@ -192,18 +151,15 @@
     gap: var(--space-2);
     min-height: var(--tap);
     min-width: var(--tap);
-    margin-left: var(--space-1);
-    padding: 0 var(--space-3) 0 var(--space-4);
-    border-radius: var(--radius-pill);
-    box-shadow: inset 0 0 0 1.5px var(--ink);
+    padding: 0 var(--space-2);
     color: var(--ink);
     font-size: var(--fs-sm);
-    font-weight: 600;
-    transition: background-color var(--dur-2) var(--ease);
+    font-weight: 500;
+    transition: color var(--dur-1) var(--ease);
 }
 
 .bag-btn:hover {
-    background: var(--paper-2);
+    color: var(--accent);
 }
 
 .bag-btn .icon {
@@ -240,26 +196,22 @@
 
 /* the header switches to a menu: toggle, wordmark, then actions */
 @media (max-width: 1100px) {
-    :root {
-        --header-h: 64px;
-    }
-
     .nav {
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         grid-template-areas: "toggle logo actions";
         gap: var(--space-2);
     }
 
     .menu-toggle {
         display: grid;
-        margin-left: -8px;
+        margin-left: -10px;
     }
 
     .hide-md {
         display: none;
     }
 
-    /* full screen menu panel */
+    /* full screen menu panel: the departments as large type */
     .nav-links {
         position: fixed;
         top: var(--nav-top, var(--header-h));
@@ -269,7 +221,8 @@
         z-index: 45;
         flex-direction: column;
         align-items: stretch;
-        gap: 2px;
+        gap: 0;
+        margin: 0;
         padding: var(--space-4) var(--gutter) var(--space-7);
         background: var(--paper);
         overflow-y: auto;
@@ -286,35 +239,29 @@
     }
 
     .nav-links > a {
-        min-height: 56px;
-        padding: 0 var(--space-3);
+        min-height: 60px;
+        padding: 0;
+        border-bottom: 1px solid var(--line);
         font-family: var(--font-display);
-        font-weight: 600;
-        font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
-        letter-spacing: -0.02em;
+        font-weight: 500;
+        font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+        letter-spacing: -0.035em;
         color: var(--ink);
     }
 
     .nav-links > a[aria-current] {
-        background: var(--paper-2);
-        font-weight: 700;
+        font-weight: 500;
+        color: var(--accent);
     }
 
     .nav-links > a[aria-current]::after {
-        left: 0;
-        right: auto;
-        top: 14px;
-        bottom: 14px;
-        width: 3px;
-        height: auto;
+        display: none;
     }
 
     .nav-extra {
         display: grid;
-        gap: var(--space-1);
+        gap: 0;
         margin-top: var(--space-5);
-        padding-top: var(--space-4);
-        border-top: 1px solid var(--line);
     }
 
     .nav-extra-btn {
@@ -322,15 +269,13 @@
         align-items: center;
         gap: var(--space-3);
         min-height: 48px;
-        padding: 0 var(--space-3);
-        border-radius: var(--radius-control);
         font-size: var(--fs-body);
         color: var(--ink-2);
         text-align: left;
     }
 
     .nav-extra-btn:hover {
-        background: var(--paper-2);
+        color: var(--ink);
     }
 }
 
@@ -343,33 +288,11 @@
         display: none;
     }
 
-    /* the full name always shows; the bag drops its word and wears its count like the wishlist */
     .logo {
-        gap: var(--space-2);
+        font-size: 1.3125rem;
     }
 
-    .logo-mark {
-        width: 28px;
-        height: 28px;
-        font-size: var(--fs-md);
-    }
-
-    .logo-mark::before {
-        left: 6px;
-        right: 6px;
-        top: 15px;
-        height: 5px;
-    }
-
-    .logo-word,
-    .logo-sub {
-        font-size: var(--fs-lg);
-    }
-
-    .nav-actions {
-        gap: 0;
-    }
-
+    /* the bag drops its word and wears its count like the wishlist */
     .bag-btn {
         justify-content: center;
         padding: 0;

@@ -4,18 +4,20 @@ import {
   DEFAULT_FILTERS,
   filtersToParams,
   getActiveFilterChips,
+  getBrands,
   getPriceBounds,
   getShopResults,
   parseFilters,
   removeChipFilter,
 } from "../utils/filters.js";
 
-// shop filters live in the url (?q=&category=&min=&max=&rating=&availability=&sort=)
+// shop filters live in the url (?q=&category=&brand=&min=&max=&availability=&sort=)
 // so results can be shared, bookmarked and restored with the back button
 export function useProductFilters(products, categories) {
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryNames = useMemo(() => categories.map((category) => category.name), [categories]);
-  const filters = useMemo(() => parseFilters(searchParams, categoryNames), [searchParams, categoryNames]);
+  const brands = useMemo(() => getBrands(products), [products]);
+  const filters = useMemo(() => parseFilters(searchParams, categoryNames, brands), [searchParams, categoryNames, brands]);
   const priceBounds = useMemo(() => getPriceBounds(products), [products]);
 
   const results = useMemo(() => getShopResults(products, filters), [products, filters]);
@@ -26,14 +28,16 @@ export function useProductFilters(products, categories) {
 
   const setFilter = useCallback((key, value) => apply({ ...filters, [key]: value }, key === "q"), [filters, apply]);
 
-  // add or remove one category
-  const toggleCategory = useCallback(
-    (name) => {
-      const category = filters.category.includes(name) ? filters.category.filter((item) => item !== name) : [...filters.category, name];
-      apply({ ...filters, category });
+  // add or remove one value of a list filter (category or brand)
+  const toggleIn = useCallback(
+    (key, name) => {
+      const list = filters[key].includes(name) ? filters[key].filter((item) => item !== name) : [...filters[key], name];
+      apply({ ...filters, [key]: list });
     },
     [filters, apply],
   );
+  const toggleCategory = useCallback((name) => toggleIn("category", name), [toggleIn]);
+  const toggleBrand = useCallback((name) => toggleIn("brand", name), [toggleIn]);
 
   // a slider at its end means "no limit"
   const setPrice = useCallback(
@@ -58,5 +62,18 @@ export function useProductFilters(products, categories) {
   // filters in the panel (search has its own field)
   const panelCount = chips.filter((chip) => chip.key !== "q").length;
 
-  return { filters, results, chips, panelCount, priceBounds, setFilter, toggleCategory, setPrice, clearFilter, clearAll };
+  return {
+    filters,
+    results,
+    chips,
+    panelCount,
+    priceBounds,
+    brands,
+    setFilter,
+    toggleCategory,
+    toggleBrand,
+    setPrice,
+    clearFilter,
+    clearAll,
+  };
 }

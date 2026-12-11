@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Icon } from "./Icon.jsx";
 
 // minus / number / plus stepper
-// itemName makes the button labels specific, e.g. "Increase quantity of Nova Buds Pro"
+// itemName makes the button labels specific, e.g. "Increase quantity of MX Keys S, Graphite"
 export function QuantitySelector({ value, min = 1, max, onChange, itemName, large = false, allowBelowMin = false }) {
   const labelId = useId();
   const suffix = itemName ? " of " + itemName : "";

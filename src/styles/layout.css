@@ -14,7 +14,6 @@
 }
 
 .section-alt {
-    --plate: var(--plate-alt);
     background: var(--paper-2);
 }
 
@@ -22,11 +21,12 @@
 .kicker {
     justify-self: start;
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.3;
     color: var(--ink-3);
 }
 
+/* section heads: the title on the left, a short line and a link on the right, on one baseline */
 .section-header {
     display: grid;
     gap: var(--space-3);
@@ -36,7 +36,7 @@
 
 .section-header-split {
     max-width: none;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
     align-items: last baseline;
     column-gap: var(--space-7);
 }
@@ -46,20 +46,24 @@
     gap: var(--space-3);
 }
 
-/* headings: one colour, firm weight, tight but readable */
+/* headings: graphite, medium weight, set tight */
 .section-title,
 .page-title {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     font-size: var(--fs-h2);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     text-wrap: balance;
+}
+
+.page-title {
+    font-size: var(--fs-h1);
 }
 
 .section-title-small {
     font-size: var(--fs-h3);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
 }
 
 .section-subtitle {
@@ -69,30 +73,19 @@
     max-width: 48ch;
 }
 
-/* writing you read rather than scan: verdicts, notes, the story */
+/* writing you read rather than scan */
 .prose {
     font-family: var(--font-read);
     font-size: var(--fs-md);
-    line-height: 1.7;
+    line-height: 1.72;
     max-width: var(--measure);
-}
-
-/* the marker: a full highlighter stroke behind a verdict. the text switches to inkwell,
-   so it stays readable in both themes */
-.marker {
-    background: var(--highlight);
-    color: var(--on-highlight);
-    padding: 0.04em 0.22em;
-    border-radius: 2px;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
 }
 
 .price {
     font-variant-numeric: lining-nums proportional-nums;
 }
 
-/* small print that says where content comes from (sample data, demo copy) */
+/* small print that says where content comes from */
 .source-note {
     display: flex;
     gap: var(--space-2);
@@ -103,7 +96,25 @@
 }
 
 .source-note .icon {
+    flex: none;
     width: 16px;
     height: 16px;
     margin-top: 1px;
+}
+
+.source-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.source-note a:hover {
+    color: var(--ink);
+}
+
+@media (max-width: 760px) {
+    .section-header-split {
+        grid-template-columns: 1fr;
+        row-gap: var(--space-3);
+    }
 }

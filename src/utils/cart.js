@@ -1,29 +1,60 @@
 import { FREE_SHIPPING_LIMIT, SHIPPING_FEE } from "../config.js";
 import { getProductById } from "./catalog.js";
-import { getSalePrice } from "./pricing.js";
+import { findOption, getUnitPrice } from "./pricing.js";
 
 // money math in cents, so totals never show float noise
 function roundMoney(value) {
   return Math.round(value * 100) / 100;
 }
 
-// keep only valid cart items, without duplicates, and never more than the stock
+// the colour and configuration picked when nothing else is said
+export function defaultChoice(product) {
+  return { colour: product.colours?.[0]?.name ?? null, option: product.options?.[0]?.label ?? null };
+}
+
+// a valid choice for this product: unknown values fall back to the default
+export function cleanChoice(product, choice = {}) {
+  const fallback = defaultChoice(product);
+  const colour = product.colours?.some((item) => item.name === choice.colour) ? choice.colour : fallback.colour;
+  const option = findOption(product, choice.option) ? choice.option : fallback.option;
+  return { colour, option };
+}
+
+// one line per product, colour and configuration
+export function lineKey(item) {
+  return [item.id, item.colour ?? "", item.option ?? ""].join("|");
+}
+
+// how many of a product the bag already holds, over all its colours and configurations
+export function quantityOf(cart, id) {
+  return cart.filter((item) => item.id === id).reduce((sum, item) => sum + item.quantity, 0);
+}
+
+// keep only valid cart items, merge duplicates, and never more than the stock
 export function cleanCart(savedCart, products) {
   if (!Array.isArray(savedCart)) {
     return [];
   }
-  const cleaned = [];
+  let cleaned = [];
   savedCart.forEach((item) => {
     if (!item || typeof item !== "object") {
       return;
     }
     const product = getProductById(products, item.id);
     const quantity = Math.floor(Number(item.quantity));
-    const alreadyAdded = cleaned.some((cartItem) => cartItem.id === item.id);
-    if (!product || product.stock === 0 || !(quantity > 0) || alreadyAdded) {
+    if (!product || product.stock === 0 || !(quantity > 0)) {
       return;
     }
-    cleaned.push({ id: product.id, quantity: Math.min(quantity, product.stock) });
+    const entry = { id: product.id, ...cleanChoice(product, item), quantity };
+    const room = product.stock - quantityOf(cleaned, product.id);
+    if (room < 1) {
+      return;
+    }
+    const existing = cleaned.find((line) => lineKey(line) === lineKey(entry));
+    const amount = Math.min(quantity, room);
+    cleaned = existing
+      ? cleaned.map((line) => (line === existing ? { ...line, quantity: line.quantity + amount } : line))
+      : [...cleaned, { ...entry, quantity: amount }];
   });
   return cleaned;
 }
@@ -36,20 +67,21 @@ export function cleanIdList(savedIds, products) {
   return savedIds.filter((id, index) => getProductById(products, id) !== undefined && savedIds.indexOf(id) === index);
 }
 
-// add to the cart, returns { cart, ok, reason }
-export function addToCart(cart, product, quantity = 1) {
+// add to the cart, returns { cart, ok, reason, key }
+export function addToCart(cart, product, quantity = 1, choice = {}) {
   if (!product || product.stock === 0) {
     return { cart, ok: false, reason: "out-of-stock" };
   }
-  const item = cart.find((cartItem) => cartItem.id === product.id);
-  const current = item ? item.quantity : 0;
-  if (quantity < 1 || current + quantity > product.stock) {
+  if (quantity < 1 || quantityOf(cart, product.id) + quantity > product.stock) {
     return { cart, ok: false, reason: "stock-limit" };
   }
-  const next = item
-    ? cart.map((cartItem) => (cartItem.id === product.id ? { ...cartItem, quantity: current + quantity } : cartItem))
-    : [...cart, { id: product.id, quantity }];
-  return { cart: next, ok: true };
+  const entry = { id: product.id, ...cleanChoice(product, choice) };
+  const key = lineKey(entry);
+  const existing = cart.find((item) => lineKey(item) === key);
+  const next = existing
+    ? cart.map((item) => (item === existing ? { ...item, quantity: item.quantity + quantity } : item))
+    : [...cart, { ...entry, quantity }];
+  return { cart: next, ok: true, key };
 }
 
 // add several products at once (wishlist "move all", order "buy again")
@@ -59,37 +91,37 @@ export function addManyToCart(cart, products, items) {
   let next = cart;
   const added = [];
   const skipped = [];
-  items.forEach(({ id, quantity = 1 }) => {
+  items.forEach(({ id, quantity = 1, colour, option }) => {
     const product = getProductById(products, id);
-    const inCart = next.find((item) => item.id === id)?.quantity || 0;
-    const room = product ? product.stock - inCart : 0;
+    const room = product ? product.stock - quantityOf(next, id) : 0;
     const amount = Math.min(quantity, room);
     if (amount < 1) {
       skipped.push(id);
       return;
     }
-    next = addToCart(next, product, amount).cart;
+    next = addToCart(next, product, amount, { colour, option }).cart;
     added.push({ id, quantity: amount });
   });
   return { cart: next, added, skipped };
 }
 
-export function removeFromCart(cart, id) {
-  return cart.filter((item) => item.id !== id);
+export function removeFromCart(cart, key) {
+  return cart.filter((item) => lineKey(item) !== key);
 }
 
-// set a quantity directly (below 1 removes the item), returns { cart, ok, reason, removed }
-export function setCartQuantity(cart, product, quantity) {
-  if (!product || !cart.some((item) => item.id === product.id)) {
+// set a line's quantity directly (below 1 removes it), returns { cart, ok, reason, removed }
+export function setCartQuantity(cart, product, key, quantity) {
+  const line = cart.find((item) => lineKey(item) === key);
+  if (!product || !line) {
     return { cart, ok: false, reason: "missing" };
   }
   if (quantity < 1) {
-    return { cart: removeFromCart(cart, product.id), ok: true, removed: true };
+    return { cart: removeFromCart(cart, key), ok: true, removed: true };
   }
-  if (quantity > product.stock) {
+  if (quantityOf(cart, product.id) - line.quantity + quantity > product.stock) {
     return { cart, ok: false, reason: "stock-limit" };
   }
-  return { cart: cart.map((item) => (item.id === product.id ? { ...item, quantity } : item)), ok: true };
+  return { cart: cart.map((item) => (item === line ? { ...item, quantity } : item)), ok: true };
 }
 
 // cart items joined with their product data
@@ -100,14 +132,31 @@ export function getCartLines(cart, products) {
       if (!product) {
         return null;
       }
-      const unitPrice = getSalePrice(product);
-      return { ...item, product, unitPrice, lineTotal: roundMoney(unitPrice * item.quantity) };
+      const colour = product.colours.find((entry) => entry.name === item.colour) ?? null;
+      const unitPrice = getUnitPrice(product, item.option);
+      // most a stepper can show for this line: the stock left after the other lines of the same product
+      const maxQuantity = product.stock - quantityOf(cart, item.id) + item.quantity;
+      return {
+        ...item,
+        key: lineKey(item),
+        product,
+        image: colour ? colour.image : product.image,
+        imageAlt: colour ? colour.imageAlt : product.imageAlt,
+        unitPrice,
+        maxQuantity,
+        lineTotal: roundMoney(unitPrice * item.quantity),
+      };
     })
     .filter(Boolean);
 }
 
+// the chosen colour and configuration as one short line, e.g. "Black, 256 GB"
+export function describeChoice(item) {
+  return [item.colour, item.option].filter(Boolean).join(", ");
+}
+
 // subtotal, discount, shipping and total
-// free shipping from RM300, counted after the discount
+// free shipping from the limit, counted after the discount
 export function getCartTotals(lines, discountPercent = 0) {
   const subtotal = roundMoney(lines.reduce((sum, line) => sum + line.lineTotal, 0));
   const discount = roundMoney((subtotal * discountPercent) / 100);

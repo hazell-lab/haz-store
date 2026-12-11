@@ -1,7 +1,7 @@
 import { startTransition, useOptimistic, useState } from "react";
 import { useUI } from "../context/UIContext.jsx";
 import { useDialog } from "../hooks/useDialog.js";
-import { AVAILABILITY_OPTIONS, PRICE_STEP, RATING_OPTIONS, SORT_OPTIONS } from "../utils/filters.js";
+import { AVAILABILITY_OPTIONS, PRICE_STEP, SORT_OPTIONS } from "../utils/filters.js";
 import { DEPARTMENTS } from "../config.js";
 import { Icon } from "./Icon.jsx";
 
@@ -20,10 +20,10 @@ function Select({ id, label, value, options, onChange, className = "filter-group
   );
 }
 
-// several categories can be picked at once
+// several brands can be picked at once
 // the url update runs in a transition, so the boxes show the new state at once
 // instead of flicking back until the results are ready
-function CategoryChecks({ categories, selected, onToggle }) {
+function BrandChecks({ brands, products, selected, onToggle }) {
   const [shown, toggleShown] = useOptimistic(selected, (current, name) =>
     current.includes(name) ? current.filter((item) => item !== name) : [...current, name],
   );
@@ -36,13 +36,14 @@ function CategoryChecks({ categories, selected, onToggle }) {
   }
 
   return (
-    <fieldset className="filter-group filter-group-category">
-      <legend>Category</legend>
+    <fieldset className="filter-group filter-group-brand">
+      <legend>Brand</legend>
       <div className="check-list">
-        {categories.map((category) => (
-          <label className="check-option" key={category.name}>
-            <input type="checkbox" checked={shown.includes(category.name)} onChange={() => toggle(category.name)} />
-            <span>{category.name}</span>
+        {brands.map((name) => (
+          <label className="check-option" key={name}>
+            <input type="checkbox" checked={shown.includes(name)} onChange={() => toggle(name)} />
+            <span>{name}</span>
+            <span className="check-count">{products.filter((product) => product.brand === name).length}</span>
           </label>
         ))}
       </div>
@@ -138,7 +139,7 @@ function PriceRange({ bounds, min, max, onChange }) {
 }
 
 // sidebar on desktop, bottom sheet on mobile (opened with the filters button)
-export function FilterPanel({ filters, categories, priceBounds, onChange, onToggleCategory, onPriceChange, onClear, resultCount }) {
+export function FilterPanel({ filters, brands, products, priceBounds, onChange, onToggleBrand, onPriceChange, onClear, resultCount }) {
   const { panel, closePanel } = useUI();
   const open = panel === "filters";
   const ref = useDialog(open, closePanel);
@@ -160,15 +161,8 @@ export function FilterPanel({ filters, categories, priceBounds, onChange, onTogg
       </div>
 
       <div className="filter-body">
-        <CategoryChecks categories={categories} selected={filters.category} onToggle={onToggleCategory} />
+        <BrandChecks brands={brands} products={products} selected={filters.brand} onToggle={onToggleBrand} />
         <PriceRange bounds={priceBounds} min={filters.min} max={filters.max} onChange={onPriceChange} />
-        <Select
-          id="ratingFilter"
-          label="Sample rating"
-          value={filters.rating}
-          options={RATING_OPTIONS}
-          onChange={(value) => onChange("rating", value)}
-        />
         <Select
           id="availabilityFilter"
           label="Availability"
@@ -216,7 +210,7 @@ export function ActiveFilters({ chips, onRemove, onClearAll }) {
   );
 }
 
-// quick category buttons above the grid, grouped under their departments
+// categories above the grid, grouped under their departments
 // "all" clears the list, the others switch a category on or off
 export function CategoryPills({ categories, products, selected, onToggle, onClear }) {
   const names = categories.map((category) => category.name);
@@ -231,12 +225,9 @@ export function CategoryPills({ categories, products, selected, onToggle, onClea
         if (inGroup.length === 0) return null;
         return (
           <div className="pill-group" key={department.name}>
-            {/* a department with one category is named by that category, so it needs no label */}
-            {inGroup.length > 1 && (
-              <span className="pill-group-label" aria-hidden="true">
-                {department.name}
-              </span>
-            )}
+            <span className="pill-group-label" aria-hidden="true">
+              {department.name}
+            </span>
             {inGroup.map((name) => (
               <button type="button" key={name} className="pill" aria-pressed={selected.includes(name)} onClick={() => onToggle(name)}>
                 {name} <span className="pill-count">{countOf(name)}</span>

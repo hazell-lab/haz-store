@@ -14,7 +14,7 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Logo className="logo logo-footer" />
-            <p className="footer-statement">Twenty products, each one written up as if we had lived with it for a year.</p>
+            <p className="footer-statement">Twenty products we would buy ourselves, shown in their makers&rsquo; own photographs.</p>
           </div>
 
           <nav className="footer-col" aria-labelledby="footerShop">
@@ -44,7 +44,7 @@ export function Footer() {
                 <Link to="/orders">Demo orders</Link>
               </li>
               <li>
-                <Link to="/#story">Our story</Link>
+                <Link to="/#prices">How prices are checked</Link>
               </li>
             </ul>
           </nav>
@@ -56,14 +56,19 @@ export function Footer() {
                 Free delivery from RM{FREE_SHIPPING_LIMIT}, otherwise a flat RM{SHIPPING_FEE}.
               </li>
               <li>Returns within 14 days of delivery.</li>
-              <li>Every product carries a 1-year warranty.</li>
+              <li>Warranty as offered by each brand in Malaysia.</li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2026 Haz Store. A fictional store built by Muhamad Hazim Aqil as a front-end portfolio project.</p>
-          <p>Products, specifications, ratings and reviews are sample content. Drawings are original. Prices in Malaysian ringgit (RM).</p>
+          <p>
+            &copy; 2026 Haz Store. A demo store built by Muhamad Hazim Aqil as a front-end portfolio project. Nothing is sold or shipped.
+          </p>
+          <p>
+            Product names, photographs and trademarks belong to their makers. Prices in Malaysian ringgit (RM), checked against each
+            brand&rsquo;s Malaysian store in December 2026; stock levels are made up for the demo.
+          </p>
         </div>
       </div>
     </footer>

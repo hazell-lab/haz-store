@@ -1,26 +1,26 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { getDealLabel } from "../utils/pricing.js";
 import { Icon } from "./Icon.jsx";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
 import { StockText } from "./StockText.jsx";
-import { departmentSlug } from "../config.js";
 
-// one product tile: the drawing on its plate, the verdict, price and an always visible add button
-// (nothing is hidden behind hover, so touch screens get the same controls). ratings are sample numbers,
-// so they live on the product page next to that label, not on every card
+// one product tile: the photo on its field, brand and name, price and an always visible add button.
+// colour dots under the photo swap it, and "add" takes the colour you are looking at
+// (the first configuration is used; the product page offers the others)
 function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index = 0, animate = false, eager = false }) {
   const outOfStock = product.stock === 0;
+  const [colourIndex, setColourIndex] = useState(0);
   const [added, setAdded] = useState(false);
   const [popped, setPopped] = useState(false);
   const timer = useRef(null);
-  const url = "/product/" + product.id;
+  const colour = product.colours[colourIndex];
+  const url = "/product/" + product.id + (colourIndex > 0 ? "?colour=" + encodeURIComponent(colour.name) : "");
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function handleAdd() {
-    if (onAdd(product.id, 1)) {
+    if (onAdd(product.id, 1, { colour: colour?.name })) {
       // short "added" confirmation on the button
       setAdded(true);
       clearTimeout(timer.current);
@@ -34,12 +34,11 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
 
   return (
     <article className={classes.join(" ")} style={{ "--i": index }}>
-      <div className="product-media" data-dept={departmentSlug(product.category)}>
+      <div className={"product-media" + (product.imageFit === "cover" ? " is-cover" : "")}>
         <Link className="product-image-button" to={url} tabIndex={-1} aria-hidden="true">
-          <ProductImage src={product.image} alt="" eager={eager} />
+          <ProductImage key={colour?.image ?? product.image} src={colour?.image ?? product.image} alt="" eager={eager} />
         </Link>
         {outOfStock && <span className="badge badge-sold">Sold out</span>}
-        {!outOfStock && product.discount > 0 && <span className="badge badge-sale">{getDealLabel(product)}</span>}
         <button
           type="button"
           className={"wishlist-btn" + (inWishlist ? " active" : "") + (inWishlist && popped ? " pop" : "")}
@@ -54,14 +53,39 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
           <Icon name="heart" />
         </button>
       </div>
+
+      {/* one colour still gets its dot, so names line up across a row */}
+      {product.colours.length === 1 && (
+        <div className="card-swatches" aria-hidden="true">
+          <span className="card-swatch">
+            <span className="swatch" style={{ "--swatch": product.colours[0].swatch }} />
+          </span>
+        </div>
+      )}
+      {product.colours.length > 1 && (
+        <div className="card-swatches" role="group" aria-label={product.name + " colours"}>
+          {product.colours.map((item, itemIndex) => (
+            <button
+              key={item.name}
+              type="button"
+              className="card-swatch"
+              aria-pressed={itemIndex === colourIndex}
+              aria-label={item.name}
+              title={item.name}
+              onClick={() => setColourIndex(itemIndex)}
+            >
+              <span className="swatch" style={{ "--swatch": item.swatch }} />
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="product-info">
-        <p className="product-category">{product.category}</p>
+        <p className="product-brand">{product.brand}</p>
         <h3 className="product-name">
           <Link to={url}>{product.name}</Link>
         </h3>
-        {product.verdict && <p className="product-verdict">{product.verdict}</p>}
-        {/* stock sits above the foot, so the price and button stay on the card's bottom edge */}
-        <StockText product={product} onlyWhenLow />
+        <p className="product-variant">{colour ? colour.name : product.category}</p>
         <div className="product-foot">
           <PriceDisplay product={product} />
           <button
@@ -76,6 +100,7 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
             <span className="quick-add-label">{outOfStock ? "Sold out" : added ? "Added" : "Add"}</span>
           </button>
         </div>
+        <StockText product={product} onlyWhenLow />
       </div>
     </article>
   );

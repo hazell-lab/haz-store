@@ -12,9 +12,6 @@ export function Logo({ className = "logo" }) {
   return (
     // the visible words are the link name, so speech users can say what they see
     <Link to="/" className={className}>
-      <span className="logo-mark" aria-hidden="true">
-        h
-      </span>
       <span className="logo-word">Haz</span> <span className="logo-sub">Store</span>
     </Link>
   );
@@ -33,7 +30,6 @@ function ThemeIcons() {
 const NAV_LINKS = [
   { to: "/shop", label: "Shop all", page: true },
   ...DEPARTMENTS.map((department) => ({ to: departmentUrl(department), label: department.name })),
-  { to: "/#story", label: "Our story" },
 ];
 
 // "shop all" is current on the unfiltered shop, a department when the shop shows exactly its selection
@@ -187,6 +183,9 @@ export function Header() {
             </Link>
           ))}
           <div className="nav-extra">
+            <Link className="nav-extra-btn" to="/#prices">
+              <Icon name="shield" /> How prices are checked
+            </Link>
             <NavLink className="nav-extra-btn" to="/wishlist">
               <Icon name="heart" /> Wishlist{wishlistCount > 0 ? " (" + wishlistCount + ")" : ""}
             </NavLink>

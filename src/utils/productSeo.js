@@ -1,5 +1,6 @@
+import { fullName } from "./catalog.js";
 import { formatPrice } from "./format.js";
-import { getSalePrice } from "./pricing.js";
+import { getSalePrice, hasPriceRange } from "./pricing.js";
 import { getPageTitle, SITE_NAME } from "./routeMeta.js";
 
 // shared by the build (pre-rendered product pages) and the app (client side navigation),
@@ -13,18 +14,15 @@ function getProductPath(product) {
 }
 
 // title, description and link preview data for one product
-// product.shareImage is a png path that already includes the base path (/haz-store/assets/...)
-// (link previews do not show svg, so the drawing itself is not used here)
+// product.image is a path that already includes the base path (/haz-store/assets/...)
 export function getProductMeta(product, siteUrl) {
-  const salePrice = getSalePrice(product);
-  const priceText = formatPrice(salePrice);
-  const dealText = product.discount > 0 ? " (" + product.discount + "% off)" : "";
+  const priceText = (hasPriceRange(product) ? "From " : "") + formatPrice(getSalePrice(product));
   return {
-    title: getPageTitle(product.name),
+    title: getPageTitle(fullName(product)),
     description: product.description,
-    previewDescription: priceText + dealText + ". " + product.description,
+    previewDescription: priceText + ". " + product.description,
     url: siteUrl + getProductPath(product),
-    image: new URL(product.shareImage || product.image, siteUrl + "/").href,
+    image: new URL(product.image, siteUrl + "/").href,
     imageAlt: product.imageAlt || product.name,
   };
 }
@@ -37,7 +35,8 @@ export function getProductJsonLd(product, siteUrl) {
     "@context": "https://schema.org",
     "@type": "Product",
     sku: String(product.id),
-    name: product.name,
+    name: fullName(product),
+    brand: { "@type": "Brand", name: product.brand },
     description: product.description,
     image: [meta.image],
     category: product.category,

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
 import { StockText } from "./StockText.jsx";
-import { departmentSlug } from "../config.js";
 
 // one saved product on the wishlist page
 export function WishlistItem({ product, inCart, onAdd, onRemove }) {
@@ -10,17 +9,25 @@ export function WishlistItem({ product, inCart, onAdd, onRemove }) {
 
   return (
     <li className="cart-item">
-      <div className="cart-thumb" data-dept={departmentSlug(product.category)}>
+      <div className={"cart-thumb" + (product.imageFit === "cover" ? " is-cover" : "")}>
         <ProductImage src={product.image} alt="" />
       </div>
       <div className="cart-item-info">
+        <p className="cart-item-brand">{product.brand}</p>
         <h3 className="cart-item-name">
           <Link to={"/product/" + product.id}>{product.name}</Link>
         </h3>
         <PriceDisplay product={product} />
+        {product.colours.length > 1 && <p className="cart-item-choice">{product.colours.length} colours</p>}
         <StockText product={product} onlyWhenLow />
         <button type="button" className="btn btn-outline btn-small" onClick={() => onAdd(product.id, 1)} disabled={outOfStock}>
-          {outOfStock ? "Out of stock" : inCart ? "Add another" : "Add to bag"}
+          {outOfStock
+            ? "Out of stock"
+            : inCart
+              ? "Add another"
+              : product.colours.length > 1
+                ? "Add in " + product.colours[0].name
+                : "Add to bag"}
         </button>
       </div>
       <div className="cart-item-right">

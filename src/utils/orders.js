@@ -1,4 +1,5 @@
 import { DEMO_PROMO, ORDER_HISTORY_LIMIT } from "../config.js";
+import { fullName } from "./catalog.js";
 
 // a demo order as it is saved in this browser
 // only what the history page needs: no name, email or address is kept
@@ -8,7 +9,14 @@ export function createOrderRecord({ number, date, lines, totals, payment, promoC
     date: date.toISOString(),
     payment,
     promoCode,
-    items: lines.map((line) => ({ id: line.id, name: line.product.name, quantity: line.quantity, unitPrice: line.unitPrice })),
+    items: lines.map((line) => ({
+      id: line.id,
+      name: line.product.brand ? fullName(line.product) : line.product.name,
+      colour: line.colour ?? null,
+      option: line.option ?? null,
+      quantity: line.quantity,
+      unitPrice: line.unitPrice,
+    })),
     subtotal: totals.subtotal,
     discount: totals.discount || 0,
     shipping: totals.shipping,

@@ -1,21 +1,25 @@
 import { useRef, useState } from "react";
 import { Icon } from "./Icon.jsx";
 import { ProductImage } from "./ProductImage.jsx";
-import { departmentSlug } from "../config.js";
 
-// the product drawing on its plate, with labelled callouts, a close-up, sometimes a second angle, and click or tap to zoom.
-// callouts only show on the full view; zooming hides them so nothing covers the detail
-export function ProductGallery({ product }) {
+// the maker's photo of the chosen colour on its field, any extra views beside it, and click or tap to zoom
+export function ProductGallery({ product, colour }) {
   const views = [
-    { src: product.image, alt: product.imageAlt, kind: "full" },
-    ...product.gallery.map((item) => ({ ...item, kind: "detail" })),
+    { src: colour?.image ?? product.image, alt: colour?.imageAlt ?? product.imageAlt, label: colour?.name ?? "Front" },
+    ...product.gallery,
   ];
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const [labels, setLabels] = useState(true);
   const frameRef = useRef(null);
-  const view = views[index];
-  const callouts = view.kind === "full" && labels && !zoomed ? product.callouts : [];
+  const view = views[Math.min(index, views.length - 1)];
+
+  // a new colour shows its own photo from the start
+  const [lastColour, setLastColour] = useState(colour?.name);
+  if (colour?.name !== lastColour) {
+    setLastColour(colour?.name);
+    setIndex(0);
+    setZoomed(false);
+  }
 
   function moveZoom(event) {
     const frame = frameRef.current;
@@ -39,8 +43,8 @@ export function ProductGallery({ product }) {
   }
 
   return (
-    <div className="pdp-gallery" data-dept={departmentSlug(product.category)}>
-      <div className={"pdp-plate is-" + view.kind}>
+    <div className="pdp-gallery">
+      <div className={"pdp-plate" + (product.imageFit === "cover" && index === 0 ? " is-cover" : "")}>
         <button
           ref={frameRef}
           type="button"
@@ -57,21 +61,6 @@ export function ProductGallery({ product }) {
           <ProductImage key={view.src} src={view.src} alt="" eager={index === 0} />
           <span className="visually-hidden">Zoom: {view.alt}</span>
         </button>
-
-        {callouts.length > 0 && (
-          <ul className="callouts" aria-label="Labelled features">
-            {callouts.map((callout) => (
-              <li
-                key={callout.label}
-                className={"callout" + (callout.x >= 55 ? " is-left" : "")}
-                style={{ "--x": callout.x + "%", "--y": callout.y + "%" }}
-              >
-                <span className="callout-label">{callout.label}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
         <span className="zoom-hint" aria-hidden="true">
           <Icon name="zoom" />
           {zoomed ? "Click to zoom out" : "Click to zoom"}
@@ -85,9 +74,9 @@ export function ProductGallery({ product }) {
               <button
                 key={item.src}
                 type="button"
-                className="view-thumb"
+                className={"view-thumb" + (product.imageFit === "cover" && itemIndex === 0 ? " is-cover" : "")}
                 aria-pressed={itemIndex === index}
-                aria-label={item.kind === "full" ? "Full view" : item.label + ": " + item.alt}
+                aria-label={item.label + ": " + item.alt}
                 onClick={() => showView(itemIndex)}
               >
                 <img src={item.src} alt="" loading="lazy" decoding="async" />
@@ -95,13 +84,8 @@ export function ProductGallery({ product }) {
             ))}
           </div>
         )}
-        {product.callouts.length > 0 && view.kind === "full" && (
-          <button type="button" className="btn-link btn-link-muted label-toggle" aria-pressed={labels} onClick={() => setLabels(!labels)}>
-            {labels ? "Hide labels" : "Show labels"}
-          </button>
-        )}
+        <p className="source-note">Photographs from {product.brand}.</p>
       </div>
-      <p className="source-note">Original drawing of a fictional product, not a photograph.</p>
     </div>
   );
 }

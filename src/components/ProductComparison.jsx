@@ -2,10 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProductsInCategory } from "../utils/catalog.js";
 import { formatPrice } from "../utils/format.js";
-import { getSalePrice } from "../utils/pricing.js";
+import { getSalePrice, hasPriceRange } from "../utils/pricing.js";
 import { Icon } from "./Icon.jsx";
 import { ProductImage } from "./ProductImage.jsx";
-import { departmentSlug } from "../config.js";
 
 // the specification rows that at least two of the products share, in the order the current product lists them,
 // so every row compares something rather than showing a column of dashes
@@ -96,7 +95,7 @@ export function ProductComparison({ product, products, limit = 3 }) {
           How it compares
         </h2>
         <p className="source-note">
-          The other {product.category.toLowerCase()} in the store, side by side. Sample specifications, not measured results.
+          The other {product.category.toLowerCase()} in the store, side by side, from each maker&rsquo;s published specifications.
         </p>
       </div>
       {view && (
@@ -143,16 +142,18 @@ export function ProductComparison({ product, products, limit = 3 }) {
                 <td />
                 {columns.map((item) => (
                   <th key={item.id} scope="col" className={item.id === product.id ? "is-current" : undefined}>
-                    <span className="compare-plate" data-dept={departmentSlug(item.category)} aria-hidden="true">
+                    <span className={"compare-plate" + (item.imageFit === "cover" ? " is-cover" : "")} aria-hidden="true">
                       <ProductImage src={item.image} alt="" />
                     </span>
                     {item.id === product.id ? (
                       <span className="compare-name">
+                        <span className="compare-brand">{item.brand}</span>
                         {item.name}
                         <span className="compare-current">This product</span>
                       </span>
                     ) : (
                       <Link className="compare-name" to={"/product/" + item.id}>
+                        <span className="compare-brand">{item.brand}</span>
                         {item.name}
                       </Link>
                     )}
@@ -165,7 +166,7 @@ export function ProductComparison({ product, products, limit = 3 }) {
                 <th scope="row">Price</th>
                 {columns.map((item) => (
                   <td key={item.id} className="compare-price">
-                    {formatPrice(getSalePrice(item))}
+                    {(hasPriceRange(item) ? "From " : "") + formatPrice(getSalePrice(item))}
                   </td>
                 ))}
               </tr>
@@ -177,14 +178,6 @@ export function ProductComparison({ product, products, limit = 3 }) {
                   ))}
                 </tr>
               ))}
-              <tr>
-                <th scope="row">Verdict</th>
-                {columns.map((item) => (
-                  <td key={item.id} className="compare-verdict">
-                    {item.verdict}
-                  </td>
-                ))}
-              </tr>
             </tbody>
           </table>
         </div>

@@ -1,4 +1,4 @@
-/* 7a. product page: gallery with callouts, the buy column, the long test and specifications */
+/* 7a. product page: the photo on its field, the buy column, highlights and specifications */
 
 .breadcrumb {
     padding: var(--space-3) 0 var(--space-2);
@@ -46,7 +46,7 @@
 
 .pdp-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
     gap: clamp(32px, 4vw, 80px);
     align-items: start;
     padding-bottom: var(--section-y);
@@ -61,14 +61,7 @@
 .pdp-plate {
     position: relative;
     aspect-ratio: 1 / 1;
-    border-radius: var(--radius-plate);
-    --plate-at: 50% 42%;
-    --plate-reach: 70%;
     overflow: hidden;
-}
-
-.pdp-plate.is-detail {
-    aspect-ratio: 4 / 3;
 }
 
 .zoom-frame {
@@ -77,7 +70,6 @@
     display: block;
     width: 100%;
     cursor: zoom-in;
-    border-radius: inherit;
     overflow: hidden;
 }
 
@@ -88,12 +80,14 @@
 .zoom-frame img {
     width: 100%;
     height: 100%;
+    padding: 9%;
     object-fit: contain;
     transform-origin: var(--zx, 50%) var(--zy, 50%);
     transition: transform var(--dur-3) var(--ease-out);
 }
 
-.pdp-plate.is-detail .zoom-frame img {
+.pdp-plate.is-cover .zoom-frame img {
+    padding: 0;
     object-fit: cover;
 }
 
@@ -112,9 +106,8 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding: 6px 12px;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    padding: 6px 10px;
+    background: var(--surface);
     font-size: var(--fs-label);
     font-weight: 500;
     color: var(--ink-2);
@@ -124,70 +117,6 @@
 .zoom-hint .icon {
     width: 16px;
     height: 16px;
-}
-
-/* callouts: an ink dot on the feature with a leader line to its label */
-.callouts {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.callout {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: 0;
-    height: 0;
-}
-
-.callout::before {
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: -7px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--ink);
-    box-shadow:
-        0 0 0 3px var(--surface),
-        0 0 0 4px color-mix(in srgb, var(--ink) 30%, transparent);
-}
-
-.callout::after {
-    content: "";
-    position: absolute;
-    left: 10px;
-    top: -1px;
-    width: 26px;
-    height: 2px;
-    background: var(--ink);
-}
-
-.callout-label {
-    position: absolute;
-    left: 36px;
-    top: -15px;
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: var(--fs-label);
-    font-weight: 600;
-    line-height: 1.4;
-    white-space: nowrap;
-    box-shadow: var(--shadow-lift);
-}
-
-.callout.is-left::after {
-    left: auto;
-    right: 10px;
-}
-
-.callout.is-left .callout-label {
-    left: auto;
-    right: 36px;
 }
 
 .pdp-gallery-bar {
@@ -205,10 +134,18 @@
 .view-thumb {
     width: 64px;
     height: 64px;
-    padding: 4px;
-    border-radius: var(--radius-control);
-    box-shadow: inset 0 0 0 1.5px transparent;
+    padding: 6px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px transparent;
     transition: box-shadow var(--dur-2) var(--ease);
+}
+
+.view-thumb.is-cover {
+    padding: 0;
+}
+
+.view-thumb.is-cover img {
+    object-fit: cover;
 }
 
 .view-thumb img {
@@ -218,15 +155,11 @@
 }
 
 .view-thumb:hover {
-    box-shadow: inset 0 0 0 1.5px var(--control-line);
+    box-shadow: inset 0 0 0 1px var(--control-line);
 }
 
 .view-thumb[aria-pressed="true"] {
     box-shadow: inset 0 0 0 2px var(--accent);
-}
-
-.label-toggle {
-    margin-left: auto;
 }
 
 /* buy column */
@@ -235,43 +168,199 @@
     top: calc(var(--header-h) + 24px);
     display: grid;
     gap: var(--space-4);
+    align-content: start;
+}
+
+.pdp-brand {
+    font-size: var(--fs-md);
+    color: var(--ink-3);
+}
+
+.pdp-brand a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    text-underline-offset: 3px;
+}
+
+.pdp-brand a:hover {
+    color: var(--ink);
+    text-decoration: underline;
 }
 
 .pdp-title {
+    margin-top: -6px;
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-h1);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    font-size: clamp(2.375rem, 1.6rem + 2.6vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
     text-wrap: balance;
 }
 
 .pdp-price {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.pdp-price .price-row {
+    font-size: var(--fs-xl);
+}
+
+.price-source {
+    font-size: var(--fs-label);
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+.price-source a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.price-source a:hover {
+    color: var(--ink);
+}
+
+.price-source.is-demo {
+    color: var(--warning);
+}
+
+/* choices: colour swatches and configurations, each named in its legend */
+.pdp-choices {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-4) 0 var(--space-1);
+    border-top: 1px solid var(--line);
+}
+
+.pdp-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pdp-choice legend {
+    margin-bottom: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+}
+
+.pdp-choice-value {
+    margin-left: var(--space-2);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.pdp-config {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.pdp-choice-label {
+    margin-right: var(--space-2);
+    color: var(--ink-3);
+    font-weight: 400;
+}
+
+.colour-options {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-4);
+    gap: var(--space-1);
+    margin-left: -6px;
 }
 
-.pdp-price .price {
-    font-size: var(--fs-2xl);
-    font-weight: 700;
+.colour-option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
 }
 
-.save-text {
+.colour-option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.colour-option .swatch {
+    width: 28px;
+    height: 28px;
+}
+
+.colour-option:hover {
+    box-shadow: inset 0 0 0 1px var(--control-line);
+}
+
+.colour-option:has(input:checked) {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.colour-option:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.option-list {
+    display: grid;
+    border-top: 1px solid var(--line);
+}
+
+.option-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 52px;
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background-color var(--dur-1) var(--ease);
+}
+
+.option-row input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.option-row:hover {
+    background: var(--paper-2);
+}
+
+.option-row:has(input:checked) {
+    box-shadow: inset 3px 0 0 var(--accent);
+    background: var(--paper-2);
+}
+
+.option-label {
     font-size: var(--fs-sm);
-    color: var(--success);
     font-weight: 500;
 }
 
-.pdp-verdict {
-    font-family: var(--font-read);
-    font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
-    line-height: 1.5;
-    font-weight: 500;
+.option-price {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+}
+
+.pdp-choice-summary {
+    margin-top: calc(var(--space-2) * -1);
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
 }
 
 .pdp-description {
+    font-family: var(--font-read);
+    font-size: var(--fs-md);
+    line-height: 1.65;
     color: var(--ink-2);
     max-width: 52ch;
 }
@@ -327,7 +416,8 @@
 }
 
 .pdp-wishlist.active {
-    border-color: var(--ink);
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .pdp-wishlist.active .icon {
@@ -362,208 +452,49 @@
     color: var(--ink-3);
 }
 
-/* the long test as a spread: heading and note, the verdict as a pull quote,
-   then the close-up drawing beside the three step journal set in literata */
-.pdp-test {
-    padding: var(--section-y) 0;
-    background: var(--paper-2);
-}
-
-.pdp-test-inner {
+/* highlights and specifications: two columns under the fold, the numbers wider than the words */
+.pdp-details {
     display: grid;
-    gap: clamp(32px, 4vw, 64px);
-}
-
-.pdp-test-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-4) var(--space-7);
-}
-
-.pdp-test-head .source-note {
-    max-width: 52ch;
-}
-
-/* the verdict, large, with a cobalt opening mark hung in the margin */
-.test-verdict {
-    display: grid;
-    gap: var(--space-4);
-    padding-left: clamp(28px, 3vw, 48px);
-    position: relative;
-}
-
-.test-verdict blockquote p {
-    max-width: 20ch;
-    font-family: var(--font-read);
-    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
-
-.test-verdict::before {
-    content: "\201C";
-    position: absolute;
-    left: 0;
-    top: -0.12em;
-    font-family: var(--font-read);
-    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
-    line-height: 1;
-    color: var(--ink-3);
-}
-
-.test-verdict figcaption {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--ink-3);
-}
-
-/* the verdict and the drawing on the left, the journal on the right */
-.test-spread {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 5vw, 96px);
-    align-items: start;
-}
-
-.test-side {
-    display: grid;
-    gap: var(--space-7);
-}
-
-.test-spread .test-log {
-    padding-top: var(--space-2);
-}
-
-.test-figure {
-    display: grid;
-    gap: var(--space-3);
-}
-
-.test-plate {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-plate);
-    overflow: hidden;
-}
-
-/* the close-up fills its plate, like a macro crop */
-.test-plate img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.test-figure figcaption {
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-    color: var(--ink-3);
-}
-
-/* the features the main drawing points at, as things to look at in person */
-.test-checks {
-    display: grid;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-    padding-top: var(--space-4);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: var(--space-7);
+    padding: var(--section-y) 0 var(--space-6);
     border-top: 1px solid var(--line);
 }
 
-.test-checks-title {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-}
-
-.test-checks ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-}
-
-.test-checks li {
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    font-size: var(--fs-sm);
-}
-
-.test-log {
-    display: grid;
-}
-
-.test-log li {
-    position: relative;
-    display: grid;
-    gap: var(--space-2);
-    padding: 0 0 var(--space-7) 32px;
-}
-
-.test-log li:last-child {
-    padding-bottom: 0;
-}
-
-/* a cobalt rail ties the three entries together */
-.test-log li::before {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 6px;
-    bottom: -6px;
-    width: 2px;
-    background: color-mix(in srgb, var(--ink) 25%, transparent);
-}
-
-.test-log li::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 6px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--ink);
-}
-
-.test-log li:last-child::before {
-    display: none;
-}
-
-.test-when {
-    font-family: var(--font-display);
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    line-height: 1.5;
-    color: var(--ink-2);
-}
-
-.test-log .prose {
-    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-    line-height: 1.6;
-}
-
-/* specifications */
-.pdp-specs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: clamp(32px, 5vw, 96px);
-    padding: var(--section-y) 0 var(--space-6);
-}
-
-.pdp-specs-head {
+.pdp-highlights {
+    grid-column: 1 / span 4;
     display: grid;
     align-content: start;
-    gap: var(--space-3);
+    gap: var(--space-4);
 }
 
-/* the hand-over from the long test's words to the numbers */
-.pdp-specs-lead {
+.pdp-specs {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: var(--space-4);
+}
+
+.pdp-details-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.pdp-highlights ul {
+    display: grid;
+}
+
+.pdp-highlights li {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
     font-family: var(--font-read);
-    font-size: var(--fs-lead);
-    line-height: 1.5;
-    color: var(--ink-2);
+    font-size: var(--fs-md);
+    line-height: 1.55;
 }
 
 /* how it compares: the product beside the others in its category. no boxes, the columns carry it */
@@ -580,7 +511,6 @@
 
 .compare-scroll {
     overflow-x: auto;
-    border-radius: var(--radius-panel);
 }
 
 .compare-scroll:focus-visible {
@@ -626,7 +556,13 @@
     max-width: 180px;
     aspect-ratio: 4 / 3;
     margin-bottom: var(--space-3);
-    border-radius: var(--radius-panel);
+    overflow: hidden;
+}
+
+.compare-plate.is-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .compare-plate img {
@@ -635,16 +571,16 @@
     object-fit: contain;
 }
 
-/* the column for the page you are on is the one in cobalt */
+/* the column for the page you are on is marked in oxblood */
 .compare-table thead th.is-current .compare-plate {
-    box-shadow: inset 0 0 0 2px var(--accent);
+    box-shadow: inset 0 -3px 0 var(--accent);
 }
 
 .compare-name {
     display: grid;
     gap: 2px;
     font-size: var(--fs-body);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.3;
 }
 
@@ -656,20 +592,21 @@ a.compare-name:hover {
     text-decoration: underline;
 }
 
+.compare-brand {
+    font-size: var(--fs-label);
+    font-weight: 400;
+    color: var(--ink-3);
+}
+
 .compare-current {
     font-size: var(--fs-xs);
-    font-weight: 600;
+    font-weight: 500;
     color: var(--accent);
 }
 
 .compare-price {
-    font-weight: 700;
+    font-weight: 500;
     color: var(--ink);
-}
-
-.compare-verdict {
-    font-family: var(--font-read);
-    color: var(--ink-2);
 }
 
 .compare-none {
@@ -822,6 +759,7 @@ a.compare-name:hover {
 }
 
 .spec-table dd {
+    font-size: var(--fs-sm);
     font-weight: 500;
 }
 
@@ -838,7 +776,14 @@ a.compare-name:hover {
     display: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
+    .pdp-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+        gap: var(--space-6);
+    }
+}
+
+@media (max-width: 900px) {
     .pdp-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-5);
@@ -848,21 +793,13 @@ a.compare-name:hover {
         position: static;
     }
 
+    .pdp-highlights,
     .pdp-specs {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-5);
+        grid-column: 1 / -1;
     }
+}
 
-    /* the drawing goes above the journal */
-    .test-spread {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-7);
-    }
-
-    .test-figure {
-        max-width: 560px;
-    }
-
+@media (max-width: 1024px) {
     .related-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -888,7 +825,7 @@ a.compare-name:hover {
 
     .breadcrumb-parent a {
         margin-left: -4px;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--ink);
     }
 
@@ -947,7 +884,7 @@ a.compare-name:hover {
 
     .mobile-buy-name .price {
         font-size: var(--fs-md);
-        font-weight: 700;
+        font-weight: 500;
         color: var(--ink);
     }
 

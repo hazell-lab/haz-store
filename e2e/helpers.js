@@ -28,10 +28,10 @@ export async function seedStorage(page, { cart, wishlist, recent, compare, theme
         return;
       }
       window.sessionStorage.setItem("e2e-seeded", "1");
-      if (data.cart) window.localStorage.setItem("HazStoreCart", JSON.stringify(data.cart));
-      if (data.wishlist) window.localStorage.setItem("HazStoreWishlist", JSON.stringify(data.wishlist));
-      if (data.recent) window.localStorage.setItem("HazStoreRecent", JSON.stringify(data.recent));
-      if (data.compare) window.localStorage.setItem("HazStoreCompare", JSON.stringify(data.compare));
+      if (data.cart) window.localStorage.setItem("HazStore3Cart", JSON.stringify(data.cart));
+      if (data.wishlist) window.localStorage.setItem("HazStore3Wishlist", JSON.stringify(data.wishlist));
+      if (data.recent) window.localStorage.setItem("HazStore3Recent", JSON.stringify(data.recent));
+      if (data.compare) window.localStorage.setItem("HazStore3Compare", JSON.stringify(data.compare));
       if (data.theme) window.localStorage.setItem("HazStoreTheme", data.theme);
     },
     { cart, wishlist, recent, compare, theme },

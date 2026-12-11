@@ -1,52 +1,22 @@
 import { CATALOG_URL } from "../config.js";
 
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+const isPrice = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0;
+
 // check that one product has every field the app relies on
 function isValidProduct(product) {
   return (
     product &&
     Number.isInteger(product.id) &&
-    typeof product.name === "string" &&
-    typeof product.category === "string" &&
-    typeof product.price === "number" &&
+    isText(product.name) &&
+    isText(product.brand) &&
+    isText(product.category) &&
+    isPrice(product.price) &&
     typeof product.discount === "number" &&
-    typeof product.rating === "number" &&
     Number.isInteger(product.stock) &&
-    typeof product.image === "string" &&
-    typeof product.description === "string"
+    isText(product.image) &&
+    isText(product.description)
   );
-}
-
-// specs are optional: keep only "label": "value" text pairs, drop anything else
-function cleanSpecs(specs) {
-  if (!specs || typeof specs !== "object" || Array.isArray(specs)) {
-    return undefined;
-  }
-  const entries = Object.entries(specs).filter(([label, value]) => label.trim() !== "" && typeof value === "string" && value.trim() !== "");
-  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
-}
-
-const isText = (value) => typeof value === "string" && value.trim() !== "";
-
-// extra views of the product: [{ src, alt }], entries without both are dropped
-function cleanGallery(gallery) {
-  if (!Array.isArray(gallery)) {
-    return [];
-  }
-  // label names the view ("Close-up", "Side view"); old data without one is a close-up
-  return gallery
-    .filter((item) => item && isText(item.src) && isText(item.alt))
-    .map((item) => ({ src: withBase(item.src), alt: item.alt, label: isText(item.label) ? item.label : "Close-up" }));
-}
-
-// illustrative journal notes: [{ when, text }]
-function cleanNotes(notes) {
-  return Array.isArray(notes) ? notes.filter((note) => note && isText(note.when) && isText(note.text)) : [];
-}
-
-// labelled points on the drawing: [{ x, y, label }], x and y are percentages
-function cleanCallouts(callouts) {
-  const inRange = (value) => typeof value === "number" && value >= 0 && value <= 100;
-  return Array.isArray(callouts) ? callouts.filter((item) => item && inRange(item.x) && inRange(item.y) && isText(item.label)) : [];
 }
 
 // image paths in the json start at the site root ("/assets/..."),
@@ -58,25 +28,79 @@ export function withBase(path, base = import.meta.env.BASE_URL) {
   return base.replace(/\/$/, "") + path;
 }
 
+// specs are "label": "value" text pairs, anything else is dropped
+function cleanSpecs(specs) {
+  if (!specs || typeof specs !== "object" || Array.isArray(specs)) {
+    return {};
+  }
+  return Object.fromEntries(Object.entries(specs).filter(([label, value]) => isText(label) && isText(value)));
+}
+
+// colours: [{ name, swatch, image, imageAlt }], the image is optional
+function cleanColours(colours, product) {
+  const list = Array.isArray(colours) ? colours.filter((colour) => colour && isText(colour.name)) : [];
+  return list.map((colour) => ({
+    name: colour.name,
+    swatch: isText(colour.swatch) ? colour.swatch : "#8a8f8c",
+    image: withBase(isText(colour.image) ? colour.image : product.image),
+    imageAlt: isText(colour.imageAlt) ? colour.imageAlt : product.name + " in " + colour.name,
+  }));
+}
+
+// configurations with their own price: [{ label, price }]
+function cleanOptions(options) {
+  return Array.isArray(options) ? options.filter((option) => option && isText(option.label) && isPrice(option.price)) : [];
+}
+
+// extra views of the product: [{ src, alt, label }]
+function cleanGallery(gallery) {
+  if (!Array.isArray(gallery)) {
+    return [];
+  }
+  return gallery
+    .filter((item) => item && isText(item.src) && isText(item.alt))
+    .map((item) => ({ src: withBase(item.src), alt: item.alt, label: isText(item.label) ? item.label : "Detail" }));
+}
+
+// where the price was checked; demo means the brand shows no malaysian price
+function cleanSource(source) {
+  if (!source || !isText(source.store)) {
+    return { store: "", url: "", checked: "", demo: true };
+  }
+  return {
+    store: source.store,
+    url: isText(source.url) ? source.url : "",
+    checked: isText(source.checked) ? source.checked : "",
+    demo: Boolean(source.demo),
+  };
+}
+
 // make sure the json has the expected shape (bad entries are dropped, not shown)
 export function normalizeCatalog(data) {
   if (!data || !Array.isArray(data.products) || !Array.isArray(data.categories)) {
     throw new Error("The product catalog has an unexpected format.");
   }
-  const products = data.products.filter(isValidProduct).map((product) => ({
-    ...product,
-    image: withBase(product.image),
-    imageAlt: isText(product.imageAlt) ? product.imageAlt : product.name,
-    gallery: cleanGallery(product.gallery),
-    shareImage: withBase(isText(product.shareImage) ? product.shareImage : product.image),
-    verdict: isText(product.verdict) ? product.verdict : "",
-    notes: cleanNotes(product.notes),
-    callouts: cleanCallouts(product.callouts),
-    featured: Boolean(product.featured),
-    specs: cleanSpecs(product.specs),
-  }));
+  const products = data.products.filter(isValidProduct).map((product) => {
+    const options = cleanOptions(product.options);
+    return {
+      ...product,
+      image: withBase(product.image),
+      imageAlt: isText(product.imageAlt) ? product.imageAlt : product.brand + " " + product.name,
+      imageFit: product.imageFit === "cover" ? "cover" : "contain",
+      colours: cleanColours(product.colours, product),
+      options,
+      // the lowest configuration is the "from" price
+      price: options.length > 0 ? Math.min(...options.map((option) => option.price)) : product.price,
+      gallery: cleanGallery(product.gallery),
+      highlights: Array.isArray(product.highlights) ? product.highlights.filter(isText) : [],
+      added: isText(product.added) && !Number.isNaN(Date.parse(product.added)) ? product.added : "2026-01-01",
+      featured: Boolean(product.featured),
+      specs: cleanSpecs(product.specs),
+      source: cleanSource(product.source),
+    };
+  });
   const categories = data.categories
-    .filter((category) => category && typeof category.name === "string")
+    .filter((category) => category && isText(category.name))
     .map((category) => ({ name: category.name, department: isText(category.department) ? category.department : category.name }));
   return { products, categories };
 }

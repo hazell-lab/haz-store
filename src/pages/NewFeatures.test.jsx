@@ -21,9 +21,10 @@ describe("wishlist move all", () => {
     window.localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify([1, soldOut.id, 2]));
     const { user } = renderApp("/wishlist");
     await user.click(await screen.findByRole("button", { name: /move all to bag/i }));
+    // each goes in its first colour
     expect(saved("cart")).toEqual([
-      { id: 1, quantity: 1 },
-      { id: 2, quantity: 1 },
+      { id: 1, colour: "White", option: null, quantity: 1 },
+      { id: 2, colour: "Midnight", option: null, quantity: 1 },
     ]);
     expect(saved("wishlist")).toEqual([soldOut.id]);
     expect(screen.getByRole("button", { name: /move all to bag/i })).toBeDisabled();
@@ -33,7 +34,7 @@ describe("wishlist move all", () => {
 
 describe("promo code and demo order history", () => {
   it("applies the demo code, saves the order and buys it again", async () => {
-    window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify([{ id: 2, quantity: 2 }]));
+    window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify([{ id: 17, colour: "Pale Grey", quantity: 2 }]));
     const { user } = renderApp("/checkout");
     const code = await screen.findByLabelText("Promo code");
 
@@ -45,11 +46,11 @@ describe("promo code and demo order history", () => {
     await user.clear(code);
     await user.type(code, "hazdemo10");
     await user.click(screen.getByRole("button", { name: "Apply" }));
-    // RM318 - RM31.80 = RM286.20, below RM300 so RM10 shipping
+    // RM1,098 - RM109.80 = RM988.20, below RM1,000 so RM15 shipping
     const main = within(screen.getByRole("main"));
-    expect(main.getByTestId("discount")).toHaveTextContent("RM31.80");
-    expect(main.getByTestId("total")).toHaveTextContent("RM296.20");
-    expect(screen.getByRole("button", { name: /place demo order/i })).toHaveTextContent("RM296.20");
+    expect(main.getByTestId("discount")).toHaveTextContent("RM109.80");
+    expect(main.getByTestId("total")).toHaveTextContent("RM1,003.20");
+    expect(screen.getByRole("button", { name: /place demo order/i })).toHaveTextContent("RM1,003.20");
 
     await fillForm(user);
     await user.click(screen.getByRole("button", { name: /place demo order/i }));
@@ -57,16 +58,22 @@ describe("promo code and demo order history", () => {
 
     // only what the history needs is saved
     const [order] = saved("orders");
-    expect(order).toMatchObject({ promoCode: "HAZDEMO10", discount: 31.8, total: 296.2, items: [{ id: 2, quantity: 2 }] });
+    expect(order).toMatchObject({
+      promoCode: "HAZDEMO10",
+      discount: 109.8,
+      total: 1003.2,
+      items: [{ id: 17, name: "Logitech MX Master 4", colour: "Pale Grey", quantity: 2 }],
+    });
     expect(JSON.stringify(order)).not.toMatch(/Test Buyer|example\.com|Jalan/);
 
     await user.click(screen.getByRole("link", { name: "View demo orders" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Demo orders" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: order.number })).toBeInTheDocument();
-    expect(screen.getByText("Promo HAZDEMO10: −RM31.80")).toBeInTheDocument();
+    expect(screen.getByText("Promo HAZDEMO10: −RM109.80")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Buy again" }));
-    expect(saved("cart")).toEqual([{ id: 2, quantity: 2 }]);
+    // buying again keeps the colour that was ordered
+    expect(saved("cart")).toEqual([{ id: 17, colour: "Pale Grey", option: null, quantity: 2 }]);
 
     await user.click(screen.getByRole("button", { name: "Clear order history" }));
     expect(screen.getByText("No demo orders yet.")).toBeInTheDocument();
@@ -90,16 +97,17 @@ describe("compare products", () => {
   });
 
   it("lists real product details in a table and removes a product", async () => {
-    window.localStorage.setItem(STORAGE_KEYS.compare, JSON.stringify([1, 2]));
+    window.localStorage.setItem(STORAGE_KEYS.compare, JSON.stringify([11, 12]));
     const { user } = renderApp("/compare");
     const table = await screen.findByRole("table");
     expect(within(table).getAllByRole("columnheader")).toHaveLength(2);
     expect(within(table).getByRole("rowheader", { name: "Price" })).toBeInTheDocument();
-    expect(within(table).getByText("RM199.20")).toBeInTheDocument();
-    expect(within(table).getByText("20% off")).toBeInTheDocument();
+    expect(within(table).getByRole("rowheader", { name: "Brand" })).toBeInTheDocument();
+    expect(within(table).getByText("From RM5,499.00")).toBeInTheDocument();
+    expect(within(table).queryByText(/% off/)).not.toBeInTheDocument();
 
-    await user.click(within(table).getByRole("button", { name: "Remove Nova Wireless Headphones" }));
+    await user.click(within(table).getByRole("button", { name: "Remove iPhone 18 Pro" }));
     expect(within(screen.getByRole("table")).getAllByRole("columnheader")).toHaveLength(1);
-    expect(saved("compare")).toEqual([2]);
+    expect(saved("compare")).toEqual([12]);
   });
 });

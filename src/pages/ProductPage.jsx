@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { CatalogGate } from "../components/CatalogGate.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { PriceDisplay } from "../components/PriceDisplay.jsx";
@@ -7,19 +7,19 @@ import { ProductGallery } from "../components/ProductGallery.jsx";
 import { ProductComparison } from "../components/ProductComparison.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
 import { QuantitySelector } from "../components/QuantitySelector.jsx";
-import { RatingNote } from "../components/Rating.jsx";
 import { EmptyState } from "../components/States.jsx";
 import { StockText } from "../components/StockText.jsx";
-import { DEPARTMENTS, FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE, departmentUrl, departmentSlug } from "../config.js";
+import { DEPARTMENTS, FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE, departmentUrl } from "../config.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle, useProductSeo } from "../hooks/usePageMeta.js";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed.js";
 import { useCompare } from "../hooks/useCompare.js";
 import { useWishlist } from "../hooks/useWishlist.js";
-import { getProductById, getRelated } from "../utils/catalog.js";
+import { cleanChoice } from "../utils/cart.js";
+import { fullName, getProductById, getRelated } from "../utils/catalog.js";
 import { formatPrice } from "../utils/format.js";
-import { getSalePrice, getSavings } from "../utils/pricing.js";
+import { getUnitPrice } from "../utils/pricing.js";
 
 // the sticky buy bar on phones only appears once the main add to bag button has scrolled away
 function useScrolledPast(ref) {
@@ -36,77 +36,97 @@ function useScrolledPast(ref) {
   return past;
 }
 
-// the long test as an editorial spread: the verdict as a pull quote and the close-up drawing on one side,
-// the journal on the other (a real sequence: first week, first month, long term, so an ordered list), and the
-// features the drawing points at, as things to check. all of it is written for the demo and says so
-function LongTest({ product }) {
-  if (product.notes.length === 0) {
-    return null;
+// "checked 11 december 2026" from an iso date
+function checkedOn(date) {
+  const parsed = new Date(date + "T00:00:00");
+  return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleDateString("en-MY", { day: "numeric", month: "long", year: "numeric" });
+}
+
+// where the price comes from, in one line, with the store linked
+function PriceSource({ product }) {
+  const { store, url, checked, demo } = product.source;
+  const storeLink = url ? (
+    <a href={url} target="_blank" rel="noreferrer noopener">
+      {store}
+      <span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  ) : (
+    store
+  );
+  if (demo) {
+    return (
+      <p className="price-source is-demo">
+        Demo price. {storeLink} lists no Malaysian price for this product, so this figure is for the demo only.
+      </p>
+    );
   }
-  const closeUp = product.gallery.find((item) => item.label === "Close-up") ?? product.gallery[0];
   return (
-    <section className="pdp-test" aria-labelledby="testTitle">
-      <div className="container pdp-test-inner">
-        <header className="pdp-test-head">
-          <h2 className="section-title" id="testTitle">
-            The long test
-          </h2>
-          <p className="source-note">
-            <Icon name="eye" />
-            <span>
-              Illustrative review written for this demo store. The product is fictional, so nobody has used it: these notes describe what a
-              long test would look at.
-            </span>
-          </p>
-        </header>
+    <p className="price-source">
+      List price on {storeLink}
+      {checked ? ", checked " + checkedOn(checked) : ""}.
+    </p>
+  );
+}
 
-        <div className="test-spread">
-          <div className="test-side">
-            {product.verdict && (
-              <figure className="test-verdict">
-                <blockquote>
-                  <p>{product.verdict}</p>
-                </blockquote>
-                <figcaption>The verdict, in one line</figcaption>
-              </figure>
-            )}
-
-            {closeUp && (
-              <figure className="test-figure">
-                <div className="test-plate" data-dept={departmentSlug(product.category)}>
-                  {/* the caption below describes the drawing, so the image is not read twice */}
-                  <img src={closeUp.src} alt="" loading="lazy" decoding="async" />
-                </div>
-                <figcaption>{closeUp.alt}</figcaption>
-                {product.callouts.length > 0 && (
-                  <div className="test-checks">
-                    <h3 className="test-checks-title">Worth checking</h3>
-                    <ul>
-                      {product.callouts.map((callout) => (
-                        <li key={callout.label}>{callout.label}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </figure>
-            )}
-          </div>
-          <ol className="test-log">
-            {product.notes.map((note) => (
-              <li key={note.when}>
-                <h3 className="test-when">{note.when}</h3>
-                <p className="prose">{note.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+// colour choice: swatches as radio buttons, the chosen colour named above them
+function ColourPicker({ product, value, onChange }) {
+  if (product.colours.length === 0) return null;
+  return (
+    <fieldset className="pdp-choice">
+      <legend>
+        Colour <span className="pdp-choice-value">{value}</span>
+      </legend>
+      <div className="colour-options">
+        {product.colours.map((colour) => (
+          <label key={colour.name} className="colour-option" title={colour.name}>
+            <input type="radio" name="colour" value={colour.name} checked={colour.name === value} onChange={() => onChange(colour.name)} />
+            <span className="swatch" style={{ "--swatch": colour.swatch }} />
+            <span className="visually-hidden">{colour.name}</span>
+          </label>
+        ))}
       </div>
-    </section>
+    </fieldset>
+  );
+}
+
+// configurations with their own price, as a list of radio rows
+function OptionPicker({ product, value, onChange }) {
+  if (product.options.length === 0) return null;
+  if (product.options.length === 1) {
+    return (
+      <p className="pdp-config">
+        <span className="pdp-choice-label">Configuration</span> {product.options[0].label}
+      </p>
+    );
+  }
+  return (
+    <fieldset className="pdp-choice">
+      <legend>Configuration</legend>
+      <div className="option-list">
+        {product.options.map((option) => (
+          <label key={option.label} className="option-row">
+            <input
+              type="radio"
+              name="option"
+              value={option.label}
+              checked={option.label === value}
+              onChange={() => onChange(option.label)}
+            />
+            <span className="option-label">{option.label}</span>
+            <span className="option-price price">{formatPrice(option.price)}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
 function ProductDetail({ product }) {
   const { products } = useCatalog();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // the colour can come from the link (a card shows the colour you picked there)
+  const [choice, setChoice] = useState(() => cleanChoice(product, { colour: searchParams.get("colour") }));
+  const colour = product.colours.find((item) => item.name === choice.colour);
   const { add, getQuantity } = useCart();
   const { has, toggle } = useWishlist();
   const { has: isCompared, toggle: toggleCompare } = useCompare();
@@ -115,7 +135,7 @@ function ProductDetail({ product }) {
   const actionsRef = useRef(null);
   const showBuyBar = useScrolledPast(actionsRef);
 
-  const salePrice = getSalePrice(product);
+  const unitPrice = getUnitPrice(product, choice.option);
   const outOfStock = product.stock === 0;
   const inBag = getQuantity(product.id);
   // you can only add what is left after the bag
@@ -127,10 +147,10 @@ function ProductDetail({ product }) {
   const department = DEPARTMENTS.find((item) => item.categories.includes(product.category));
   const related = useMemo(() => getRelated(products, product, RELATED_LIMIT, DEPARTMENTS), [products, product]);
   const recentOthers = recent.filter((item) => item.id !== product.id).slice(0, 4);
-  const specs = product.specs ? Object.entries(product.specs) : [];
+  const specs = Object.entries(product.specs);
   const canAdd = !outOfStock && maxAddable > 0;
 
-  usePageTitle(product.name, product.description);
+  usePageTitle(fullName(product), product.description);
   useProductSeo(product);
 
   // save the product as recently viewed
@@ -140,13 +160,26 @@ function ProductDetail({ product }) {
   }, [product.id, addViewed]);
 
   function handleAdd() {
-    if (add(product.id, quantity)) {
+    if (add(product.id, quantity, choice)) {
       setQuantity(1);
     }
   }
 
+  // keep the chosen colour in the link, so it can be shared (replacing, not adding, a history entry)
+  function chooseColour(name) {
+    setChoice((current) => ({ ...current, colour: name }));
+    const next = new URLSearchParams(searchParams);
+    if (name === product.colours[0]?.name) next.delete("colour");
+    else next.set("colour", name);
+    setSearchParams(next, { replace: true });
+  }
+
+  const choiceText = [colour && product.colours.length > 1 ? colour.name : null, product.options.length > 1 ? choice.option : null]
+    .filter(Boolean)
+    .join(", ");
+
   const shippingText =
-    salePrice >= FREE_SHIPPING_LIMIT
+    unitPrice >= FREE_SHIPPING_LIMIT
       ? "Free delivery anywhere in Malaysia."
       : "Free delivery from " + formatPrice(FREE_SHIPPING_LIMIT) + ", otherwise a flat " + formatPrice(SHIPPING_FEE) + ".";
 
@@ -174,22 +207,29 @@ function ProductDetail({ product }) {
       </div>
 
       <div className="container pdp-layout">
-        <ProductGallery product={product} />
+        <ProductGallery product={product} colour={colour} />
 
         <div className="pdp-buy">
+          <p className="pdp-brand">
+            <Link to={"/shop?brand=" + encodeURIComponent(product.brand)}>{product.brand}</Link>
+          </p>
           <h1 className="pdp-title" id="productTitle">
             {product.name}
           </h1>
           <div className="pdp-price">
-            <PriceDisplay product={product} showBadge />
-            {product.discount > 0 && <p className="save-text">You save {formatPrice(getSavings(product))}</p>}
+            <PriceDisplay product={product} option={choice.option} />
+            <PriceSource product={product} />
           </div>
-          {product.verdict && (
-            <p className="pdp-verdict">
-              <span className="marker">{product.verdict}</span>
-            </p>
-          )}
           <p className="pdp-description">{product.description}</p>
+
+          <div className="pdp-choices">
+            <ColourPicker product={product} value={choice.colour} onChange={chooseColour} />
+            <OptionPicker
+              product={product}
+              value={choice.option}
+              onChange={(label) => setChoice((current) => ({ ...current, option: label }))}
+            />
+          </div>
 
           <div className="pdp-status">
             <StockText product={product} />
@@ -209,7 +249,7 @@ function ProductDetail({ product }) {
                 "All stock is in your bag"
               ) : (
                 <>
-                  Add to bag <span className="pdp-add-total">{formatPrice(salePrice * quantity)}</span>
+                  Add to bag <span className="pdp-add-total">{formatPrice(unitPrice * quantity)}</span>
                 </>
               )}
             </button>
@@ -223,6 +263,7 @@ function ProductDetail({ product }) {
               <span className="visually-hidden">{inWishlist ? "Remove from wishlist" : "Add to wishlist"}</span>
             </button>
           </div>
+          {choiceText && <p className="pdp-choice-summary">Adds {choiceText}</p>}
 
           <button
             type="button"
@@ -240,35 +281,49 @@ function ProductDetail({ product }) {
             </li>
             <li>
               <Icon name="return" />
-              14-day returns and a 1-year warranty.
+              14-day returns. Warranty as offered by {product.brand} in Malaysia.
+            </li>
+            <li>
+              <Icon name="shield" />
+              Demo store: nothing is charged or shipped.
             </li>
           </ul>
-
-          <RatingNote rating={product.rating} />
         </div>
       </div>
 
-      <LongTest product={product} />
-
-      {specs.length > 0 && (
-        <section className="container pdp-specs" aria-labelledby="specsTitle">
-          <div className="pdp-specs-head">
-            <h2 className="section-title section-title-small" id="specsTitle">
+      <section className="container pdp-details" aria-labelledby="specsTitle">
+        {product.highlights.length > 0 && (
+          <div className="pdp-highlights">
+            <h2 className="pdp-details-title" id="highlightsTitle">
+              Worth knowing
+            </h2>
+            <ul aria-labelledby="highlightsTitle">
+              {product.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {specs.length > 0 && (
+          <div className="pdp-specs">
+            <h2 className="pdp-details-title" id="specsTitle">
               Specifications
             </h2>
-            <p className="pdp-specs-lead">The numbers behind the notes.</p>
-            <p className="source-note">Sample specifications for a fictional product, not measured results.</p>
+            <dl className="spec-table">
+              {specs.map(([term, detail]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="source-note">
+              From {product.brand}&rsquo;s published specifications. The full list is on {product.source.store || product.brand}&rsquo;s own
+              page.
+            </p>
           </div>
-          <dl className="spec-table">
-            {specs.map(([term, detail]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
+        )}
+      </section>
 
       <ProductComparison product={product} products={products} />
 
@@ -297,7 +352,7 @@ function ProductDetail({ product }) {
       <div className={"mobile-buy-bar" + (showBuyBar ? " is-shown" : "")} aria-hidden={!showBuyBar} inert={!showBuyBar}>
         <span className="mobile-buy-name">
           {product.name}
-          <span className="price">{formatPrice(salePrice)}</span>
+          <span className="price">{formatPrice(unitPrice)}</span>
         </span>
         <button type="button" className="btn btn-primary" onClick={handleAdd} disabled={!canAdd}>
           {outOfStock ? "Out of stock" : maxAddable === 0 ? "All in your bag" : "Add to bag"}

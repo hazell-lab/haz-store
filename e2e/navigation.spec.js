@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import { openPage, watchErrors } from "./helpers.js";
 
 const routes = [
-  { path: "/", heading: /technology, edited/i },
-  { path: "/shop", heading: /shop all products/i },
-  { path: "/product/1", heading: "Nova Wireless Headphones" },
+  { path: "/", heading: "Haz Store, a demo electronics store" },
+  { path: "/shop", heading: "The shop" },
+  { path: "/product/1", heading: "AirPods Pro 3" },
   { path: "/cart", heading: /bag/i },
   { path: "/wishlist", heading: /wishlist|saved/i },
   { path: "/checkout", heading: "Almost yours." },
@@ -26,10 +26,10 @@ test("unknown links show the 404 page", async ({ page }) => {
 
 test("focus moves to the new page heading after navigation", async ({ page }) => {
   await openPage(page, "/shop");
-  await page.locator("main").getByRole("link", { name: "Nova Wireless Headphones" }).first().click();
-  await expect(page.locator("main h1")).toHaveText("Nova Wireless Headphones");
+  await page.locator("main").getByRole("link", { name: "WH-1000XM6" }).first().click();
+  await expect(page.locator("main h1")).toHaveText("WH-1000XM6");
   await expect(page.locator("main h1")).toBeFocused();
-  await expect(page).toHaveTitle("Nova Wireless Headphones | Haz Store");
+  await expect(page).toHaveTitle("Sony WH-1000XM6 | Haz Store");
 });
 
 test("serves robots.txt and a sitemap with every product", async ({ request }) => {
@@ -40,7 +40,7 @@ test("serves robots.txt and a sitemap with every product", async ({ request }) =
 });
 
 test("the page never scrolls sideways", async ({ page }) => {
-  for (const path of ["/", "/shop", "/product/1", "/product/4", "/checkout"]) {
+  for (const path of ["/", "/shop", "/product/1", "/product/12", "/checkout"]) {
     await openPage(page, path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);

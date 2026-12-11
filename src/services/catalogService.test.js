@@ -1,23 +1,25 @@
 import { describe, expect, it, vi } from "vitest";
 import { fetchCatalog, normalizeCatalog, withBase } from "./catalogService.js";
 
+const base = { name: "A", brand: "Acme", category: "Mice", price: 10, discount: 0, stock: 1, image: "/a.webp", description: "x" };
+
 describe("catalog service", () => {
   it("drops products with missing fields", () => {
     const result = normalizeCatalog({
       categories: [{ name: "Mice" }, { nope: true }],
       products: [
-        { id: 1, name: "A", category: "Mice", price: 10, discount: 0, rating: 4, stock: 1, image: "/a.jpg", description: "x" },
+        { ...base, id: 1 },
         { id: "2", name: "B" },
+        { ...base, id: 3, brand: "" },
       ],
     });
-    expect(result.products).toHaveLength(1);
+    expect(result.products.map((p) => p.id)).toEqual([1]);
     expect(result.products[0].featured).toBe(false);
     // a category without a department is its own department
     expect(result.categories).toEqual([{ name: "Mice", department: "Mice" }]);
   });
 
   it("keeps text specs and drops malformed ones", () => {
-    const base = { name: "A", category: "Mice", price: 10, discount: 0, rating: 4, stock: 1, image: "/a.jpg", description: "x" };
     const result = normalizeCatalog({
       categories: [{ name: "Mice" }],
       products: [
@@ -26,42 +28,60 @@ describe("catalog service", () => {
         { ...base, id: 3 },
       ],
     });
-    expect(result.products[0].specs).toEqual({ Weight: "86 g" });
-    expect(result.products[1].specs).toBeUndefined();
-    expect(result.products[2].specs).toBeUndefined();
+    expect(result.products.map((p) => p.specs)).toEqual([{ Weight: "86 g" }, {}, {}]);
   });
 
-  it("keeps the gallery, notes and verdict, and fills in safe defaults", () => {
-    const base = { name: "A", category: "Mice", price: 10, discount: 0, rating: 4, stock: 1, image: "/a.svg", description: "x" };
+  it("keeps colours, configurations, views and the price source, with safe defaults", () => {
     const result = normalizeCatalog({
       categories: [{ name: "Mice", department: "Desk" }],
       products: [
         {
           ...base,
           id: 1,
-          gallery: [{ src: "/a-detail.svg", alt: "Close-up" }, { src: "/no-alt.svg" }],
-          notes: [
-            { when: "First week", text: "Fit" },
-            { when: "", text: "x" },
+          price: 999,
+          imageFit: "cover",
+          colours: [
+            { name: "Black", swatch: "#111", image: "/black.webp", imageAlt: "Black mouse" },
+            { name: "White" },
+            { swatch: "#fff" },
           ],
-          verdict: "Good",
-          shareImage: "/a.png",
-          callouts: [
-            { x: 40, y: 60, label: "Switch" },
-            { x: 140, y: 10, label: "Off the plate" },
+          options: [
+            { label: "Wired", price: 149 },
+            { label: "Wireless", price: 249 },
+            { label: "Broken", price: "x" },
           ],
+          gallery: [{ src: "/side.webp", alt: "Side view", label: "Side" }, { src: "/no-alt.webp" }],
+          highlights: ["Light", "", 4],
+          added: "2026-11-02",
+          source: { store: "Acme Malaysia", url: "https://acme.example/my", checked: "2026-12-11", demo: false },
         },
-        { ...base, id: 2 },
+        { ...base, id: 2, added: "soon" },
       ],
     });
     const [full, bare] = result.products;
-    expect(result.categories[0].department).toBe("Desk");
-    expect(full.gallery).toEqual([{ src: "/a-detail.svg", alt: "Close-up", label: "Close-up" }]);
-    expect(full.notes).toEqual([{ when: "First week", text: "Fit" }]);
-    expect(full.verdict).toBe("Good");
-    expect(full.shareImage).toBe("/a.png");
-    expect(full.callouts).toEqual([{ x: 40, y: 60, label: "Switch" }]);
-    expect(bare).toMatchObject({ gallery: [], notes: [], callouts: [], verdict: "", imageAlt: "A", shareImage: "/a.svg" });
+    expect(full.price).toBe(149);
+    expect(full.options).toEqual([
+      { label: "Wired", price: 149 },
+      { label: "Wireless", price: 249 },
+    ]);
+    expect(full.colours).toEqual([
+      { name: "Black", swatch: "#111", image: "/black.webp", imageAlt: "Black mouse" },
+      { name: "White", swatch: "#8a8f8c", image: "/a.webp", imageAlt: "A in White" },
+    ]);
+    expect(full.gallery).toEqual([{ src: "/side.webp", alt: "Side view", label: "Side" }]);
+    expect(full.highlights).toEqual(["Light"]);
+    expect(full.imageFit).toBe("cover");
+    expect(full.source).toEqual({ store: "Acme Malaysia", url: "https://acme.example/my", checked: "2026-12-11", demo: false });
+    expect(bare).toMatchObject({
+      colours: [],
+      options: [],
+      gallery: [],
+      highlights: [],
+      imageFit: "contain",
+      imageAlt: "Acme A",
+      added: "2026-01-01",
+      source: { store: "", demo: true },
+    });
   });
 
   it("rejects data with the wrong shape", () => {
@@ -74,8 +94,8 @@ describe("catalog service", () => {
   });
 
   it("adds the base path to root image paths", () => {
-    expect(withBase("/assets/products/a.svg", "/haz-store/")).toBe("/haz-store/assets/products/a.svg");
-    expect(withBase("/assets/products/a.svg", "/")).toBe("/assets/products/a.svg");
+    expect(withBase("/assets/products/a.webp", "/haz-store/")).toBe("/haz-store/assets/products/a.webp");
+    expect(withBase("/assets/products/a.webp", "/")).toBe("/assets/products/a.webp");
     expect(withBase("https://cdn.example.com/a.webp", "/haz-store/")).toBe("https://cdn.example.com/a.webp");
     expect(withBase("//cdn.example.com/a.webp", "/haz-store/")).toBe("//cdn.example.com/a.webp");
   });

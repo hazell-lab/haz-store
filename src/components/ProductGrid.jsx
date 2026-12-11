@@ -14,7 +14,7 @@ export function ProductGrid({ products, className = "", emptyIcon = "search", em
   useLayoutEffect(() => {
     latest.current = { add, toggle };
   });
-  const handleAdd = useCallback((id, quantity) => latest.current.add(id, quantity), []);
+  const handleAdd = useCallback((id, quantity, choice) => latest.current.add(id, quantity, choice), []);
   const handleToggle = useCallback((id) => latest.current.toggle(id), []);
 
   if (products.length === 0) {

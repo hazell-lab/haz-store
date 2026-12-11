@@ -5,6 +5,7 @@ import { useCart } from "../hooks/useCart.js";
 import { useOrders } from "../hooks/useOrders.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
 import { ROUTE_META } from "../utils/routeMeta.js";
+import { describeChoice } from "../utils/cart.js";
 import { formatPrice } from "../utils/format.js";
 
 const dateFormat = new Intl.DateTimeFormat("en-MY", {
@@ -27,16 +28,19 @@ function OrderCard({ order, onBuyAgain }) {
               {order.number}
             </h2>
             <p className="order-card-date">
-              <time dateTime={order.date}>{dateFormat.format(new Date(order.date))}</time> · {itemCount}{" "}
-              {itemCount === 1 ? "item" : "items"} · {order.payment}
+              <time dateTime={order.date}>{dateFormat.format(new Date(order.date))}</time>, {itemCount} {itemCount === 1 ? "item" : "items"}
+              , {order.payment} (demo)
             </p>
           </div>
           <p className="order-card-total">{formatPrice(order.total)}</p>
         </header>
         <ul className="order-card-items">
-          {order.items.map((item) => (
-            <li key={item.id}>
-              <Link to={"/product/" + item.id}>{item.name}</Link>
+          {order.items.map((item, index) => (
+            <li key={item.id + "-" + index}>
+              <Link to={"/product/" + item.id}>
+                {item.name}
+                {describeChoice(item) && <span className="order-card-choice"> ({describeChoice(item)})</span>}
+              </Link>
               <span>
                 {item.quantity} × {formatPrice(item.unitPrice)}
               </span>

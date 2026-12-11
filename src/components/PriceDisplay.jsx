@@ -1,21 +1,14 @@
 import { formatPrice } from "../utils/format.js";
-import { getDealLabel, getSalePrice } from "../utils/pricing.js";
+import { getUnitPrice, hasPriceRange } from "../utils/pricing.js";
 
-// sale price, with the old price when discounted
-export function PriceDisplay({ product, showBadge = false }) {
-  const salePrice = getSalePrice(product);
-  const onSale = product.discount > 0;
-
+// the price, with "from" when the configurations cost different amounts
+// option: the chosen configuration's label, for the exact price on a product page
+export function PriceDisplay({ product, option = null, className = "" }) {
+  const exact = option !== null || !hasPriceRange(product);
   return (
-    <div className="price-row">
-      <span className={"price" + (onSale ? " is-sale" : "")}>{formatPrice(salePrice)}</span>
-      {onSale && (
-        <span className="old-price">
-          <span className="visually-hidden">was </span>
-          {formatPrice(product.price)}
-        </span>
-      )}
-      {onSale && showBadge && <span className="badge badge-inline">{getDealLabel(product)}</span>}
-    </div>
+    <p className={("price-row " + className).trim()}>
+      {!exact && <span className="price-from">From </span>}
+      <span className="price">{formatPrice(getUnitPrice(product, option))}</span>
+    </p>
   );
 }

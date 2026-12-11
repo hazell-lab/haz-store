@@ -51,7 +51,7 @@ describe("demo checkout", () => {
     await screen.findByRole("button", { name: /place demo order/i });
     await fillForm(user);
     await user.click(screen.getByRole("radio", { name: /online banking/i }));
-    expect(screen.getByRole("button", { name: /place demo order/i })).toHaveTextContent("RM209.20");
+    expect(screen.getByRole("button", { name: /place demo order/i })).toHaveTextContent("RM1,014.00");
 
     await user.click(screen.getByRole("button", { name: /place demo order/i }));
     expect(screen.getByRole("button", { name: /placing demo order/i })).toBeDisabled();
@@ -64,7 +64,7 @@ describe("demo checkout", () => {
     // storage is written in effects, which can run after the confirmation is on screen
     await waitFor(() => expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.cart))).toEqual([]));
     await waitFor(() =>
-      expect(JSON.parse(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder))).toMatchObject({ name: "Test Buyer", total: 209.2 }),
+      expect(JSON.parse(window.sessionStorage.getItem(STORAGE_KEYS.lastOrder))).toMatchObject({ name: "Test Buyer", total: 1014 }),
     );
   });
 
@@ -74,7 +74,7 @@ describe("demo checkout", () => {
       name: "Test Buyer",
       email: "test@example.com",
       payment: "Online banking",
-      total: 209.2,
+      total: 1014,
       items: 1,
     };
     window.sessionStorage.setItem(STORAGE_KEYS.lastOrder, JSON.stringify(saved));

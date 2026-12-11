@@ -5,14 +5,15 @@ import { CatalogGate } from "../components/CatalogGate.jsx";
 import { FormField } from "../components/FormField.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
-import { DEMO_ORDER_DELAY, DEMO_PROMO, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS, departmentSlug } from "../config.js";
+import { DEMO_ORDER_DELAY, DEMO_PROMO, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS } from "../config.js";
 import { useToast } from "../context/ToastContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { useOrders } from "../hooks/useOrders.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
 import { ROUTE_META } from "../utils/routeMeta.js";
 import { formatPrice } from "../utils/format.js";
-import { getCartTotals } from "../utils/cart.js";
+import { describeChoice, getCartTotals } from "../utils/cart.js";
+import { fullName } from "../utils/catalog.js";
 import { checkPromoCode, createOrderRecord } from "../utils/orders.js";
 import { CHECKOUT_FIELDS, createOrderNumber, validateCheckout, validateField } from "../utils/validation.js";
 
@@ -404,15 +405,16 @@ function CheckoutContent() {
           <div className={"summary-body" + (summaryOpen ? " is-open" : "")} id="summaryBody">
             <ul className="summary-list">
               {lines.map((line) => (
-                <li className="summary-item" key={line.id}>
-                  <div className="summary-thumb" data-dept={departmentSlug(line.product.category)}>
-                    <ProductImage src={line.product.image} alt="" />
+                <li className="summary-item" key={line.key}>
+                  <div className={"summary-thumb" + (line.product.imageFit === "cover" ? " is-cover" : "")}>
+                    <ProductImage src={line.image} alt="" />
                     <span className="summary-qty" aria-hidden="true">
                       {line.quantity}
                     </span>
                   </div>
                   <span className="summary-name">
-                    {line.product.name}
+                    {fullName(line.product)}
+                    {describeChoice(line) && <span className="summary-unit">{describeChoice(line)}</span>}
                     {/* the badge on the drawing shows the quantity, so it is only spoken here */}
                     <span className="visually-hidden">, quantity {line.quantity}</span>
                     <span className="summary-unit">{formatPrice(line.unitPrice)} each</span>

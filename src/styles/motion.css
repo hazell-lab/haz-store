@@ -1,8 +1,13 @@
 /* 10. motion */
-/* loading state: images fade in once loaded, the plate shimmers until then */
+/* loading state: photos fade in once loaded, the field shimmers until then */
 .js .product-media img,
 .js .cart-thumb img,
-.js .zoom-frame img {
+.js .summary-thumb img,
+.js .zoom-frame img,
+.js .window-image img,
+.js .dept-thumb img,
+.js .collection-item img,
+.js .compare-plate img {
     opacity: 0;
     transition:
         opacity var(--dur-3) var(--ease),
@@ -11,15 +16,21 @@
 
 .js .product-media img.is-loaded,
 .js .cart-thumb img.is-loaded,
-.js .zoom-frame img.is-loaded {
+.js .summary-thumb img.is-loaded,
+.js .zoom-frame img.is-loaded,
+.js .window-image img.is-loaded,
+.js .dept-thumb img.is-loaded,
+.js .collection-item img.is-loaded,
+.js .compare-plate img.is-loaded {
     opacity: 1;
 }
 
-.product-media:has(img:not(.is-loaded))::after {
+.product-media:has(img:not(.is-loaded))::after,
+.window-field:has(img:not(.is-loaded))::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--paper) 45%, transparent) 50%, transparent 70%);
     background-size: 220% 100%;
     animation: shimmer 1.4s linear infinite;
     pointer-events: none;

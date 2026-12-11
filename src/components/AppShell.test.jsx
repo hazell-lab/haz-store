@@ -30,19 +30,19 @@ describe("header", () => {
     await user.click(screen.getByRole("button", { name: "Search products" }));
     const input = screen.getByRole("combobox");
     expect(input).toHaveFocus();
-    await user.type(input, "nova");
+    await user.type(input, "galaxy");
     expect(screen.getAllByRole("option").length).toBeGreaterThan(1);
     await user.keyboard("{Enter}");
-    expect(screen.getByTestId("location")).toHaveTextContent("/shop?q=nova");
+    expect(screen.getByTestId("location")).toHaveTextContent("/shop?q=galaxy");
     expect(await screen.findByText(/products match/)).toBeInTheDocument();
   });
 
   it("opens a product from the suggestions with the keyboard", async () => {
     const { user } = renderApp("/");
     await user.click(screen.getByRole("button", { name: "Search products" }));
-    await user.type(screen.getByRole("combobox"), "aero slim");
+    await user.type(screen.getByRole("combobox"), "macbook air");
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(await screen.findByRole("heading", { level: 1, name: "Aero Slim Laptop 14" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "MacBook Air 13-inch (M5)" })).toBeInTheDocument();
   });
 
   it("opens and closes the mobile menu", async () => {
@@ -63,7 +63,7 @@ describe("header", () => {
   });
 
   it("marks a department link as current when the shop shows exactly that department", async () => {
-    renderApp("/shop?category=Keyboards,Mice,Accessories");
+    renderApp("/shop?category=Keyboards,Mice");
     await screen.findByRole("heading", { level: 1 });
     const nav = within(screen.getByRole("navigation", { name: "Main navigation" }));
     expect(nav.getByRole("link", { name: "Desk" })).toHaveAttribute("aria-current", "location");
@@ -73,55 +73,61 @@ describe("header", () => {
 });
 
 describe("home page", () => {
-  it("only shows sections the data supports", async () => {
+  it("opens with a product in the window and only shows sections the data supports", async () => {
     renderApp("/");
-    expect(screen.getByRole("heading", { level: 1, name: "Technology, edited." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "A desk that gets out of the way." })).toBeInTheDocument();
-    // the desk editorial lists its three products with links to their pages
-    const desk = within(screen.getByRole("region", { name: "A desk that gets out of the way." }));
-    expect(desk.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-      expect.stringContaining("Aero Slim Laptop 14"),
-      expect.stringContaining("Keystone Mechanical Keyboard"),
-      expect.stringContaining("Glide Wireless Mouse"),
-    ]);
-    expect(desk.getByRole("link", { name: /Glide Wireless Mouse/ })).toHaveAttribute("href", "/product/13");
-    expect(screen.queryByText(/new arrivals|best sellers/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Haz Store, a demo electronics store" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "AirPods Max 2" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Four departments" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "New in" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Prices you can check" })).toBeInTheDocument();
+    // no invented sales or best sellers
+    expect(screen.queryByText(/best sellers|% off|limited deal/i)).not.toBeInTheDocument();
     // recently viewed stays hidden until a product is opened
     expect(screen.queryByRole("heading", { name: "Recently viewed" })).not.toBeInTheDocument();
   });
 
-  it("tells one editor's pick in full and adds it to the bag from the home page", async () => {
+  it("changes the product in the window when another is chosen", async () => {
     const { user } = renderApp("/");
-    const picks = within(screen.getByRole("region", { name: "Editor's picks" }));
-    // the lead pick quotes the first stage of its long test
-    expect(picks.getByText("First week")).toBeInTheDocument();
-    await user.click(picks.getByRole("button", { name: "Add to bag: Nova Wireless Headphones" }));
-    expect(picks.getByRole("button", { name: "Added to bag: Nova Wireless Headphones" })).toBeInTheDocument();
-    expect(JSON.parse(window.localStorage.getItem("HazStoreCart"))).toEqual([{ id: 1, quantity: 1 }]);
-    // the three short picks link to their pages
-    expect(picks.getAllByRole("listitem")).toHaveLength(3);
+    const index = within(screen.getByRole("navigation", { name: "In the window" }));
+    const sony = index.getByRole("button", { name: /WH-1000XM6/ });
+    await user.click(sony);
+    expect(sony).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { level: 2, name: "WH-1000XM6" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add to bag: WH-1000XM6" }));
+    expect(JSON.parse(window.localStorage.getItem("HazStore3Cart"))).toEqual([{ id: 3, colour: "Black", option: null, quantity: 1 }]);
   });
 
-  it("lists offers with their saving and the long test as three stages", async () => {
+  it("indexes the four departments with their product counts", async () => {
     renderApp("/");
-    const offers = within(screen.getByRole("region", { name: "Current offers" }));
-    expect(offers.getAllByRole("listitem")).toHaveLength(4);
-    expect(offers.getByText("Save RM49.80")).toBeInTheDocument();
-    const story = within(screen.getByRole("region", { name: "How the long test works" }));
-    expect(story.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
-      "Setting it up",
-      "Living with it",
-      "Keeping it",
+    const links = within(screen.getByRole("region", { name: "Four departments" })).getAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual([
+      expect.stringContaining("6 products"),
+      expect.stringContaining("4 products"),
+      expect.stringContaining("6 products"),
+      expect.stringContaining("4 products"),
     ]);
+    expect(links[3]).toHaveAttribute("href", "/shop?category=Keyboards,Mice");
   });
 
-  it("switches spotlight products with the arrow keys", async () => {
+  it("adds a whole collection to the bag", async () => {
     const { user } = renderApp("/");
-    const tabs = screen.getAllByRole("tab");
-    await user.click(tabs[0]);
-    await user.keyboard("{ArrowRight}");
-    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-    expect(tabs[1]).toHaveFocus();
+    const desk = within(screen.getByRole("article", { name: "A quiet desk" }));
+    expect(desk.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Apple MacBook Air 13-inch (M5)"),
+      expect.stringContaining("Logitech MX Keys S"),
+      expect.stringContaining("Logitech MX Master 4"),
+    ]);
+    expect(desk.getByText("RM6,547.00")).toBeInTheDocument();
+    await user.click(desk.getByRole("button", { name: "Add all 3 to bag" }));
+    expect(JSON.parse(window.localStorage.getItem("HazStore3Cart")).map((line) => line.id)).toEqual([7, 18, 17]);
+  });
+
+  it("says where every price comes from, and which are demo prices", async () => {
+    renderApp("/");
+    const table = within(screen.getByRole("table", { name: "Where each price comes from" }));
+    const logitech = table.getByRole("row", { name: /Logitech Malaysia/ });
+    expect(logitech).toHaveTextContent("Demo price");
+    expect(table.getByRole("row", { name: /Apple Malaysia/ })).toHaveTextContent("List price");
   });
 
   it("shows a 404 page for unknown routes", async () => {

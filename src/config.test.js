@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEPARTMENTS, departmentSlug, departmentUrl } from "./config.js";
+import { existsSync } from "node:fs";
+import { COLLECTIONS, DEPARTMENTS, departmentUrl } from "./config.js";
 
 const catalog = JSON.parse(readFileSync("public/data/products.json", "utf8"));
 
@@ -12,26 +13,47 @@ describe("departments", () => {
   });
 
   it("link to the shop with their categories", () => {
-    expect(departmentUrl(DEPARTMENTS[3])).toBe("/shop?category=Keyboards,Mice,Accessories");
+    expect(departmentUrl(DEPARTMENTS[3])).toBe("/shop?category=Keyboards,Mice");
     expect(departmentUrl(DEPARTMENTS[2])).toBe("/shop?category=Smartphones,Smartwatches");
-  });
-
-  it("name the department of a category, for the plate tint", () => {
-    expect(departmentSlug("Headphones")).toBe("audio");
-    expect(departmentSlug("Smartwatches")).toBe("phones");
-    expect(departmentSlug("Mice")).toBe("desk");
-    expect(departmentSlug("Toasters")).toBeUndefined();
   });
 });
 
 describe("catalog content", () => {
-  it("gives every product a drawing, a close-up, a share image and labelled notes", () => {
+  it("gives every product a brand, a photo that exists, specifications and a price source", () => {
     for (const product of catalog.products) {
-      expect(product.image).toMatch(/^\/assets\/products\/product-\d+\.svg$/);
-      expect(product.gallery[0].src).toMatch(/-detail\.svg$/);
-      expect(product.shareImage).toMatch(/\.png$/);
-      expect(product.verdict.length).toBeGreaterThan(10);
-      expect(product.notes).toHaveLength(3);
+      expect(product.brand.length).toBeGreaterThan(1);
+      expect(product.image).toMatch(/^\/assets\/products\/[a-z0-9-]+\.webp$/);
+      expect(existsSync("public" + product.image)).toBe(true);
+      for (const colour of product.colours) {
+        expect(existsSync("public" + colour.image)).toBe(true);
+        expect(colour.imageAlt.length).toBeGreaterThan(10);
+      }
+      for (const view of product.gallery) {
+        expect(existsSync("public" + view.src)).toBe(true);
+      }
+      expect(Object.keys(product.specs).length).toBeGreaterThanOrEqual(5);
+      expect(product.source.store.length).toBeGreaterThan(2);
+      expect(product.source.url).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("invents no discounts or ratings", () => {
+    for (const product of catalog.products) {
+      expect(product.discount).toBe(0);
+      expect(product).not.toHaveProperty("rating");
+    }
+  });
+
+  it("starts each product at its lowest configuration", () => {
+    for (const product of catalog.products.filter((item) => item.options)) {
+      expect(product.price).toBe(Math.min(...product.options.map((option) => option.price)));
+    }
+  });
+
+  it("builds the home page collections from products that exist", () => {
+    const ids = catalog.products.map((product) => product.id);
+    for (const collection of COLLECTIONS) {
+      expect(collection.ids.every((id) => ids.includes(id))).toBe(true);
     }
   });
 });

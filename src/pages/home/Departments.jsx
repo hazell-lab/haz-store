@@ -12,7 +12,7 @@ export function Departments({ products }) {
         return (
           <li key={department.name}>
             <Link className="department-card" to={departmentUrl(department)}>
-              <span className="department-plate" aria-hidden="true">
+              <span className="department-plate" data-dept={department.slug} aria-hidden="true">
                 {cover && <ProductImage src={cover.image} alt="" />}
               </span>
               <span className="department-name">{department.name}</span>

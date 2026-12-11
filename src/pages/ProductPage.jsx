@@ -10,7 +10,7 @@ import { QuantitySelector } from "../components/QuantitySelector.jsx";
 import { RatingNote } from "../components/Rating.jsx";
 import { EmptyState } from "../components/States.jsx";
 import { StockText } from "../components/StockText.jsx";
-import { DEPARTMENTS, FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE, departmentUrl } from "../config.js";
+import { DEPARTMENTS, FREE_SHIPPING_LIMIT, RELATED_LIMIT, SHIPPING_FEE, departmentUrl, departmentSlug } from "../config.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../hooks/useCart.js";
 import { usePageTitle, useProductSeo } from "../hooks/usePageMeta.js";
@@ -73,7 +73,7 @@ function LongTest({ product }) {
 
             {closeUp && (
               <figure className="test-figure">
-                <div className="test-plate">
+                <div className="test-plate" data-dept={departmentSlug(product.category)}>
                   {/* the caption below describes the drawing, so the image is not read twice */}
                   <img src={closeUp.src} alt="" loading="lazy" decoding="async" />
                 </div>

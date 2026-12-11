@@ -50,7 +50,7 @@
 .drawer-header h3 {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: var(--space-3);
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--fs-h3);
@@ -105,7 +105,7 @@
     display: grid;
     place-items: center;
     border-radius: var(--radius-control);
-    background: radial-gradient(circle at 50% 45%, var(--plate-glow), var(--plate) 75%);
+    --plate-reach: 75%;
 }
 
 .cart-thumb img {
@@ -117,12 +117,12 @@
 .cart-item-info {
     display: grid;
     align-content: start;
-    gap: 4px;
+    gap: var(--space-1);
     min-width: 0;
 }
 
 .cart-item-name {
-    font-size: 1rem;
+    font-size: var(--fs-body);
     font-weight: 600;
     line-height: 1.35;
 }
@@ -188,7 +188,7 @@
     bottom: max(24px, env(safe-area-inset-bottom));
     z-index: 150;
     display: grid;
-    gap: 8px;
+    gap: var(--space-2);
     justify-items: center;
     transform: translateX(-50%);
     width: min(460px, calc(100% - 24px));
@@ -209,7 +209,7 @@ body:has(.drawer.open) .toast-container {
 .toast {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-2);
     width: 100%;
     padding: 4px 4px 4px 18px;
     border-radius: var(--radius-panel);
@@ -219,7 +219,7 @@ body:has(.drawer.open) .toast-container {
     font-size: var(--fs-sm);
     font-weight: 500;
     pointer-events: auto;
-    animation: toast-in 320ms var(--ease-out) both;
+    animation: toast-in var(--dur-2) var(--ease-out) both;
 }
 
 .toast-message {
@@ -285,7 +285,7 @@ body:has(.drawer.open) .toast-container {
 @media (max-width: 600px) {
     .cart-item {
         grid-template-columns: 72px 1fr auto;
-        gap: 14px;
+        gap: var(--space-3);
     }
 
     .cart-thumb {

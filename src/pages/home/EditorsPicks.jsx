@@ -5,6 +5,7 @@ import { PriceDisplay } from "../../components/PriceDisplay.jsx";
 import { ProductImage } from "../../components/ProductImage.jsx";
 import { useCart } from "../../hooks/useCart.js";
 import { SectionHeader } from "./SectionHeader.jsx";
+import { departmentSlug } from "../../config.js";
 
 // one pick told at length (drawing, verdict and what its first week is about), then three told briefly
 export function EditorsPicks({ products }) {
@@ -44,7 +45,7 @@ export function EditorsPicks({ products }) {
         />
         <div className="picks-layout">
           <article className="pick-lead">
-            <Link className="pick-lead-plate" to={leadUrl} tabIndex={-1} aria-hidden="true">
+            <Link className="pick-lead-plate" data-dept={departmentSlug(lead.category)} to={leadUrl} tabIndex={-1} aria-hidden="true">
               <ProductImage src={lead.image} alt="" />
             </Link>
             <div className="pick-lead-text">
@@ -82,7 +83,7 @@ export function EditorsPicks({ products }) {
             {others.map((product) => (
               <li key={product.id}>
                 <Link className="pick-row" to={"/product/" + product.id}>
-                  <span className="pick-row-plate" aria-hidden="true">
+                  <span className="pick-row-plate" data-dept={departmentSlug(product.category)} aria-hidden="true">
                     <ProductImage src={product.image} alt="" />
                   </span>
                   <span className="pick-row-text">

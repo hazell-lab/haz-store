@@ -7,7 +7,7 @@ import {
   SpotlightTabsPlaceholder,
   useSpotlight,
 } from "../../components/Spotlight.jsx";
-import { SPOTLIGHT_LIMIT } from "../../config.js";
+import { SPOTLIGHT_LIMIT, departmentSlug } from "../../config.js";
 import { pickSpotlight } from "../../utils/catalog.js";
 
 // a cover on the test bench: the statement across the top as a masthead, the product on test standing
@@ -19,11 +19,12 @@ export function Hero({ products, loading }) {
   return (
     <section className="hero" id="home" aria-labelledby="heroTitle">
       <div className="container">
-        <div className="hero-bench">
+        <div className="hero-bench" data-dept={spotlight.product ? departmentSlug(spotlight.product.category) : undefined}>
           <h1 className="hero-title" id="heroTitle">
             Technology, edited.
           </h1>
           <div className="hero-text">
+            <p className="hero-pitch">Plain verdicts on twenty products.</p>
             <p className="hero-lead">
               Twenty everyday products, each with a plain verdict and notes on what matters after a year of use, not just the first week.
             </p>

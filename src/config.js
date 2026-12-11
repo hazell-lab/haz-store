@@ -62,11 +62,16 @@ export const MALAYSIAN_STATES = [
 // four departments group the seven categories, used the same way in the header, home, shop and footer
 // (products.json repeats the department on each category; a test keeps the two in step)
 export const DEPARTMENTS = [
-  { name: "Audio", categories: ["Headphones"] },
-  { name: "Computing", categories: ["Laptops"] },
-  { name: "Phones & watches", categories: ["Smartphones", "Smartwatches"] },
-  { name: "Desk", categories: ["Keyboards", "Mice", "Accessories"] },
+  { name: "Audio", slug: "audio", categories: ["Headphones"] },
+  { name: "Computing", slug: "computing", categories: ["Laptops"] },
+  { name: "Phones & watches", slug: "phones", categories: ["Smartphones", "Smartwatches"] },
+  { name: "Desk", slug: "desk", categories: ["Keyboards", "Mice", "Accessories"] },
 ];
+
+// the department a category belongs to, as a short name the plates use for their tint
+export function departmentSlug(category) {
+  return DEPARTMENTS.find((department) => department.categories.includes(category))?.slug;
+}
 
 // link to the shop filtered to one department
 export function departmentUrl(department) {

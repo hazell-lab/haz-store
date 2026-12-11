@@ -4,6 +4,7 @@ import { useCart } from "../../hooks/useCart.js";
 import { formatPrice } from "../../utils/format.js";
 import { getSalePrice, getSavings } from "../../utils/pricing.js";
 import { SectionHeader } from "./SectionHeader.jsx";
+import { departmentSlug } from "../../config.js";
 
 // offers are set apart from the editorial picks: a dark band and a price list, not another grid of plates.
 // the saving is the headline of each line, because that is what an offer is about
@@ -26,12 +27,12 @@ export function OffersBand({ products }) {
             const soldOut = product.stock === 0;
             return (
               <li key={product.id} className="offer">
-                <span className="offer-plate" aria-hidden="true">
+                <span className="offer-plate" data-dept={departmentSlug(product.category)} aria-hidden="true">
                   <ProductImage src={product.image} alt="" />
                 </span>
                 <div className="offer-text">
                   <p className="offer-saving">
-                    <span className="marker">Save {formatPrice(getSavings(product))}</span>
+                    <span className="badge badge-inline">Save {formatPrice(getSavings(product))}</span>
                   </p>
                   <h3 className="offer-name">
                     <Link to={"/product/" + product.id}>{product.name}</Link>

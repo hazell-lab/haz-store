@@ -5,6 +5,7 @@ import { formatPrice } from "../utils/format.js";
 import { getSalePrice } from "../utils/pricing.js";
 import { Icon } from "./Icon.jsx";
 import { ProductImage } from "./ProductImage.jsx";
+import { departmentSlug } from "../config.js";
 
 // the specification rows that at least two of the products share, in the order the current product lists them,
 // so every row compares something rather than showing a column of dashes
@@ -142,7 +143,7 @@ export function ProductComparison({ product, products, limit = 3 }) {
                 <td />
                 {columns.map((item) => (
                   <th key={item.id} scope="col" className={item.id === product.id ? "is-current" : undefined}>
-                    <span className="compare-plate" aria-hidden="true">
+                    <span className="compare-plate" data-dept={departmentSlug(item.category)} aria-hidden="true">
                       <ProductImage src={item.image} alt="" />
                     </span>
                     {item.id === product.id ? (

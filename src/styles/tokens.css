@@ -1,13 +1,14 @@
 /* 1. tokens: the long test
-   a cool workbench palette. porcelain paper, a bench-grey plate under every product,
-   inkwell text, cobalt for anything you can act on and a marker yellow for verdicts.
+   a cool workbench palette. porcelain paper, a bench plate under every product tinted by its
+   department, inkwell text and buttons. each accent has one job: cobalt is for finding your way
+   (links, focus, what is selected) and marker yellow is only for verdicts.
    every text colour passes wcag aa on the surfaces it sits on (ratios noted) */
 :root {
     /* named colours */
     --porcelain: #f4f4f0;
     --bench: #e2e5e3;
     --inkwell: #1b2130;
-    --graphite: #545b66;
+    --graphite: #4b525d;
     --cobalt: #2340d9;
     --marker: #f2de4b;
 
@@ -19,17 +20,25 @@
     --plate-glow: #eef0ee; /* lighter centre of the plate */
     --plate-alt: #eceeeb;
 
+    /* department tints for the plates, set with data-dept (see components.css) */
+    --tint-audio: #e9e3da; /* warm sand */
+    --tint-computing: #dee4ec; /* cool steel */
+    --tint-phones: #dce6e0; /* sage */
+    --tint-desk: #e7e3d2; /* pale straw */
+    --plate-lift: 45%; /* how much lighter the centre of a plate is */
+    --rim: transparent; /* a light edge round dark drawings, only needed on the dark theme */
+
     /* text */
     --ink: var(--inkwell); /* 14.6 on porcelain */
     --ink-2: #3a4150; /* 9.3 */
-    --ink-3: var(--graphite); /* 6.2 on porcelain, 5.4 on bench */
+    --ink-3: var(--graphite); /* 7.1 on porcelain, 6.1 on the darkest tint */
     --line: #d5d9d7; /* decorative dividers only */
     --line-soft: #e4e7e4;
     --line-strong: var(--inkwell);
-    --control-line: #7d848f; /* input and checkbox borders, 3.4 against porcelain */
+    --control-line: #767d88; /* input and checkbox borders, 3.8 against porcelain */
 
     /* action and highlight */
-    --accent: var(--cobalt); /* 6.8 on porcelain */
+    --accent: var(--cobalt); /* links, focus and selection. 6.8 on porcelain, 5.8 on tints */
     --accent-hover: #1a31b0;
     --accent-soft: #e3e7fb;
     --on-accent: var(--porcelain); /* 6.8 on cobalt */
@@ -49,10 +58,12 @@
     --band-ink-3: #a3abb8; /* 6.9 */
     --band-line: #333b4d;
 
-    /* buttons: cobalt is the one action colour */
-    --btn-bg: var(--accent);
-    --btn-fg: var(--on-accent);
-    --btn-hover: var(--accent-hover);
+    /* buttons, badges and counts are ink, so they never compete with the yellow verdicts */
+    --btn-bg: var(--inkwell);
+    --btn-fg: var(--porcelain); /* 14.6 */
+    --btn-hover: #2f3749;
+    --badge-bg: var(--inkwell);
+    --badge-fg: var(--porcelain); /* 14.6 */
 
     /* type: schibsted grotesk for the interface and headings, literata for anything you read as writing */
     --font-display: "Schibsted Grotesk Variable", "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -64,6 +75,10 @@
     --fs-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
     --fs-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
     --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+    --fs-2xl: 1.75rem; /* totals and the price on a product page */
+    --fs-xl: 1.375rem; /* logo, large prices */
+    --fs-lg: 1.25rem;
+    --fs-md: 1.125rem; /* product names in lists, prices */
     --fs-body: 1rem;
     --fs-sm: 0.9375rem;
     --fs-xs: 0.875rem;
@@ -79,26 +94,29 @@
     --space-7: 48px;
     --space-8: 64px;
     --space-9: 96px;
-    --section-y: clamp(56px, 2.5rem + 4vw, 120px);
+    --section-y: clamp(48px, 2rem + 4vw, 96px);
 
     /* shape: radius follows the object. plates are soft like a studio sweep,
        controls are firm, chips are round. no hairline boxes around content */
-    --radius-plate: 22px;
-    --radius-panel: 16px;
+    --radius-plate: 20px;
+    --radius-panel: 14px;
     --radius-control: 10px;
+    --radius-chip: 6px;
     --radius-pill: 999px;
     --radius-s: var(--radius-control); /* older names, kept so every component reads one scale */
     --radius-m: var(--radius-panel);
     --hairline: 1px solid var(--line);
-    --shadow-pop: 0 24px 60px -24px rgba(27, 33, 48, 0.4);
+    --panel-pad: clamp(20px, 1rem + 1vw, 32px); /* inside every surface panel: bag, summary, orders */
     --shadow-lift: 0 2px 0 rgba(27, 33, 48, 0.06);
+    --shadow-tag: 0 14px 30px -18px rgba(27, 33, 48, 0.45);
+    --shadow-pop: 0 24px 60px -24px rgba(27, 33, 48, 0.4);
 
     /* motion */
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --dur-1: 140ms;
-    --dur-2: 240ms;
-    --dur-3: 520ms;
+    --dur-1: 140ms; /* hover and press */
+    --dur-2: 240ms; /* opening and closing */
+    --dur-3: 420ms; /* the one entrance, in the hero */
 
     /* layout */
     --container: 1360px;
@@ -115,19 +133,25 @@
     --paper-2: #151a25;
     --surface: #181d28;
     /* dark plates get a lighter centre, so dark products keep an edge against them */
-    --plate: #1f2533;
-    --plate-glow: #323b4e;
-    --plate-alt: #1b2130;
+    --plate: #262d3c;
+    --plate-glow: #3a4457;
+    --plate-alt: #232a38;
+    --plate-lift: 14%;
+    --tint-audio: #2c2a38;
+    --tint-computing: #222d40;
+    --tint-phones: #20302f;
+    --tint-desk: #2d2f33;
+    --rim: rgba(230, 232, 236, 0.22);
 
     --ink: #e6e8ec; /* 14.9 on night */
     --ink-2: #c4c9d2;
-    --ink-3: #a3abb8; /* 7.9 */
+    --ink-3: #aab2be; /* 8.5 on night, 6.4 on plates */
     --line: #2a3140;
     --line-soft: #20263299;
     --line-strong: #e6e8ec;
-    --control-line: #6a7487; /* 3.6 against the dark surface */
+    --control-line: #6f7a8d; /* 3.9 against the dark surface */
 
-    --accent: #8ea2ff; /* 7.6 on night */
+    --accent: #8ea2ff; /* 7.6 on night, 5.7 on tints */
     --accent-hover: #b3c0ff;
     --accent-soft: #232c4a;
     --on-accent: #11151e; /* 7.6 on periwinkle */
@@ -143,9 +167,12 @@
     --band-2: #141924;
     --band-line: #252c3a;
 
-    --btn-bg: var(--accent);
-    --btn-fg: var(--on-accent);
-    --btn-hover: var(--accent-hover);
+    --btn-bg: #e6e8ec;
+    --btn-fg: #11151e; /* 14.9 */
+    --btn-hover: #ffffff;
+    --badge-bg: #e6e8ec; /* a light chip, so a badge still stands out on a dark plate */
+    --badge-fg: #11151e; /* 14.9 */
+    --shadow-tag: 0 14px 30px -16px rgba(0, 0, 0, 0.7);
     --shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 
     color-scheme: dark;

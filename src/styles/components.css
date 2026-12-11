@@ -17,17 +17,17 @@
     stroke: none;
 }
 
-/* buttons: cobalt for the main action, a firm outline for the rest */
+/* buttons: solid ink for the main action, a firm outline for the rest */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: var(--space-3);
     min-height: 52px;
-    padding: 0 24px;
+    padding: 0 var(--space-5);
     border-radius: var(--radius-control);
     border: 1.5px solid transparent;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
@@ -88,7 +88,7 @@
 .btn-large {
     min-height: 56px;
     padding: 0 28px;
-    font-size: 1.0625rem;
+    font-size: var(--fs-md);
 }
 
 .btn-small {
@@ -110,10 +110,10 @@
 .btn-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     min-height: var(--tap);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--fs-body);
     color: var(--accent);
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
@@ -166,11 +166,11 @@
     right: 1px;
     min-width: 20px;
     height: 20px;
-    padding: 0 5px;
+    padding: 0 var(--space-1);
     border-radius: var(--radius-pill);
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 0.75rem;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: var(--fs-label);
     font-weight: 700;
     line-height: 20px;
     text-align: center;
@@ -186,7 +186,7 @@
     background: var(--surface);
     border: 1.5px solid var(--control-line);
     border-radius: var(--radius-control);
-    font-size: 1rem; /* 16px stops ios from zooming in */
+    font-size: var(--fs-body); /* 16px stops ios from zooming in */
     color: var(--ink);
     transition:
         border-color var(--dur-2) var(--ease),
@@ -247,13 +247,74 @@ select.form-control {
     display: none;
 }
 
+/* plates: the surface every product drawing stands on. one fill for all of them, tinted by the
+   department set on the plate with data-dept. --plate-at and --plate-reach shape the light */
+.plate,
+.hero-bench,
+.stage-caption::before,
+.department-plate,
+.editorial-plate,
+.pick-lead-plate,
+.pick-row-plate,
+.offer-plate,
+.spotlight-thumb,
+.product-media,
+.cart-thumb,
+.summary-thumb,
+.compare-thumb,
+.compare-plate,
+.view-thumb,
+.pdp-plate,
+.test-plate {
+    --plate-base: var(--plate-tint, var(--plate));
+    /* the lit centre is the plate's own colour lifted, so a tint never turns grey in the middle */
+    background: radial-gradient(
+        circle at var(--plate-at, 50% 45%),
+        color-mix(in srgb, var(--plate-base), #fff var(--plate-lift)),
+        var(--plate-base) var(--plate-reach, 72%)
+    );
+}
+
+[data-dept="audio"] {
+    --plate-tint: var(--tint-audio);
+}
+
+[data-dept="computing"] {
+    --plate-tint: var(--tint-computing);
+}
+
+[data-dept="phones"] {
+    --plate-tint: var(--tint-phones);
+}
+
+[data-dept="desk"] {
+    --plate-tint: var(--tint-desk);
+}
+
+/* on the dark theme a thin light edge keeps dark products clear of their plate */
+[data-theme="dark"]
+    :is(
+        .stage-plate,
+        .department-plate,
+        .editorial-plate,
+        .pick-lead-plate,
+        .offer-plate,
+        .product-media,
+        .pdp-plate,
+        .test-plate,
+        .compare-plate
+    )
+    img {
+    filter: drop-shadow(0 0 1px var(--rim)) drop-shadow(0 0 1px var(--rim));
+}
+
 /* small labels on product plates */
 .badge {
     position: absolute;
-    top: 14px;
-    left: 14px;
+    top: var(--space-3);
+    left: var(--space-3);
     z-index: 2;
-    padding: 5px 10px;
+    padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--ink);
@@ -262,29 +323,30 @@ select.form-control {
     line-height: 1.2;
 }
 
-/* sale: a marker tag, the one place yellow means "price" */
+/* sale: a solid ink tag. yellow is kept for verdicts */
 .badge-sale {
-    background: var(--highlight);
-    color: var(--on-highlight);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
 }
 
 .badge-sold {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--surface);
+    color: var(--ink-2);
+    box-shadow: inset 0 0 0 1.5px var(--control-line);
 }
 
 .badge-inline {
     position: static;
     display: inline-block;
-    background: var(--highlight);
-    color: var(--on-highlight);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
 }
 
 /* ratings: one star and the number, always labelled as sample data */
 .rating {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--space-1);
     font-size: var(--fs-xs);
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
@@ -310,7 +372,7 @@ select.form-control {
 .stock-text {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     font-size: var(--fs-sm);
     font-weight: 500;
 }
@@ -383,13 +445,13 @@ select.form-control {
 
 .qty-large span {
     min-width: 40px;
-    font-size: 1rem;
+    font-size: var(--fs-body);
 }
 
 /* free shipping progress */
 .ship-progress {
     display: grid;
-    gap: 10px;
+    gap: var(--space-3);
     font-size: var(--fs-sm);
     color: var(--ink-3);
 }
@@ -414,7 +476,7 @@ select.form-control {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--accent);
+    background: var(--ink);
     transform-origin: left;
     transition: transform var(--dur-3) var(--ease);
 }

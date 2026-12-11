@@ -10,7 +10,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 16px;
+    gap: var(--space-4);
     min-height: 40px;
     font-size: var(--fs-xs);
 }
@@ -67,9 +67,10 @@
     grid-area: logo;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-2);
     min-height: var(--tap);
     color: var(--ink);
+    white-space: nowrap;
 }
 
 /* the mark: a lowercase h over a marker stroke, same as the favicon */
@@ -79,13 +80,12 @@
     place-items: center;
     width: 32px;
     height: 32px;
-    margin-right: 4px;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     background: var(--inkwell);
     color: var(--porcelain);
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.25rem;
+    font-size: var(--fs-lg);
     line-height: 1;
     isolation: isolate;
 }
@@ -109,7 +109,7 @@
 .logo-word {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.375rem;
+    font-size: var(--fs-xl);
     line-height: 1;
     letter-spacing: -0.03em;
 }
@@ -117,10 +117,10 @@
 .logo-sub {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: 1.375rem;
+    font-size: var(--fs-xl);
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--ink-3);
+    color: var(--ink-2);
 }
 
 .nav-links {
@@ -136,7 +136,7 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
-    padding: 0 10px;
+    padding: 0 var(--space-3);
     border-radius: var(--radius-control);
     font-size: var(--fs-sm);
     font-weight: 500;
@@ -160,9 +160,9 @@
 .nav-links > a[aria-current]::after {
     content: "";
     position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 6px;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-2);
     height: 2px;
     border-radius: 2px;
     background: var(--accent);
@@ -177,31 +177,33 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 4px;
+    gap: var(--space-1);
 }
 
 .icon-btn.is-active {
     background: var(--paper-2);
 }
 
+/* the bag is an outlined pill: the solid ink fill is kept for the main action on each page */
 .bag-btn {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
     min-height: var(--tap);
-    margin-left: 6px;
-    padding: 0 16px 0 14px;
+    min-width: var(--tap);
+    margin-left: var(--space-1);
+    padding: 0 var(--space-3) 0 var(--space-4);
     border-radius: var(--radius-pill);
-    background: var(--ink);
-    color: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    color: var(--ink);
     font-size: var(--fs-sm);
     font-weight: 600;
     transition: background-color var(--dur-2) var(--ease);
 }
 
 .bag-btn:hover {
-    background: var(--ink-2);
+    background: var(--paper-2);
 }
 
 .bag-btn .icon {
@@ -212,12 +214,10 @@
 .bag-btn .badge-count {
     position: static;
     box-shadow: none;
-    background: var(--highlight);
-    color: var(--on-highlight);
 }
 
 .bag-btn.bump .badge-count {
-    animation: bump 500ms var(--ease);
+    animation: bump var(--dur-2) var(--ease);
 }
 
 .menu-toggle {
@@ -270,7 +270,7 @@
         flex-direction: column;
         align-items: stretch;
         gap: 2px;
-        padding: 16px var(--gutter) 40px;
+        padding: var(--space-4) var(--gutter) var(--space-7);
         background: var(--paper);
         overflow-y: auto;
         opacity: 0;
@@ -287,7 +287,7 @@
 
     .nav-links > a {
         min-height: 56px;
-        padding: 0 12px;
+        padding: 0 var(--space-3);
         font-family: var(--font-display);
         font-weight: 600;
         font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
@@ -311,20 +311,20 @@
 
     .nav-extra {
         display: grid;
-        gap: 4px;
-        margin-top: 24px;
-        padding-top: 16px;
+        gap: var(--space-1);
+        margin-top: var(--space-5);
+        padding-top: var(--space-4);
         border-top: 1px solid var(--line);
     }
 
     .nav-extra-btn {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: var(--space-3);
         min-height: 48px;
-        padding: 0 12px;
+        padding: 0 var(--space-3);
         border-radius: var(--radius-control);
-        font-size: 1rem;
+        font-size: var(--fs-body);
         color: var(--ink-2);
         text-align: left;
     }
@@ -343,19 +343,43 @@
         display: none;
     }
 
-    .logo-sub {
-        display: none;
+    /* the full name always shows; the bag drops its word and wears its count like the wishlist */
+    .logo {
+        gap: var(--space-2);
     }
-}
 
-@media (max-width: 400px) {
+    .logo-mark {
+        width: 28px;
+        height: 28px;
+        font-size: var(--fs-md);
+    }
+
+    .logo-mark::before {
+        left: 6px;
+        right: 6px;
+        top: 15px;
+        height: 5px;
+    }
+
+    .logo-word,
+    .logo-sub {
+        font-size: var(--fs-lg);
+    }
+
     .nav-actions {
         gap: 0;
     }
 
     .bag-btn {
-        margin-left: 2px;
-        padding: 0 12px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .bag-btn .badge-count {
+        position: absolute;
+        top: 3px;
+        right: 1px;
+        box-shadow: 0 0 0 2px var(--paper);
     }
 
     .bag-label {
@@ -365,5 +389,12 @@
         overflow: hidden;
         clip: rect(0, 0, 0, 0);
         white-space: nowrap;
+    }
+}
+
+/* on the narrowest phones the wishlist is reached from the menu, so the name still fits */
+@media (max-width: 359px) {
+    .nav-actions .wish-btn {
+        display: none;
     }
 }

@@ -4,7 +4,7 @@ import { Icon } from "../components/Icon.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { RatingBadge } from "../components/Rating.jsx";
 import { EmptyState } from "../components/States.jsx";
-import { COMPARE_LIMIT } from "../config.js";
+import { COMPARE_LIMIT, departmentSlug } from "../config.js";
 import { useCart } from "../hooks/useCart.js";
 import { useCompare } from "../hooks/useCompare.js";
 import { usePageTitle } from "../hooks/usePageMeta.js";
@@ -55,7 +55,7 @@ function CompareContent() {
               {items.map((product) => (
                 <th scope="col" key={product.id}>
                   <div className="compare-product">
-                    <div className="compare-thumb">
+                    <div className="compare-thumb" data-dept={departmentSlug(product.category)}>
                       <ProductImage src={product.image} alt="" />
                     </div>
                     <Link to={"/product/" + product.id}>{product.name}</Link>

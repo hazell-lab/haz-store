@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
+import { departmentSlug } from "../config.js";
 
 // hero product picker state, shared by the tabs (in the hero text) and the stage
 export function useSpotlight(products) {
@@ -55,7 +56,7 @@ export function SpotlightTabs({ spotlight }) {
             tabIndex={selected ? 0 : -1}
             onClick={() => select(itemIndex, false)}
           >
-            <span className="spotlight-thumb" aria-hidden="true">
+            <span className="spotlight-thumb" data-dept={departmentSlug(item.category)} aria-hidden="true">
               <img src={item.image} alt="" decoding="async" />
             </span>
             <span className="spotlight-name">{item.name}</span>

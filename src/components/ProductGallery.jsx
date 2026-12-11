@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Icon } from "./Icon.jsx";
 import { ProductImage } from "./ProductImage.jsx";
+import { departmentSlug } from "../config.js";
 
 // the product drawing on its plate, with labelled callouts, a close-up, sometimes a second angle, and click or tap to zoom.
 // callouts only show on the full view; zooming hides them so nothing covers the detail
@@ -38,7 +39,7 @@ export function ProductGallery({ product }) {
   }
 
   return (
-    <div className="pdp-gallery">
+    <div className="pdp-gallery" data-dept={departmentSlug(product.category)}>
       <div className={"pdp-plate is-" + view.kind}>
         <button
           ref={frameRef}

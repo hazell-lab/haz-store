@@ -217,7 +217,7 @@ export function Header() {
           </button>
           <NavLink
             to="/wishlist"
-            className="icon-btn"
+            className="icon-btn wish-btn"
             aria-label={"Wishlist, " + wishlistCount + (wishlistCount === 1 ? " item" : " items")}
           >
             <Icon name="heart" />

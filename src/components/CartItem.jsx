@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { formatPrice } from "../utils/format.js";
 import { ProductImage } from "./ProductImage.jsx";
 import { QuantitySelector } from "./QuantitySelector.jsx";
+import { departmentSlug } from "../config.js";
 
 // one line in the bag (drawer and bag page)
 export function CartItem({ line, onQuantity, onRemove, onNavigate }) {
@@ -9,7 +10,7 @@ export function CartItem({ line, onQuantity, onRemove, onNavigate }) {
 
   return (
     <li className="cart-item">
-      <div className="cart-thumb">
+      <div className="cart-thumb" data-dept={departmentSlug(product.category)}>
         <ProductImage src={product.image} alt="" />
       </div>
       <div className="cart-item-info">

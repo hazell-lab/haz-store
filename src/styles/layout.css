@@ -37,7 +37,7 @@
 .section-header-split {
     max-width: none;
     grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-    align-items: end;
+    align-items: last baseline;
     column-gap: var(--space-7);
 }
 
@@ -72,7 +72,7 @@
 /* writing you read rather than scan: verdicts, notes, the story */
 .prose {
     font-family: var(--font-read);
-    font-size: 1.0625rem;
+    font-size: var(--fs-md);
     line-height: 1.7;
     max-width: var(--measure);
 }
@@ -83,7 +83,7 @@
     background: var(--highlight);
     color: var(--on-highlight);
     padding: 0.04em 0.22em;
-    border-radius: 3px;
+    border-radius: 2px;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
 }
@@ -95,7 +95,7 @@
 /* small print that says where content comes from (sample data, demo copy) */
 .source-note {
     display: flex;
-    gap: 8px;
+    gap: var(--space-2);
     align-items: flex-start;
     font-size: var(--fs-label);
     line-height: 1.5;

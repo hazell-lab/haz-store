@@ -229,16 +229,18 @@ Version 3 is built around one idea: most product pages describe the first day, s
 
 **Colour.** Six named colours, all in `src/styles/tokens.css`:
 
-| Name      | Hex       | Used for                                                        |
-| --------- | --------- | --------------------------------------------------------------- |
-| Porcelain | `#F4F4F0` | page background                                                 |
-| Bench     | `#E2E5E3` | the plates the drawings sit on                                  |
-| Inkwell   | `#1B2130` | text, the bag button, the announcement bar and footer           |
-| Graphite  | `#545B66` | secondary text (6.2:1 on Porcelain)                             |
-| Cobalt    | `#2340D9` | buttons, links, focus, callout dots, the long-test rail (6.8:1) |
-| Marker    | `#F2DE4B` | the verdict highlight, sale badges, the bag count               |
+| Name      | Hex       | Used for                                                          |
+| --------- | --------- | ----------------------------------------------------------------- |
+| Porcelain | `#F4F4F0` | page background                                                   |
+| Bench     | `#E2E5E3` | the plates the drawings sit on, tinted by department              |
+| Inkwell   | `#1B2130` | text, buttons, badges and counts, the announcement bar and footer |
+| Graphite  | `#4B525D` | secondary text (7.1:1 on Porcelain)                               |
+| Cobalt    | `#2340D9` | finding your way: links, focus and what is selected (6.8:1)       |
+| Marker    | `#F2DE4B` | verdicts only, so the yellow always means "this is what we think" |
 
-The dark theme swaps Porcelain for a blue-black `#11151E`, keeps the plates lit with a soft glow so the drawings still read, and uses a lighter periwinkle `#8EA2FF` for Cobalt. Every text colour meets WCAG AA in both themes, and control borders meet the 3:1 rule for non-text contrast.
+Each accent has one job, so a button never competes with a verdict. Plates take a quiet tint from their department (sand for audio, steel for computing, sage for phones and watches, straw for the desk), set once with `data-dept` and one shared rule.
+
+The dark theme swaps Porcelain for a blue-black `#11151E`, keeps the plates lit with a soft glow and a thin light edge round dark products, turns buttons light, and uses a lighter periwinkle `#8EA2FF` for Cobalt. Every text colour meets WCAG AA in both themes, and control borders meet the 3:1 rule for non-text contrast.
 
 **Type.** Schibsted Grotesk for the interface and headings (heavy, tight and plain, like a reviewer's headline) and Literata for anything meant to be read (verdicts, long-test notes, editorial copy). Labels are sentence case, never tracked-out capitals, and nothing is smaller than 13px.
 

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEPARTMENTS, departmentUrl } from "./config.js";
+import { DEPARTMENTS, departmentSlug, departmentUrl } from "./config.js";
 
 const catalog = JSON.parse(readFileSync("public/data/products.json", "utf8"));
 
@@ -14,6 +14,13 @@ describe("departments", () => {
   it("link to the shop with their categories", () => {
     expect(departmentUrl(DEPARTMENTS[3])).toBe("/shop?category=Keyboards,Mice,Accessories");
     expect(departmentUrl(DEPARTMENTS[2])).toBe("/shop?category=Smartphones,Smartwatches");
+  });
+
+  it("name the department of a category, for the plate tint", () => {
+    expect(departmentSlug("Headphones")).toBe("audio");
+    expect(departmentSlug("Smartwatches")).toBe("phones");
+    expect(departmentSlug("Mice")).toBe("desk");
+    expect(departmentSlug("Toasters")).toBeUndefined();
   });
 });
 

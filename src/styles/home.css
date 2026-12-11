@@ -20,7 +20,8 @@
     column-gap: clamp(16px, 2.4vw, 40px);
     padding: var(--bench-pad);
     border-radius: var(--radius-plate);
-    background: radial-gradient(ellipse at 56% 58%, var(--plate-glow), var(--plate) 64%);
+    --plate-at: 56% 58%;
+    --plate-reach: 64%;
     overflow: hidden;
     /* the masthead is sized from the bench's own width, so it always spans it exactly */
     container-type: inline-size;
@@ -51,6 +52,14 @@
     font-family: var(--font-read);
     font-size: var(--fs-lead);
     line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.hero-pitch {
+    display: none;
+    font-family: var(--font-read);
+    font-size: var(--fs-md);
+    line-height: 1.4;
     color: var(--ink-2);
 }
 
@@ -85,10 +94,10 @@
 .spotlight-tab {
     display: grid;
     justify-items: center;
-    gap: 6px;
+    gap: var(--space-2);
     flex: 0 1 128px;
     min-width: 0;
-    padding: 8px 6px 10px;
+    padding: var(--space-2) var(--space-2) var(--space-3);
     border-radius: var(--radius-panel);
     text-align: center;
     transition:
@@ -110,6 +119,7 @@
     place-items: center;
     width: 56px;
     height: 56px;
+    border-radius: var(--radius-control);
 }
 
 .spotlight-thumb img {
@@ -168,8 +178,9 @@
     display: grid;
     gap: var(--space-3);
     margin-bottom: var(--space-4);
-    padding: 34px 22px 22px;
+    padding: var(--space-6) var(--space-5) var(--space-5);
     background: var(--surface);
+    box-shadow: var(--shadow-tag);
     clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
     border-radius: 0 0 var(--radius-panel) var(--radius-panel);
     transform: rotate(1.5deg);
@@ -185,7 +196,6 @@
     height: 12px;
     margin-left: -6px;
     border-radius: 50%;
-    background: var(--plate);
     box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 30%, transparent);
 }
 
@@ -202,7 +212,7 @@
 
 .stage-verdict {
     font-family: var(--font-read);
-    font-size: 1.0625rem;
+    font-size: var(--fs-md);
     line-height: 1.5;
 }
 
@@ -217,7 +227,7 @@
 }
 
 .stage-buy .price {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
 }
 
 .stage-buy .btn {
@@ -227,12 +237,12 @@
 /* the one orchestrated moment: the drawing settles, then its callouts draw in one after another */
 @media (prefers-reduced-motion: no-preference) {
     .stage-plate > img {
-        animation: plate-in 600ms var(--ease-out) both;
+        animation: plate-in var(--dur-3) var(--ease-out) both;
     }
 
     .stage-plate .callout {
-        animation: callout-in 420ms var(--ease-out) both;
-        animation-delay: calc(500ms + var(--n, 0) * 180ms);
+        animation: callout-in var(--dur-2) var(--ease-out) both;
+        animation-delay: calc(var(--dur-3) + var(--n, 0) * 140ms);
     }
 }
 
@@ -258,50 +268,63 @@
     }
 }
 
-/* departments: four plates, the same groups as the menu */
+/* departments: a compact index of the four groups in the menu, each a small tinted plate
+   beside its name, so the section reads as a way in rather than a second gallery */
 .department-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(16px, 1.6vw, 24px);
+    gap: var(--space-4) var(--space-5);
 }
 
 .department-card {
     display: grid;
-    gap: 6px;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+        "plate name"
+        "plate meta";
+    align-content: center;
+    align-items: center;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    min-height: var(--tap);
 }
 
 .department-plate {
+    grid-area: plate;
     display: grid;
     place-items: center;
-    aspect-ratio: 4 / 3;
-    margin-bottom: var(--space-2);
-    border-radius: var(--radius-plate);
-    background: radial-gradient(circle at 50% 45%, var(--plate-glow), var(--plate) 72%);
+    aspect-ratio: 1;
+    border-radius: var(--radius-panel);
     overflow: hidden;
 }
 
 .department-plate img {
-    width: 78%;
-    height: 100%;
+    width: 80%;
+    height: 80%;
     object-fit: contain;
-    transition: transform var(--dur-3) var(--ease-out);
+    transition: transform var(--dur-2) var(--ease-out);
 }
 
 .department-name {
-    font-size: var(--fs-h3);
+    grid-area: name;
+    align-self: end;
+    font-size: var(--fs-md);
     font-weight: 700;
-    letter-spacing: -0.015em;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-underline-offset: 4px;
 }
 
 .department-meta {
-    font-size: var(--fs-sm);
+    grid-area: meta;
+    align-self: start;
+    font-size: var(--fs-xs);
     color: var(--ink-3);
 }
 
 @media (hover: hover) {
     .department-card:hover .department-plate img {
-        transform: scale(1.04);
+        transform: scale(1.06);
     }
 
     .department-card:hover .department-name {
@@ -325,7 +348,8 @@
     aspect-ratio: 5 / 4;
     padding: 4%;
     border-radius: var(--radius-plate);
-    background: radial-gradient(circle at 50% 50%, var(--plate-glow), var(--plate) 75%);
+    --plate-at: 50% 50%;
+    --plate-reach: 75%;
 }
 
 .editorial-piece {
@@ -384,7 +408,6 @@
     place-items: center;
     aspect-ratio: 4 / 5;
     border-radius: var(--radius-plate);
-    background: radial-gradient(circle at 50% 45%, var(--plate-glow), var(--plate) 72%);
     overflow: hidden;
 }
 
@@ -392,7 +415,7 @@
     width: 86%;
     height: 100%;
     object-fit: contain;
-    transition: transform var(--dur-3) var(--ease-out);
+    transition: transform var(--dur-2) var(--ease-out);
 }
 
 .pick-lead-text {
@@ -424,9 +447,9 @@
 /* the first stage of the long test, quoted the way it reads on the product page */
 .pick-note {
     display: grid;
-    gap: 4px;
+    gap: var(--space-1);
     padding-left: var(--space-4);
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--ink);
 }
 
 .pick-note-when {
@@ -449,7 +472,7 @@
 }
 
 .pick-lead-buy .price {
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
 }
 
 .pick-list {
@@ -472,7 +495,6 @@
     place-items: center;
     aspect-ratio: 1;
     border-radius: var(--radius-panel);
-    background: var(--plate);
 }
 
 .pick-row-plate img {
@@ -483,7 +505,7 @@
 
 .pick-row-text {
     display: grid;
-    gap: 4px;
+    gap: var(--space-1);
 }
 
 .pick-row-name {
@@ -519,6 +541,8 @@
     --ink-3: var(--band-ink-3);
     --line: var(--band-line);
     --accent: var(--band-ink);
+    --badge-bg: var(--band-ink);
+    --badge-fg: var(--band);
     background: var(--band);
     color: var(--band-ink);
 }
@@ -543,7 +567,6 @@
     place-items: center;
     aspect-ratio: 1;
     border-radius: var(--radius-panel);
-    background: radial-gradient(circle at 50% 45%, #eef0ee, #e2e5e3 72%);
 }
 
 .offer-plate img {
@@ -554,7 +577,7 @@
 
 .offer-text {
     display: grid;
-    gap: 6px;
+    gap: var(--space-2);
     justify-items: start;
 }
 
@@ -564,7 +587,7 @@
 }
 
 .offer-name {
-    font-size: 1.125rem;
+    font-size: var(--fs-md);
     font-weight: 700;
     letter-spacing: -0.01em;
 }
@@ -579,7 +602,7 @@
 }
 
 .offer-price .old-price {
-    color: var(--band-ink-3);
+    color: var(--band-ink-2);
 }
 
 /* how the long test works: three stages on one line, the same stages as every product page */
@@ -615,7 +638,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent) 66%, var(--line));
+    background: linear-gradient(90deg, var(--ink), var(--ink) 66%, var(--line));
 }
 
 .story-stage {
@@ -634,13 +657,13 @@
     height: 16px;
     border-radius: 50%;
     background: var(--paper);
-    box-shadow: inset 0 0 0 4px var(--accent);
+    box-shadow: inset 0 0 0 4px var(--ink);
 }
 
 .story-when {
     font-size: var(--fs-sm);
     font-weight: 600;
-    color: var(--accent);
+    color: var(--ink-2);
 }
 
 .story-stage-title {
@@ -678,7 +701,7 @@
 }
 
 /* narrower benches: the drawing takes the right column and the tag hangs below it */
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
     .hero-bench {
         grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
         grid-template-areas:
@@ -737,17 +760,22 @@
     }
 }
 
-@media (max-width: 900px) {
-    /* the bench stacks: masthead, the product standing in front of it, its tag, then the opening words
-       and the others to swap in */
+@media (max-width: 768px) {
+    /* the bench stacks so the first screen holds the statement, the pitch and the way in:
+       masthead, opening words and button, then the product on its own below, then the others */
     .hero-bench {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         grid-template-areas:
             "title"
-            "stage"
             "text"
+            "stage"
             "index";
+    }
+
+    .hero-text {
+        padding-top: var(--space-4);
+        gap: var(--space-4);
     }
 
     /* two lines here: "Technology," is 5.6 times the type size wide */
@@ -756,9 +784,10 @@
         white-space: normal;
     }
 
+    /* on narrow screens the product stands clear of the type, so neither muddies the other */
     .stage-plate {
-        margin-top: -12cqi;
-        max-height: 60svh;
+        margin-top: var(--space-5);
+        max-height: 52svh;
         min-height: 0;
     }
 
@@ -789,7 +818,7 @@
         right: auto;
         width: 2px;
         height: auto;
-        background: linear-gradient(180deg, var(--accent), var(--accent) 66%, var(--line));
+        background: linear-gradient(180deg, var(--ink), var(--ink) 66%, var(--line));
     }
 
     .story-stage::before {
@@ -809,7 +838,16 @@
 @media (max-width: 600px) {
     .hero-bench {
         margin-inline: calc(var(--gutter) * -0.5);
-        padding: 24px 20px;
+        padding: var(--space-5) var(--space-5) var(--space-6);
+    }
+
+    /* one line of pitch on a phone; the full opening sentence takes over from tablet width */
+    .hero-lead {
+        display: none;
+    }
+
+    .hero-pitch {
+        display: block;
     }
 
     .hero-buttons .btn {
@@ -821,11 +859,16 @@
     }
 
     .department-grid {
-        gap: var(--space-5) 12px;
+        gap: var(--space-4) var(--space-3);
+    }
+
+    .department-card {
+        grid-template-columns: 64px minmax(0, 1fr);
+        column-gap: var(--space-3);
     }
 
     .department-name {
-        font-size: 1.125rem;
+        font-size: var(--fs-body);
     }
 
     .department-kinds {

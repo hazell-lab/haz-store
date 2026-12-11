@@ -17,7 +17,7 @@ export function DeskEditorial({ products }) {
   return (
     <section className="section editorial" id="desk" aria-labelledby="deskTitle">
       <div className="container editorial-inner">
-        <div className="editorial-plate" aria-hidden="true">
+        <div className="editorial-plate" data-dept="desk" aria-hidden="true">
           {picks.map((product) => (
             <ProductImage key={product.id} src={product.image} alt="" className="editorial-piece" />
           ))}

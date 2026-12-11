@@ -5,6 +5,7 @@ import { Icon } from "./Icon.jsx";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
 import { StockText } from "./StockText.jsx";
+import { departmentSlug } from "../config.js";
 
 // one product tile: the drawing on its plate, the verdict, price and an always visible add button
 // (nothing is hidden behind hover, so touch screens get the same controls). ratings are sample numbers,
@@ -33,7 +34,7 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
 
   return (
     <article className={classes.join(" ")} style={{ "--i": index }}>
-      <div className="product-media">
+      <div className="product-media" data-dept={departmentSlug(product.category)}>
         <Link className="product-image-button" to={url} tabIndex={-1} aria-hidden="true">
           <ProductImage src={product.image} alt="" eager={eager} />
         </Link>

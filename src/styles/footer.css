@@ -28,11 +28,17 @@
     color: var(--ink);
 }
 
+/* the mark keeps its tile on the dark band */
+.footer .logo-mark {
+    background: var(--band-2);
+    box-shadow: inset 0 0 0 1px var(--band-line);
+}
+
 .footer-statement {
     margin-top: var(--space-4);
     max-width: 30ch;
     font-family: var(--font-read);
-    font-size: 1.125rem;
+    font-size: var(--fs-md);
     line-height: 1.55;
     color: var(--ink-2);
 }
@@ -62,7 +68,7 @@
 }
 
 .footer-facts {
-    gap: 10px;
+    gap: var(--space-3);
 }
 
 .footer-facts li {

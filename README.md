@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hazell-lab/haz-store/actions/workflows/ci.yml/badge.svg)](https://github.com/hazell-lab/haz-store/actions/workflows/ci.yml)
 
-Haz Store is a responsive e-commerce frontend for a demo technology shop, built as a **React + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite. It sells twenty real products from nine brands, shown in their makers' photographs, at Malaysian prices you can check at the source.
+Haz Store is a responsive e-commerce frontend for a demo technology shop, built as a **React + TypeScript + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite. It sells twenty real products from nine brands, shown in their makers' photographs, at Malaysian prices you can check at the source.
 
 It is a portfolio project. Prices are the list prices on each brand's Malaysian store, linked from every product page with the date they were checked. Where a brand shows no Malaysian price, the site says it is a demo price. Stock levels are made up, and the checkout is a clearly marked demo: no order is sent anywhere, no payment is taken and nothing is shipped.
 
@@ -58,6 +58,7 @@ It is a portfolio project. Prices are the list prices on each brand's Malaysian 
 ## Technologies
 
 - React 19 and React Router 7
+- TypeScript in strict mode, for the app, the tests and the build config
 - Vite 8
 - Vitest, React Testing Library, user-event and jest-dom (jsdom), with V8 coverage
 - Playwright and axe-core for browser and accessibility tests
@@ -92,8 +93,9 @@ npm install
 | `npm run test:coverage` | Run them with a coverage report (`coverage/index.html`) |
 | `npm run test:e2e`      | Build the site and run the Playwright browser tests     |
 | `npm run lint`          | Check the code with ESLint                              |
+| `npm run typecheck`     | Check the types with TypeScript                         |
 | `npm run format`        | Format every file with Prettier                         |
-| `npm run check`         | Lint, format check, unit tests and build (what CI runs) |
+| `npm run check`         | Lint, types, format check, unit tests and build         |
 
 On Windows PowerShell 5.1, run commands one at a time (`&&` is not supported there). `npm run check` works everywhere, because npm runs its steps itself.
 
@@ -119,9 +121,10 @@ haz-store/
 │   ├── assets/products/       # product photos (webp)
 │   └── data/products.json     # the product catalog
 ├── src/
-│   ├── main.jsx               # renders the app
-│   ├── App.jsx                # providers and routes
-│   ├── config.js              # store rules (shipping, limits, storage keys)
+│   ├── main.tsx               # renders the app
+│   ├── App.tsx                # providers and routes
+│   ├── config.ts              # store rules (shipping, limits, storage keys)
+│   ├── types.ts               # the shapes of products, bag, orders and filters
 │   ├── components/            # header, footer, cards, drawer, filters, forms...
 │   ├── context/               # catalog, store (bag/wishlist/recent), toasts, ui
 │   ├── hooks/                 # useCart, useWishlist, useRecentlyViewed,
@@ -140,8 +143,9 @@ haz-store/
 ├── docs/                      # screenshots (docs/before: the previous design)
 ├── .gitattributes             # lf line endings on every os
 ├── eslint.config.js
-├── playwright.config.js
-└── vite.config.js             # build, tests, sitemap, robots.txt, 404 page,
+├── playwright.config.ts
+├── tsconfig.json              # strict typescript
+└── vite.config.ts             # build, tests, sitemap, robots.txt, 404 page,
                                # pre-rendered product pages and font preload
 ```
 
@@ -154,7 +158,7 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 - unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: browsing and filtering, adding to the bag, the product page, compare, the wishlist, the demo checkout, order history, loading and error states and the 404 page
 
-`npm run test:e2e` runs 64 Playwright tests against the production build, on a desktop and a phone screen (128 runs, 5 of them skipped because they only apply to one screen size):
+`npm run test:e2e` runs 65 Playwright tests against the production build, on a desktop and a phone screen (130 runs, 6 of them skipped because they only apply to one screen size):
 
 - every page opens directly from its link without console errors, robots.txt and the sitemap are served, and no page scrolls sideways
 - the home page rail (dragging, choosing, every name fitting the wall from 320px up), filters, chips, header search, the mobile filter sheet, the bag drawer, stock limits, choosing a colour, the product gallery, the comparison on a phone, saving across reloads, the wishlist, the demo checkout and order history
@@ -162,7 +166,7 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push to `main` and on pull requests: ESLint, the Prettier check, unit tests with coverage, the production build, and the Playwright tests in Chromium. The coverage report is kept as a download on each run, and so is the Playwright report when a browser test fails.
+`.github/workflows/ci.yml` runs on every push to `main` and on pull requests: ESLint, the TypeScript check, the Prettier check, unit tests with coverage, the production build, and the Playwright tests in Chromium. The coverage report is kept as a download on each run, and so is the Playwright report when a browser test fails.
 
 ## Deployment (GitHub Pages)
 
@@ -225,7 +229,7 @@ Add an object to the `products` array in `public/data/products.json`:
 
 A white gallery with coloured rooms. In the shop every product stands on the same quiet aluminium field; when you walk up to one, on the home page, on its own page or by pointing at its card, the wall behind it takes the colour of the product.
 
-**Rooms.** Every colourway in `products.json` names its own wall colour (`room`). `src/utils/rooms.js` decides whether the large name on it is white or graphite, and a test checks that graphite text has at least 4.5:1 contrast on every room and the large name at least 3:1.
+**Rooms.** Every colourway in `products.json` names its own wall colour (`room`). `src/utils/rooms.ts` decides whether the large name on it is white or graphite, and a test checks that graphite text has at least 4.5:1 contrast on every room and the large name at least 3:1.
 
 **Motion.** Nothing plays by itself: products move when you drag, choose, point or scroll. All of it is CSS transitions and a CSS scroll timeline, with no animation library, and it is switched off by "reduce motion".
 

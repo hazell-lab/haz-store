@@ -1,4 +1,4 @@
-# checks every push and pull request: lint, formatting, unit tests, build and browser tests
+# checks every push and pull request: lint, types, formatting, unit tests, build and browser tests
 name: CI
 
 on:
@@ -39,6 +39,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm run format:check
       - run: npm run test:coverage
       - run: npm run build

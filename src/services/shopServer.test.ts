@@ -36,6 +36,9 @@ describe("the shop's server", () => {
     expect(await sendOrder(request)).toEqual({ ok: false, reason: "price" });
     answer({ error: "busy" }, 429);
     expect(await sendOrder(request)).toEqual({ ok: false, reason: "busy" });
+    answer({ error: "signed out" }, 401);
+    expect(await sendOrder(request, "token")).toEqual({ ok: false, reason: "signed-out" });
+    expect(vi.mocked(fetch).mock.calls[0][1]?.headers).toMatchObject({ Authorization: "Bearer token" });
     answer({ error: "server" }, 500);
     expect(await sendOrder(request)).toEqual({ ok: false, reason: "unreachable" });
     // a page from something in between, not json

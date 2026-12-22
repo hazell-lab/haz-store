@@ -8,8 +8,8 @@
   // the app's own files are shared with the server, they expect this from vite
   "define": { "import.meta.env.BASE_URL": "\"/\"" },
   "d1_databases": [{ "binding": "DB", "database_name": "haz-store", "migrations_dir": "migrations" }],
-  // twenty orders a minute from one address
-  "ratelimits": [{ "name": "ORDER_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }],
+  // twenty orders and twenty sign-in steps a minute from one address
+  "ratelimits": [{ "name": "RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }],
   // every night at 3:00 in malaysia (19:00 utc)
   "triggers": { "crons": ["0 19 * * *"] },
   "vars": { "ALLOWED_ORIGINS": "https://hazell-lab.github.io" },

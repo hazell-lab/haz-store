@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout.tsx";
+import { AccountProvider } from "./context/AccountContext.tsx";
 import { CatalogProvider, type CatalogProviderProps } from "./context/CatalogContext.tsx";
 import { StoreProvider } from "./context/StoreContext.tsx";
 import { ToastProvider } from "./context/ToastContext.tsx";
@@ -41,7 +42,9 @@ export function AppProviders({ children, initialCatalog, fetcher }: CatalogProvi
     <ToastProvider>
       <CatalogProvider initialCatalog={initialCatalog} fetcher={fetcher}>
         <StoreProvider>
-          <UIProvider>{children}</UIProvider>
+          <AccountProvider>
+            <UIProvider>{children}</UIProvider>
+          </AccountProvider>
         </StoreProvider>
       </CatalogProvider>
     </ToastProvider>

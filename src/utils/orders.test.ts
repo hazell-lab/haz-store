@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalog } from "../test/renderApp.tsx";
 import type { Order } from "../types.ts";
 import { getCartLines, getCartTotals } from "./cart.ts";
-import { addOrder, checkPromoCode, cleanOrders, createOrderRecord } from "./orders.ts";
+import { addOrder, checkPromoCode, cleanOrders, createOrderRecord, mergeOrders } from "./orders.ts";
 
 const { products } = catalog;
 
@@ -63,4 +63,11 @@ describe("order history", () => {
     expect(cleanOrders("nope")).toEqual([]);
     expect(cleanOrders([good, null, { ...good, date: "not a date" }, { ...good, items: [] }, { ...good, total: "9" }])).toEqual([good]);
   });
+});
+
+it("shows the orders of an account and of this browser as one list, newest first", () => {
+  const at = (number: string, date: string) => ({ number, date }) as Order;
+  const account = [at("C", "2026-12-03"), at("A", "2026-12-01")];
+  const browser = [at("B", "2026-12-02"), at("A", "2026-12-01")];
+  expect(mergeOrders(account, browser).map((order) => order.number)).toEqual(["C", "B", "A"]);
 });

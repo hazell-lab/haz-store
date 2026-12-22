@@ -76,6 +76,12 @@ export function addOrder(history: Order[], order: Order) {
   return cleanOrders([order, ...history]);
 }
 
+// two lists as one, an order in both is shown once
+export function mergeOrders(first: Order[], second: Order[]) {
+  const known = new Set(first.map((order) => order.number));
+  return [...first, ...second.filter((order) => !known.has(order.number))].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
 // check a promo code typed at checkout (case and spaces do not matter)
 type PromoResult = { ok: true; code: string; percent: number } | { ok: false; message: string };
 

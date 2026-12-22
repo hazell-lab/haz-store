@@ -176,7 +176,16 @@ GitHub Pages has no rewrites, so the build writes a real file for every page: `s
 
 ## Lighthouse
 
-Lighthouse has not been run on the current design yet, so no scores are listed here.
+Measured on the live site on 22 December 2026 with Lighthouse 13.9.1, using its simulated phone and desktop settings. Each performance score is the middle of three runs.
+
+| Page                    | Performance (phone) | Performance (desktop) | Accessibility | Best practices | SEO |
+| ----------------------- | ------------------- | --------------------- | ------------- | -------------- | --- |
+| Home                    | 100                 | 100                   | 100           | 100            | 100 |
+| Shop                    | 99                  | 100                   | 100           | 100            | 100 |
+| Product (AirPods Max 2) | 98                  | 100                   | 100           | 100            | 100 |
+| Checkout (empty bag)    | 99                  | 100                   | 100           | 100            | 100 |
+
+Accessibility, best practices and SEO scored the same on both. Scores vary with the device and connection, and the accessibility score only covers what can be checked automatically.
 
 ## Adding products
 

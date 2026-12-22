@@ -90,7 +90,7 @@
     animation: bump var(--dur-2) var(--ease);
 }
 
-/* colour dots under the field: 24px targets around a 12px dot, the chosen one ringed */
+/* colour dots under the field, the chosen one ringed. compact for a mouse, 44px targets for touch (below) */
 .card-swatches {
     position: relative;
     z-index: 2;
@@ -101,6 +101,8 @@
 }
 
 .card-swatch {
+    position: relative;
+    flex-shrink: 0;
     width: 24px;
     height: 24px;
     display: grid;
@@ -108,12 +110,46 @@
     border-radius: var(--radius-pill);
 }
 
-.card-swatch[aria-pressed="true"] {
+/* the ring keeps its size when the target around it grows */
+.card-swatch::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 12px);
+    border-radius: inherit;
+}
+
+.card-swatch[aria-pressed="true"]::before {
     box-shadow: inset 0 0 0 1px var(--ink);
 }
 
-.card-swatch:hover:not([aria-pressed="true"]) {
+.card-swatch:hover:not([aria-pressed="true"])::before {
     box-shadow: inset 0 0 0 1px var(--control-line);
+}
+
+/* touch: 44px targets in one row. colours that do not fit on a narrow card are swiped to,
+   so every card keeps the same height and names still line up */
+@media (any-pointer: coarse), (max-width: 768px) {
+    .card-swatches {
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0 0 0 -12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .card-swatches::-webkit-scrollbar {
+        display: none;
+    }
+
+    .card-swatch {
+        width: var(--tap);
+        height: var(--tap);
+    }
+
+    /* inside the row, or the scroll area would cut the focus ring off */
+    .card-swatch:focus-visible {
+        outline-offset: -4px;
+    }
 }
 
 /* the info fills the card's height and the price sits at the bottom,
@@ -128,6 +164,12 @@
 
 .card-swatches + .product-info {
     padding-top: var(--space-2);
+}
+
+@media (any-pointer: coarse), (max-width: 768px) {
+    .card-swatches + .product-info {
+        padding-top: 0;
+    }
 }
 
 .product-brand {
@@ -163,6 +205,10 @@
 .product-variant {
     font-size: var(--fs-xs);
     color: var(--ink-3);
+}
+
+.colour-count {
+    display: none;
 }
 
 .product-foot {
@@ -869,6 +915,12 @@ fieldset.filter-group {
 
     .price-row {
         font-size: var(--fs-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .colour-count {
+        display: inline;
     }
 }
 

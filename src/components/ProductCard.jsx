@@ -85,7 +85,15 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
         <h3 className="product-name">
           <Link to={url}>{product.name}</Link>
         </h3>
-        <p className="product-variant">{colour ? colour.name : product.category}</p>
+        <p className="product-variant">
+          {colour ? colour.name : product.category}
+          {/* shown on phones, where the row of dots can run past the card */}
+          {product.colours.length > 3 && (
+            <span className="colour-count">
+              , {colourIndex + 1} of {product.colours.length}
+            </span>
+          )}
+        </p>
         <div className="product-foot">
           <PriceDisplay product={product} />
           <button

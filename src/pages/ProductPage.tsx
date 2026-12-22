@@ -21,6 +21,7 @@ import { cleanChoice } from "../utils/cart.ts";
 import { fullName, getProductById, getRelated } from "../utils/catalog.ts";
 import { formatPrice } from "../utils/format.ts";
 import { getUnitPrice } from "../utils/pricing.ts";
+import { roomStyle } from "../utils/rooms.ts";
 
 // the sticky buy bar on phones only appears once the main add to bag button has scrolled away
 function useScrolledPast(ref: RefObject<HTMLElement | null>) {
@@ -192,29 +193,29 @@ function ProductDetail({ product }: { product: Product }) {
 
   return (
     <>
-      <div className="container">
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li className="breadcrumb-far">
-              <Link to="/shop">Shop</Link>
-            </li>
-            {department && (
-              <li className="breadcrumb-parent">
-                <Link to={departmentUrl(department)}>
-                  <Icon name="arrow" className="breadcrumb-back" />
-                  {department.name}
-                </Link>
-              </li>
-            )}
-            <li className="breadcrumb-far" aria-current="page">
-              {product.name}
-            </li>
-          </ol>
-        </nav>
-      </div>
-
       <div className="container pdp-layout">
-        <ProductGallery product={product} colour={colour} />
+        {/* the photo stands in a room that runs to the edge of the screen, painted for the chosen colour */}
+        <div className="pdp-room" style={roomStyle(colour)}>
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li className="breadcrumb-far">
+                <Link to="/shop">Shop</Link>
+              </li>
+              {department && (
+                <li className="breadcrumb-parent">
+                  <Link to={departmentUrl(department)}>
+                    <Icon name="arrow" className="breadcrumb-back" />
+                    {department.name}
+                  </Link>
+                </li>
+              )}
+              <li className="breadcrumb-far" aria-current="page">
+                {product.name}
+              </li>
+            </ol>
+          </nav>
+          <ProductGallery product={product} colour={colour} />
+        </div>
 
         <div className="pdp-buy">
           <p className="pdp-brand">

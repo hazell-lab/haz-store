@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { canTap, isMobile, openPage } from "./helpers.ts";
+import { boxOf, canTap, isMobile, openPage } from "./helpers.ts";
 
 const cards = (page: Page) => page.locator("main .product-grid .product-card");
 
@@ -127,5 +127,33 @@ test("clear filters stays in view on a short desktop window", async ({ page }) =
     const panel = page.locator(".filter-panel");
     await expect.soft(panel.getByRole("button", { name: /clear/i }), "clear at " + height).toBeInViewport({ ratio: 1 });
     expect.soft(await canTap(panel.locator("select").last()), "last filter at " + height).toBe(true);
+  }
+});
+
+test("the wall repaints for the chosen department and the filters stay where they are", async ({ page }) => {
+  await openPage(page, "/shop");
+  const wall = page.locator(".shop-wall");
+  const pills = page.locator(".category-pills");
+  await expect(wall.locator("h1")).toHaveText("The shop");
+  const before = await boxOf(pills);
+  const colour = await wall.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+  await openPage(page, "/shop?category=Smartphones,Smartwatches");
+  await expect(wall.locator("h1")).toHaveText("Phones & watches");
+  expect(await wall.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(colour);
+  expect((await boxOf(pills)).y).toBe(before.y);
+
+  // the name and the text never run into the products
+  const copy = await wall.locator(".shop-wall-copy > *").evaluateAll((parts) =>
+    parts.map((part) => {
+      const range = document.createRange();
+      range.selectNodeContents(part);
+      const { right, bottom } = range.getBoundingClientRect();
+      return { right, bottom };
+    }),
+  );
+  const shelf = await boxOf(wall.locator(".shop-wall-shelf"));
+  for (const part of copy) {
+    expect(part.right <= shelf.x || part.bottom <= shelf.y).toBe(true);
   }
 });

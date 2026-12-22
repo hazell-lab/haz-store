@@ -204,6 +204,7 @@ main h1:focus {
 /* bag and wishlist pages */
 .page-section {
     min-height: 60vh;
+    padding-top: clamp(40px, 1rem + 3.5vw, 72px);
 }
 
 .cart-page-layout {

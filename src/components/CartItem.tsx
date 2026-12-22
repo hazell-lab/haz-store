@@ -20,7 +20,7 @@ export function CartItem({ line, onQuantity, onRemove, onNavigate }: CartItemPro
 
   return (
     <li className="cart-item">
-      <div className={"cart-thumb" + (product.imageFit === "cover" ? " is-cover" : "")}>
+      <div className={"cart-thumb" + (product.imageFit === "cover" ? " is-cover" : "")} style={{ "--room": line.room }}>
         <ProductImage src={image} alt="" />
       </div>
       <div className="cart-item-info">

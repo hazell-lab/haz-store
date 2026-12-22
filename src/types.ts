@@ -92,6 +92,8 @@ export interface CartLine extends CartItem {
   product: Product;
   image: string;
   imageAlt: string;
+  // wall colour of the chosen colour
+  room: string;
   unitPrice: number;
   maxQuantity: number;
   lineTotal: number;

@@ -6,6 +6,7 @@ import { FormField } from "../components/FormField.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { ProductImage } from "../components/ProductImage.tsx";
 import { DEMO_ORDER_DELAY, DEMO_PROMO, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS } from "../config.ts";
+import { useCatalog } from "../context/CatalogContext.tsx";
 import { useToast } from "../context/ToastContext.tsx";
 import type { Order } from "../types.ts";
 import { useCart } from "../hooks/useCart.ts";
@@ -13,7 +14,7 @@ import { useOrders } from "../hooks/useOrders.ts";
 import { usePageTitle } from "../hooks/usePageMeta.ts";
 import { ROUTE_META } from "../utils/routeMeta.ts";
 import { formatPrice } from "../utils/format.ts";
-import { describeChoice, getCartTotals } from "../utils/cart.ts";
+import { describeChoice, getCartLines, getCartTotals } from "../utils/cart.ts";
 import { fullName } from "../utils/catalog.ts";
 import { checkPromoCode, createOrderRecord } from "../utils/orders.ts";
 import {
@@ -106,6 +107,25 @@ function CheckoutSteps({ current }: { current: number }) {
   );
 }
 
+// what was bought, standing together in the room of the first product
+function OrderRoom({ number }: { number: string }) {
+  const { orders } = useOrders();
+  const { products } = useCatalog();
+  const items = orders.find((order) => order.number === number)?.items ?? [];
+  // photos on a solid backdrop cannot stand against a wall
+  const lines = getCartLines(items, products).filter((line) => line.product.imageFit !== "cover");
+  if (lines.length === 0) return null;
+  return (
+    <div className="order-room" style={{ "--room": lines[0].room }} aria-hidden="true">
+      {lines.slice(0, 4).map((line) => (
+        <span className="order-room-item" key={line.key}>
+          <ProductImage src={line.image} alt="" sizes="(max-width: 768px) 44vw, 260px" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function OrderSuccess({ order }: { order: PlacedOrder }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -115,6 +135,7 @@ function OrderSuccess({ order }: { order: PlacedOrder }) {
 
   return (
     <div className="order-success" tabIndex={-1} ref={ref} role="status">
+      <OrderRoom number={order.number} />
       <span className="order-success-icon" aria-hidden="true">
         <Icon name="check" />
       </span>
@@ -435,7 +456,7 @@ function CheckoutContent() {
             <ul className="summary-list">
               {lines.map((line) => (
                 <li className="summary-item" key={line.key}>
-                  <div className={"summary-thumb" + (line.product.imageFit === "cover" ? " is-cover" : "")}>
+                  <div className={"summary-thumb" + (line.product.imageFit === "cover" ? " is-cover" : "")} style={{ "--room": line.room }}>
                     <ProductImage src={line.image} alt="" />
                     <span className="summary-qty" aria-hidden="true">
                       {line.quantity}

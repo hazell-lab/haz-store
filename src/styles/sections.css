@@ -309,22 +309,98 @@
 
 /* shop head: the title large, the line beside it on wide screens */
 .shop-page {
-    padding-top: clamp(32px, 1rem + 3vw, 72px);
+    padding-bottom: var(--section-y);
 }
 
-.shop-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-    align-items: end;
-    gap: var(--space-4) var(--space-7);
-    padding-bottom: clamp(24px, 1rem + 2vw, 48px);
+/* the shop's wall: the same room as the department you walked in from on the home page.
+   the header stands inside it. the height never changes, so choosing a category does not move the filters */
+.shop-wall {
+    position: relative;
+    isolation: isolate;
+    height: calc(var(--header-h) + 276px);
+    margin-top: calc(var(--header-h) * -1 - 1px); /* the header and its hairline */
+    padding-top: var(--header-h);
+    overflow: clip;
+    transition: background-color 700ms var(--ease-out);
 }
 
-.shop-lede {
-    font-family: var(--font-read);
-    font-size: var(--fs-body);
-    line-height: 1.65;
-    color: var(--ink-2);
+.shop-wall::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 72px;
+    z-index: -1;
+    background: var(--floor);
+    transition: background-color 700ms var(--ease-out);
+}
+
+.shop-wall-inner {
+    position: relative;
+    height: 100%;
+}
+
+.shop-wall-copy {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(12px, 2vw, 28px);
+    animation: name-rise 600ms var(--ease-out) both;
+}
+
+.shop-wall-title {
+    font-family: var(--font-display);
+    /* long names are set smaller, so they stop before the products */
+    font-size: min(7vw, 6.5rem, min(42vw, 600px) / var(--wide));
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+}
+
+.shop-wall-text {
+    max-width: 38ch;
+    margin-top: var(--space-4);
+    font-size: var(--fs-md);
+    line-height: 1.45;
+}
+
+.shop-wall-shelf {
+    position: absolute;
+    right: 0;
+    bottom: 18px;
+    display: flex;
+}
+
+.shop-wall-item {
+    width: clamp(170px, 17vw, 236px);
+    aspect-ratio: 1 / 1;
+}
+
+.shop-wall-item + .shop-wall-item {
+    margin-left: -26px;
+}
+
+.shop-wall-shelf:has(.shop-wall-item:nth-child(4)) .shop-wall-item {
+    width: clamp(130px, 14.5vw, 236px);
+}
+
+.shop-wall-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.28));
+}
+
+/* every card in the shop stands in its room */
+.shop-grid .product-media {
+    background: var(--room, var(--field));
+}
+
+.shop-grid .wishlist-btn {
+    color: var(--graphite);
+}
+
+/* the wall already closes the space above the index */
+.shop-page .category-pills {
+    border-top: 0;
 }
 
 /* categories: a text index grouped by department, under a rule. the chosen one is underlined
@@ -853,12 +929,6 @@ fieldset.filter-group {
     }
 }
 
-@media (max-width: 900px) {
-    .shop-head {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 768px) {
     .product-grid,
     .shop-grid {
@@ -970,4 +1040,38 @@ fieldset.filter-group {
 .price-input .form-control::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+@media (max-width: 900px) {
+    .shop-wall {
+        height: calc(var(--header-h) + 316px);
+    }
+
+    .shop-wall-title {
+        font-size: clamp(2.75rem, 7vw, 4rem);
+    }
+
+    .shop-wall-text {
+        margin-top: var(--space-2);
+        font-size: var(--fs-sm);
+    }
+
+    .shop-wall-shelf {
+        right: 50%;
+        bottom: 14px;
+        translate: 50% 0;
+    }
+
+    .shop-wall-item {
+        width: min(36vw, 170px);
+    }
+
+    /* four products overlap a little more, so they still fit the screen */
+    .shop-wall-item + .shop-wall-item {
+        margin-left: -5vw;
+    }
+
+    .shop-wall-shelf:has(.shop-wall-item:nth-child(4)) .shop-wall-item {
+        width: min(31vw, 160px);
+    }
 }

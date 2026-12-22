@@ -1,7 +1,6 @@
 import { type MouseEvent, useRef, useState } from "react";
 import type { Colour, Product } from "../types.ts";
 import { Icon } from "./Icon.tsx";
-import { roomStyle } from "../utils/rooms.ts";
 import { ProductImage } from "./ProductImage.tsx";
 
 // the maker's photo of the chosen colour on its field, any extra views beside it, and click or tap to zoom
@@ -45,7 +44,7 @@ export function ProductGallery({ product, colour }: { product: Product; colour?:
   }
 
   return (
-    <div className="pdp-gallery" style={roomStyle(colour)}>
+    <div className="pdp-gallery">
       <div className={"pdp-plate" + (product.imageFit === "cover" && index === 0 ? " is-cover" : "")}>
         <button
           ref={frameRef}
@@ -64,7 +63,7 @@ export function ProductGallery({ product, colour }: { product: Product; colour?:
             key={view.src}
             src={view.src}
             alt=""
-            sizes={zoomed ? "200vw" : "(max-width: 900px) 92vw, 52vw"}
+            sizes={zoomed ? "200vw" : "(max-width: 900px) 100vw, 58vw"}
             eager={index === 0}
           />
           <span className="visually-hidden">Zoom: {view.alt}</span>

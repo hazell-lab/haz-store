@@ -4,6 +4,7 @@ import type { Product } from "../types.ts";
 import { getProductsInCategory } from "../utils/catalog.ts";
 import { formatPrice } from "../utils/format.ts";
 import { getSalePrice, hasPriceRange } from "../utils/pricing.ts";
+import { roomStyle } from "../utils/rooms.ts";
 import { Icon } from "./Icon.tsx";
 import { ProductImage } from "./ProductImage.tsx";
 
@@ -150,7 +151,11 @@ export function ProductComparison({ product, products, limit = 3 }: { product: P
                 <td />
                 {columns.map((item) => (
                   <th key={item.id} scope="col" className={item.id === product.id ? "is-current" : undefined}>
-                    <span className={"compare-plate" + (item.imageFit === "cover" ? " is-cover" : "")} aria-hidden="true">
+                    <span
+                      className={"compare-plate" + (item.imageFit === "cover" ? " is-cover" : "")}
+                      style={roomStyle(item.colours[0])}
+                      aria-hidden="true"
+                    >
                       <ProductImage src={item.image} alt="" />
                     </span>
                     {item.id === product.id ? (

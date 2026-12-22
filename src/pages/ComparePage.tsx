@@ -9,6 +9,7 @@ import { COMPARE_LIMIT } from "../config.ts";
 import { useCart } from "../hooks/useCart.ts";
 import { useCompare } from "../hooks/useCompare.ts";
 import { usePageTitle } from "../hooks/usePageMeta.ts";
+import { roomStyle } from "../utils/rooms.ts";
 import { ROUTE_META } from "../utils/routeMeta.ts";
 import { fullName } from "../utils/catalog.ts";
 import { formatPrice } from "../utils/format.ts";
@@ -56,7 +57,10 @@ function CompareContent() {
               {items.map((product) => (
                 <th scope="col" key={product.id}>
                   <div className="compare-product">
-                    <div className={"compare-thumb" + (product.imageFit === "cover" ? " is-cover" : "")}>
+                    <div
+                      className={"compare-thumb" + (product.imageFit === "cover" ? " is-cover" : "")}
+                      style={roomStyle(product.colours[0])}
+                    >
                       <ProductImage src={product.image} alt="" />
                     </div>
                     <Link to={"/product/" + product.id}>{fullName(product)}</Link>

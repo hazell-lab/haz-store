@@ -6,7 +6,17 @@ import { EmptyState } from "./States.jsx";
 
 // a grid of product cards, or an empty state when the list is empty
 // animateFrom: index of the first card that animates in (-1 for none)
-export function ProductGrid({ products, className = "", emptyIcon = "search", emptyMessage, animateFrom = -1, eagerCount = 0, label }) {
+// leadSizes: how wide the first photo is shown, when a layout makes that card larger
+export function ProductGrid({
+  products,
+  className = "",
+  emptyIcon = "search",
+  emptyMessage,
+  animateFrom = -1,
+  eagerCount = 0,
+  leadSizes,
+  label,
+}) {
   const { add } = useCart();
   const { ids, toggle } = useWishlist();
   // stable callbacks so memoized cards only re-render when their own data changes
@@ -37,6 +47,7 @@ export function ProductGrid({ products, className = "", emptyIcon = "search", em
           index={Math.max(0, index - Math.max(animateFrom, 0))}
           animate={animateFrom >= 0 && index >= animateFrom}
           eager={index < eagerCount}
+          sizes={index === 0 ? leadSizes : undefined}
         />
       ))}
     </div>

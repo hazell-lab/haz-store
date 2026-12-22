@@ -45,7 +45,7 @@ export function Window({ products, loading }) {
         {/* key: the field and the words change together, and play their short swap */}
         <div className={"window-field" + (product.imageFit === "cover" ? " is-cover" : "")} key={"field" + product.id}>
           <Link to={url} tabIndex={-1} aria-hidden="true" className="window-image">
-            <ProductImage src={colour?.image ?? product.image} alt="" eager />
+            <ProductImage src={colour?.image ?? product.image} alt="" sizes="(max-width: 768px) 79vw, 42vw" eager />
           </Link>
           <p className="window-caption">
             {product.colours.length > 1 ? "Shown in " + colour.name + ", one of " + product.colours.length + " colours" : colour?.name}

@@ -61,3 +61,30 @@ test("fixed app pages are served as their own file with their own title", async 
     expect(await response.text()).toContain("<title>" + title + " | Haz Store</title>");
   }
 });
+
+test("pages do not jump when the products arrive late", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.shifts = [];
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) {
+          window.shifts.push({ value: entry.value, moved: entry.sources.map((source) => source.node?.id || source.node?.className) });
+        }
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.route("**/data/products.json", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await route.continue();
+  });
+  for (const path of ["/", "/shop", "/product/11", "/compare"]) {
+    await page.goto(path);
+    // the loading state is on screen before the products are
+    await expect(page.locator("main [role='status']").first()).toBeAttached();
+    await expect(page.locator("main img, main .empty-state").first()).toBeVisible();
+    await page.waitForTimeout(300);
+    const shifts = await page.evaluate(() => window.shifts);
+    const total = shifts.reduce((sum, shift) => sum + shift.value, 0);
+    expect.soft(total, path + " " + JSON.stringify(shifts)).toBeLessThan(0.02);
+  }
+});

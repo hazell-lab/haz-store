@@ -1,5 +1,10 @@
 /* 7. checkout, order summary (shared with the bag page), promo code and confirmation */
 
+/* nothing sits beside the title here, so it gets the whole row and stays on one line */
+.checkout-section .section-header-split {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 /* one demo notice, under the page title */
 .demo-banner {
     grid-column: 1 / -1;

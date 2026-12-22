@@ -29,16 +29,19 @@ body.no-scroll {
     overflow: hidden;
 }
 
-/* smooth color change when the theme is switched */
-html.theme-transition,
-html.theme-transition *,
-html.theme-transition *::before,
-html.theme-transition *::after {
-    transition:
-        background-color var(--dur-2) ease,
-        color var(--dur-2) ease,
-        border-color var(--dur-2) ease,
-        fill var(--dur-2) ease !important;
+/* switching the theme fades one picture of the page into the next (see useTheme.ts).
+   nothing on the page fades by itself meanwhile, so everything changes together */
+html.theme-switch,
+html.theme-switch *,
+html.theme-switch *::before,
+html.theme-switch *::after {
+    transition: none !important;
+}
+
+html.theme-switch::view-transition-old(root),
+html.theme-switch::view-transition-new(root) {
+    animation-duration: var(--dur-2);
+    animation-timing-function: ease;
 }
 
 img {

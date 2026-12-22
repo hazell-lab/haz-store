@@ -55,7 +55,7 @@ async function placeOrder(request: Request, env: Env): Promise<Response> {
     return Response.json({ error: "invalid" }, { status: 400 });
   }
 
-  const earlier = await findOrder(env.DB, wanted.requestId);
+  const earlier = await findOrder(env.DB, wanted.requestId, userId);
   if (earlier) {
     return Response.json(earlier);
   }
@@ -69,7 +69,7 @@ async function placeOrder(request: Request, env: Env): Promise<Response> {
     await saveOrder(env.DB, order, wanted.requestId, products, userId);
   } catch (error) {
     // the same order can arrive twice at the same moment, the second one gets the first one's answer
-    const twin = await findOrder(env.DB, wanted.requestId);
+    const twin = await findOrder(env.DB, wanted.requestId, userId);
     if (twin) {
       return Response.json(twin);
     }

@@ -102,6 +102,7 @@ export async function saveOrder(db: D1Database, order: Order, requestId: string,
 }
 
 interface OrderRow {
+  user_id: string | null;
   number: string;
   created_at: string;
   payment: string;
@@ -133,11 +134,15 @@ function toOrder(row: OrderRow, items: ItemRow[]): Order {
   };
 }
 
-// an order this browser has already placed, for example when the first answer got lost
-export async function findOrder(db: D1Database, requestId: string): Promise<Order | null> {
+// an order this browser has already placed, for example when the first answer got lost.
+// a customer who signed in since then gets it in their account, unless it already has an owner
+export async function findOrder(db: D1Database, requestId: string, userId: string | null): Promise<Order | null> {
   const row = await db.prepare("SELECT * FROM orders WHERE request_id = ?").bind(requestId).first<OrderRow>();
   if (!row) {
     return null;
+  }
+  if (userId !== null && row.user_id === null) {
+    await db.prepare("UPDATE orders SET user_id = ? WHERE number = ? AND user_id IS NULL").bind(userId, row.number).run();
   }
   const { results } = await db
     .prepare(ITEMS + " WHERE order_number = ? ORDER BY position")

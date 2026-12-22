@@ -1,4 +1,4 @@
-# builds the shop and publishes it to github pages at /haz-store/
+# deploys the shop's server, then builds the shop and publishes it to github pages at /haz-store/
 # (repository settings > pages > source must be "GitHub Actions")
 name: Deploy to GitHub Pages
 
@@ -37,8 +37,35 @@ jobs:
         with:
           path: dist
 
-  deploy:
+  # the server has its own copy of the products and refuses an order with another price,
+  # so it goes first, and the website waits when it fails
+  server:
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - if: env.HAS_TOKEN == 'false'
+        run: echo "::warning::The shop's server was not deployed, because the secret CLOUDFLARE_API_TOKEN is missing. New prices and products will not work at checkout."
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v5
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.HAS_TOKEN == 'true'
+        run: npm ci
+      - if: env.HAS_TOKEN == 'true'
+        run: npm run server:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy:
+    needs: [build, server]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

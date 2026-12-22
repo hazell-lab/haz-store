@@ -17,6 +17,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "server": "node server/wrangler.mjs d1 migrations apply haz-store --local -c server/wrangler.jsonc && node server/wrangler.mjs dev -c server/wrangler.jsonc --var ALLOWED_ORIGINS:http://localhost:5173",
+    "server:deploy": "node server/wrangler.mjs d1 migrations apply haz-store --remote -c server/wrangler.jsonc && node server/wrangler.mjs deploy -c server/wrangler.jsonc",
     "server:types": "node server/wrangler.mjs types server/runtime.d.ts -c server/wrangler.jsonc --include-env=false",
     "lint": "eslint .",
     "typecheck": "npm run server:types && tsc && tsc -p worker && tsc -p server",

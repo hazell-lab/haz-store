@@ -6,6 +6,7 @@ import { useTheme } from "../hooks/useTheme.ts";
 import { useWishlist } from "../hooks/useWishlist.ts";
 import { Icon } from "./Icon.tsx";
 import { SearchBar } from "./SearchBar.tsx";
+import { hasServer } from "../services/shopServer.ts";
 import { DEPARTMENTS, departmentUrl } from "../config.ts";
 
 export function Logo({ className = "logo" }: { className?: string }) {
@@ -165,6 +166,8 @@ export function Header() {
     setMenuOpen((open) => !open);
   }
 
+  // the account lives with the orders, there are no accounts without a server
+  const ordersLabel = hasServer() ? "Orders and account" : "Demo orders";
   const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
   return (
@@ -197,6 +200,9 @@ export function Header() {
             <NavLink className="nav-extra-btn" to="/wishlist">
               <Icon name="heart" /> Wishlist{wishlistCount > 0 ? " (" + wishlistCount + ")" : ""}
             </NavLink>
+            <NavLink className="nav-extra-btn" to="/orders">
+              <Icon name="user" /> {ordersLabel}
+            </NavLink>
             <button type="button" className="nav-extra-btn" onClick={toggleTheme}>
               <ThemeIcons />
               <span className="theme-label">{theme === "dark" ? "Light mode" : "Dark mode"}</span>
@@ -222,6 +228,9 @@ export function Header() {
           <button type="button" className="icon-btn hide-md" onClick={toggleTheme} aria-label={themeLabel}>
             <ThemeIcons />
           </button>
+          <NavLink to="/orders" className="icon-btn hide-md" aria-label={ordersLabel}>
+            <Icon name="user" />
+          </NavLink>
           <NavLink
             to="/wishlist"
             className="icon-btn wish-btn"

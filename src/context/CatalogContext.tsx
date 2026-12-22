@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { type CatalogFetcher, fetchCatalog } from "../services/catalogService.ts";
 import { fetchStock, hasServer, type LiveStock } from "../services/shopServer.ts";
 import type { Catalog } from "../types.ts";
@@ -16,7 +16,7 @@ export interface CatalogProviderProps {
 }
 
 const CatalogContext = createContext<
-  (CatalogState & { reload: () => void; setStock: (stock: LiveStock) => void; refreshStock: () => void }) | null
+  (CatalogState & { reload: () => void; setStock: (stock: LiveStock) => void; refreshStock: (maxAge?: number) => void }) | null
 >(null);
 
 // loads the products once and shares them with the whole app
@@ -44,12 +44,15 @@ export function CatalogProvider({ children, initialCatalog, fetcher }: CatalogPr
     return () => controller.abort();
   }, [attempt, initialCatalog, fetcher]);
 
-  const refreshStock = useCallback(() => {
-    if (hasServer()) {
+  // maxAge: do not ask again when the last question is younger than this (milliseconds)
+  const askedAt = useRef(-Infinity);
+  const refreshStock = useCallback((maxAge = 0) => {
+    if (hasServer() && performance.now() - askedAt.current >= maxAge) {
+      askedAt.current = performance.now();
       fetchStock().then((next) => next && setStock(next));
     }
   }, []);
-  useEffect(refreshStock, [refreshStock]);
+  useEffect(() => refreshStock(), [refreshStock]);
 
   // show the loading state again, then fetch once more
   const reload = useCallback(() => {

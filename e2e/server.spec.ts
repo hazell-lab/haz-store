@@ -38,8 +38,12 @@ test.beforeAll(async ({ request }) => {
 test("an order is placed on the server without anything personal", async ({ page, request }) => {
   const before = await stockOf(request, 11);
   await seedStorage(page, { cart: [{ id: 11, quantity: 2 }] });
+  let questions = 0;
+  page.on("request", (item) => (questions += item.url() === API + "/stock" ? 1 : 0));
   await openPage(page, "/checkout");
+  await expect(page.getByText("Orders without an account are deleted after 30 days.")).toBeVisible();
   await fillCheckout(page);
+  expect(questions).toBe(1);
   const sent = page.waitForRequest((item) => item.url() === API + "/orders" && item.method() === "POST");
   await placeOrder(page);
 

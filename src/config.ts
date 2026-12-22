@@ -53,6 +53,8 @@ export const CLOSE_UP = {
 export const RELATED_LIMIT = 4;
 export const ORDER_HISTORY_LIMIT = 10;
 export const COMPARE_LIMIT = 3;
+// how long the server keeps an order placed without an account
+export const GUEST_ORDER_DAYS = 30;
 
 // the one demo promo code (shown openly at checkout, nothing real is discounted)
 export const DEMO_PROMO = { code: "HAZDEMO10", percent: 10 };

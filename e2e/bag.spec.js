@@ -108,6 +108,8 @@ test("the bag drawer works on a phone held sideways", async ({ page }) => {
   await page.getByRole("button", { name: /^Bag, / }).click();
   const drawer = page.getByRole("dialog", { name: /bag/i });
   await expect(drawer).toBeVisible();
+  // it slides in from the side, and a tap only lands once it has arrived
+  await expect(drawer).toBeInViewport({ ratio: 1 });
   for (const [width, height] of [
     [844, 390],
     [667, 375],

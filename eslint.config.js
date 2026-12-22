@@ -1,26 +1,25 @@
 import js from "@eslint/js";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default [
   { ignores: ["dist", "coverage", "playwright-report", "test-results"] },
   js.configs.recommended,
+  ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
-    files: ["**/*.{js,jsx}"],
+    files: ["**/*.{js,ts,tsx}"],
     languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
       globals: { ...globals.browser },
-      parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {
-      "no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
   // tests, config files and build scripts also run in node
   {
-    files: ["**/*.test.{js,jsx}", "src/test/**", "e2e/**", "*.config.js", "scripts/**/*.mjs"],
+    files: ["**/*.test.{ts,tsx}", "src/test/**", "e2e/**", "*.config.{js,ts}", "scripts/**/*.mjs"],
     languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
   },
 ];

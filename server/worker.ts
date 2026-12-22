@@ -1,4 +1,5 @@
 import catalogJson from "../public/data/products.json";
+import { GUEST_ORDER_DAYS } from "../src/config.ts";
 import { normalizeCatalog } from "../src/services/catalogService.ts";
 import { cleanUpAccounts, createAccount, createChallenge, deleteAccount, findUser, signIn, signOut } from "./accounts.ts";
 import { findOrder, getStock, listOrders, priceOrder, readOrderRequest, saveOrder } from "./orders.ts";
@@ -11,7 +12,6 @@ export interface Env {
 }
 
 const MAX_BODY = 20_000;
-const KEEP_ORDERS_DAYS = 30;
 
 // the same file the website shows, so both always know the same products and prices
 const { products } = normalizeCatalog(catalogJson);
@@ -151,7 +151,7 @@ export default {
 
   // every night the shelves are filled again and old orders without an account are removed
   async scheduled(_event: unknown, env: Env): Promise<void> {
-    const oldest = new Date(Date.now() - KEEP_ORDERS_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    const oldest = new Date(Date.now() - GUEST_ORDER_DAYS * 24 * 60 * 60 * 1000).toISOString();
     await env.DB.batch([
       env.DB.prepare("DELETE FROM stock"),
       env.DB.prepare("DELETE FROM orders WHERE user_id IS NULL AND created_at < ?").bind(oldest),

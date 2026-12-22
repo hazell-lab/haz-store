@@ -6,7 +6,7 @@ import { CatalogGate } from "../components/CatalogGate.tsx";
 import { FormField } from "../components/FormField.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { ProductImage } from "../components/ProductImage.tsx";
-import { DEMO_ORDER_DELAY, DEMO_PROMO, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS } from "../config.ts";
+import { DEMO_ORDER_DELAY, DEMO_PROMO, GUEST_ORDER_DAYS, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS } from "../config.ts";
 import { useAccount } from "../context/AccountContext.tsx";
 import { useCatalog } from "../context/CatalogContext.tsx";
 import { useToast } from "../context/ToastContext.tsx";
@@ -246,6 +246,9 @@ const REFUSALS = {
   unreachable: "The shop could not be reached, so your order was not confirmed. Your bag is safe: check your connection, then try again.",
 };
 
+// opening the shop on this page has only just asked for the stock
+const STOCK_AGE = 5000;
+
 function CheckoutContent() {
   const { setStock, refreshStock } = useCatalog();
   const { token, forget } = useAccount();
@@ -267,7 +270,7 @@ function CheckoutContent() {
   const mounted = useRef(true);
 
   // someone else may have bought from the shelf since the page was opened
-  useEffect(refreshStock, [refreshStock]);
+  useEffect(() => refreshStock(STOCK_AGE), [refreshStock]);
 
   // save the order while the page is open, forget it when the page is left
   useEffect(() => {
@@ -568,7 +571,9 @@ export default function CheckoutPage() {
           <p className="demo-banner" role="note">
             <strong>This checkout is a demo.</strong> No card or bank details are asked for, no payment is taken,{" "}
             {hasServer()
-              ? "and the shop only receives what you order, never your name, email or address."
+              ? "and the shop only receives what you order, never your name, email or address. Orders without an account are deleted after " +
+                GUEST_ORDER_DAYS +
+                " days."
               : "and the order is only saved in this browser."}
           </p>
         </header>

@@ -6,7 +6,9 @@ export function getProductById(products: Product[], id: number | undefined) {
 
 // products with the stock the server reported, products it does not mention keep their own
 export function withLiveStock(products: Product[], stock: Record<number, number> | null) {
-  return stock ? products.map((product) => ({ ...product, stock: stock[product.id] ?? product.stock })) : products;
+  const isNews = stock !== null && products.some((product) => (stock[product.id] ?? product.stock) !== product.stock);
+  // the same list when nothing changed, so the page is not drawn again
+  return isNews ? products.map((product) => ({ ...product, stock: stock[product.id] ?? product.stock })) : products;
 }
 
 export function getProductsInCategory(products: Product[], categoryName: string) {

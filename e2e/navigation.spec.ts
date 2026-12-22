@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { boxOf, openPage, seedStorage, watchErrors } from "./helpers.ts";
+import { boxOf, isMobile, openPage, seedStorage, watchErrors } from "./helpers.ts";
 
 const routes = [
   { path: "/", heading: "Haz Store, a demo electronics store" },
@@ -158,4 +158,13 @@ test("the catalog is asked for early and only once", async ({ page }) => {
   await expect(page.locator(".stage-item")).toHaveCount(6);
   await expect(page.locator('link[rel="preload"][as="fetch"]')).toHaveCount(1);
   expect(requests).toHaveLength(1);
+});
+
+test("the orders are one step away in the header or the menu", async ({ page }, testInfo) => {
+  await openPage(page, "/shop");
+  if (isMobile(testInfo)) {
+    await page.getByRole("button", { name: "Toggle menu" }).click();
+  }
+  await page.getByRole("banner").getByRole("link", { name: "Demo orders" }).click();
+  await expect(page.locator("main h1")).toHaveText("Demo orders");
 });

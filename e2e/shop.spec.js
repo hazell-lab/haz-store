@@ -72,3 +72,32 @@ test("the mobile filter sheet opens and closes with escape", async ({ page }, te
   await expect(page.locator(".filter-panel.open")).toHaveCount(0);
   await expect(toggle).toBeFocused();
 });
+
+test("card controls have 44px touch targets and every colour can be reached", async ({ page }, testInfo) => {
+  test.skip(!isMobile(testInfo), "mobile only");
+  await openPage(page, "/shop");
+  const card = cards(page)
+    .filter({ has: page.locator("button.card-swatch:nth-child(5)") })
+    .first();
+  const swatch = card.locator("button.card-swatch");
+  const add = card.locator(".quick-add");
+  await add.scrollIntoViewIfNeeded();
+  // measured by what a finger hits 21px from the middle, because the add button's target is larger than its outline
+  for (const control of [swatch.first(), add]) {
+    const reached = await control.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      return [
+        [x, y - 21],
+        [x, y + 21],
+        [x - 21, y],
+        [x + 21, y],
+      ].map(([left, top]) => node.contains(document.elementFromPoint(left, top)));
+    });
+    expect(reached).toEqual([true, true, true, true]);
+  }
+  // the last colour starts outside the row and is swiped to
+  await swatch.last().click();
+  await expect(swatch.last()).toHaveAttribute("aria-pressed", "true");
+});

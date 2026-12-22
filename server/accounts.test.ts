@@ -184,6 +184,20 @@ describe("passkey accounts", () => {
     expect(await server.count("orders")).toBe(0);
   });
 
+  it("keeps an order whose answer got lost, when the customer signs in before trying again", async () => {
+    const request = order();
+    const first = (await (await server.post("/orders", request)).json()) as Order;
+    const one = await newAccount();
+    const two = await newAccount();
+    expect(await (await server.post("/orders", request, one.token)).json()).toEqual(first);
+    expect(await ordersOf(one.token)).toEqual([first]);
+    // it has an owner now, nobody else can take it
+    await server.post("/orders", request, two.token);
+    expect(await ordersOf(two.token)).toEqual([]);
+    expect(await ordersOf(one.token)).toEqual([first]);
+    expect(await server.count("orders")).toBe(1);
+  });
+
   it("deletes everything of an account and nothing of another", async () => {
     const one = await newAccount();
     const two = await newAccount();

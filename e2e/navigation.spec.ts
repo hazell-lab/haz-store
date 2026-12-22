@@ -168,3 +168,43 @@ test("the orders are one step away in the header or the menu", async ({ page }, 
   await page.getByRole("banner").getByRole("link", { name: "Demo orders" }).click();
   await expect(page.locator("main h1")).toHaveText("Demo orders");
 });
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test("the theme changes everywhere at once, motion: " + motion, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: motion });
+    await openPage(page, "/shop");
+    if (isMobile(testInfo)) {
+      await page.getByRole("button", { name: "Toggle menu" }).click();
+      await page.waitForTimeout(400);
+    }
+    // elements fading one by one is what made the switch stutter
+    await page.evaluate(() => {
+      // the phone menu may still be opening, only what follows the press counts
+      document.addEventListener("click", () => (document.body.dataset.fades = "0"), true);
+      document.addEventListener("transitionrun", (event) => {
+        if (/color|fill/.test(event.propertyName)) document.body.dataset.fades = String(Number(document.body.dataset.fades ?? 0) + 1);
+      });
+    });
+    const theme = page.locator("html");
+    const button = page.getByRole("banner").getByRole("button", { name: /dark mode|light mode/i });
+    await button.click();
+    await expect(theme).toHaveAttribute("data-theme", "dark");
+    await expect(button).toHaveAccessibleName(/light mode/i);
+    await expect(theme).not.toHaveClass(/theme-switch/);
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(20, 20, 20)");
+    expect(Number((await page.locator("body").getAttribute("data-fades")) ?? 0)).toBeLessThan(10);
+
+    // two quick clicks end where they started
+    await button.dblclick();
+    await expect(theme).toHaveAttribute("data-theme", "dark");
+    await expect(theme).not.toHaveClass(/theme-switch/);
+
+    // a click elsewhere during the fade is not lost
+    const search = page.getByRole("banner").getByRole("button", { name: /search/i });
+    const place = (await search.boundingBox())!;
+    await button.click();
+    await page.mouse.click(place.x + place.width / 2, place.y + place.height / 2);
+    await expect(search).toHaveAttribute("aria-expanded", "true");
+    await expect(theme).toHaveAttribute("data-theme", "light");
+  });
+}

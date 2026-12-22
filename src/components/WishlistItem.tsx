@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Product } from "../types.ts";
+import { roomStyle } from "../utils/rooms.ts";
 import { PriceDisplay } from "./PriceDisplay.tsx";
 import { ProductImage } from "./ProductImage.tsx";
 import { StockText } from "./StockText.tsx";
@@ -17,7 +18,7 @@ export function WishlistItem({ product, inCart, onAdd, onRemove }: WishlistItemP
 
   return (
     <li className="cart-item">
-      <div className={"cart-thumb" + (product.imageFit === "cover" ? " is-cover" : "")}>
+      <div className={"cart-thumb" + (product.imageFit === "cover" ? " is-cover" : "")} style={roomStyle(product.colours[0])}>
         <ProductImage src={product.image} alt="" />
       </div>
       <div className="cart-item-info">

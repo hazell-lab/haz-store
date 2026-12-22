@@ -153,12 +153,12 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 151 tests in 21 files (about 90% of lines covered):
+`npm test` runs 156 tests in 22 files (about 90% of lines covered):
 
-- unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
+- unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, the shop wall, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: browsing and filtering, adding to the bag, the product page, compare, the wishlist, the demo checkout, order history, loading and error states and the 404 page
 
-`npm run test:e2e` runs 65 Playwright tests against the production build, on a desktop and a phone screen (130 runs, 6 of them skipped because they only apply to one screen size):
+`npm run test:e2e` runs 66 Playwright tests against the production build, on a desktop and a phone screen (132 runs, 6 of them skipped because they only apply to one screen size):
 
 - every page opens directly from its link without console errors, robots.txt and the sitemap are served, and no page scrolls sideways
 - the home page rail (dragging, choosing, every name fitting the wall from 320px up), filters, chips, header search, the mobile filter sheet, the bag drawer, stock limits, choosing a colour, the product gallery, the comparison on a phone, saving across reloads, the wishlist, the demo checkout and order history

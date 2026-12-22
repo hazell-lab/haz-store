@@ -53,18 +53,38 @@
 }
 
 /* gallery */
-.pdp-gallery {
-    display: grid;
-    gap: var(--space-3);
+/* the room of the chosen colour, the same one it has in the window. it runs from the edge of the screen
+   to the buy column and holds its place while that column scrolls */
+.pdp-room {
+    --edge: max(var(--gutter), (100vw - var(--container)) / 2);
+    position: sticky;
+    top: var(--header-h);
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: clamp(520px, 100svh - var(--header-h) - 37px, 940px); /* all of it fits under the notice bar and the header */
+    margin-left: calc(var(--edge) * -1);
+    padding: 0 var(--space-5) var(--space-4) var(--edge);
+    overflow: clip;
+    transition: background-color 700ms var(--ease-out);
 }
 
-.pdp-plate {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    /* the room of the chosen colour, the same one it has in the window */
-    background: var(--room, var(--field));
+.pdp-room::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 21%;
+    z-index: -2;
+    background: var(--floor);
     transition: background-color 700ms var(--ease-out);
+}
+
+/* the photo fills the room, so zooming in is never cut off by a smaller frame */
+.pdp-plate {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
 }
 
 .zoom-frame img {
@@ -87,10 +107,15 @@
 .zoom-frame img {
     width: 100%;
     height: 100%;
-    padding: 9%;
+    padding: 60px 7% 72px;
     object-fit: contain;
     transform-origin: var(--zx, 50%) var(--zy, 50%);
     transition: transform var(--dur-3) var(--ease-out);
+}
+
+/* a photo with its own backdrop hangs in the room as a picture, clear of the words around it */
+.pdp-plate.is-cover {
+    inset: 60px var(--space-5) 64px var(--edge);
 }
 
 .pdp-plate.is-cover .zoom-frame img {
@@ -108,13 +133,13 @@
 
 .zoom-hint {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
+    right: var(--space-5);
+    bottom: 18px;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     padding: 6px 10px;
-    background: var(--surface);
+    background: var(--gallery);
     font-size: var(--fs-label);
     font-weight: 500;
     color: var(--ink-2);
@@ -126,10 +151,16 @@
     height: 16px;
 }
 
+/* a zoomed photo fills the room, so the words on it get a piece of wall behind them */
+.pdp-room:has(.is-zoomed) :is(.breadcrumb ol, .source-note) {
+    width: fit-content;
+    background: var(--room);
+    box-shadow: 0 0 0 8px var(--room);
+}
+
 .pdp-gallery-bar {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: flex-end;
     gap: var(--space-4);
 }
 
@@ -143,6 +174,7 @@
     height: 64px;
     padding: 6px;
     overflow: hidden;
+    background: color-mix(in srgb, var(--room) 45%, white);
     box-shadow: inset 0 0 0 1px transparent;
     transition: box-shadow var(--dur-2) var(--ease);
 }
@@ -172,7 +204,8 @@
 /* buy column */
 .pdp-buy {
     position: sticky;
-    top: calc(var(--header-h) + 24px);
+    top: var(--header-h);
+    padding-top: var(--space-6);
     display: grid;
     gap: var(--space-4);
     align-content: start;
@@ -796,7 +829,24 @@ a.compare-name:hover {
         gap: var(--space-5);
     }
 
+    .pdp-room {
+        position: relative;
+        top: auto;
+        height: clamp(380px, 58svh, 620px);
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+    }
+
+    .zoom-frame img {
+        padding: 48px 5% 52px;
+    }
+
+    .pdp-plate.is-cover {
+        inset: 52px var(--gutter) 52px;
+    }
+
     .pdp-buy {
+        padding-top: 0;
         position: static;
     }
 

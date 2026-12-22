@@ -4,6 +4,11 @@
     margin-inline: auto;
 }
 
+/* keeps the pulled-up walls of the home page and the shop from moving the whole page when they arrive */
+main {
+    display: flow-root;
+}
+
 .section {
     padding: var(--section-y) 0;
     scroll-margin-top: var(--header-h);

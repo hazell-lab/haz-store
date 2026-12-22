@@ -46,7 +46,7 @@
     background: var(--paper);
 }
 
-/* over the room at the top of the home page the header has no wall of its own.
+/* over the room at the top of the home page and the shop the header has no wall of its own.
    it gets it back once you scroll, or when the menu or the search opens */
 @media (prefers-reduced-motion: no-preference) {
     .header::before {
@@ -54,7 +54,7 @@
     }
 }
 
-body:has(.stage) .header:not(.is-scrolled, :has(.nav-links.open, .search-panel:not([hidden]))) {
+body:has(.stage, .shop-wall) .header:not(.is-scrolled, :has(.nav-links.open, .search-panel:not([hidden]))) {
     --ink: var(--graphite);
     --ink-2: var(--graphite);
     --accent: var(--graphite);

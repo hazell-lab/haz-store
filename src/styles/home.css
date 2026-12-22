@@ -4,7 +4,10 @@
    rooms are lit the same in both themes, so the words on them are always graphite: at least 4.6 on every room colour */
 .stage,
 .wall,
-.closeup {
+.closeup,
+.shop-wall,
+.pdp-room,
+.order-room {
     --ink: var(--graphite);
     --ink-2: var(--graphite);
     --ink-3: var(--graphite);

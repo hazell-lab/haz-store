@@ -254,10 +254,9 @@ select.form-control {
 .cart-thumb,
 .summary-thumb,
 .compare-thumb,
-.compare-plate,
-.view-thumb,
-.pdp-plate {
-    background: var(--field);
+.compare-plate {
+    /* a product keeps the wall of its colour wherever it is shown */
+    background: var(--room, var(--field));
 }
 
 /* photos keep their own proportions inside the field, never cropped or stretched */

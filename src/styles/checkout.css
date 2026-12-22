@@ -467,7 +467,7 @@
     display: grid;
     justify-items: start;
     gap: var(--space-4);
-    max-width: 680px;
+    max-width: 860px;
     margin-bottom: var(--space-7);
     padding: clamp(28px, 4vw, 56px);
     border-radius: var(--radius-panel);
@@ -477,6 +477,46 @@
 
 .order-success:focus {
     outline: none;
+}
+
+/* the bought products on their floor, edge to edge at the top of the confirmation */
+.order-room {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: clamp(200px, 26vw, 300px);
+    margin: calc(clamp(28px, 4vw, 56px) * -1) calc(clamp(28px, 4vw, 56px) * -1) var(--space-3);
+    padding-bottom: 14px;
+    justify-self: stretch;
+    overflow: clip;
+}
+
+.order-room::before {
+    content: "";
+    position: absolute;
+    inset: 74% 0 0;
+    z-index: -1;
+    background: var(--floor);
+}
+
+.order-room-item {
+    flex: 0 1 260px;
+    min-width: 0;
+    height: 88%;
+}
+
+.order-room-item + .order-room-item {
+    margin-left: -3%;
+}
+
+.order-room-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.28));
 }
 
 .order-success-icon {

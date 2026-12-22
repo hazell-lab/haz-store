@@ -2,6 +2,7 @@ import { FREE_SHIPPING_LIMIT, SHIPPING_FEE } from "../config.ts";
 import type { CartItem, CartLine, CartTotals, Choice, Product } from "../types.ts";
 import { getProductById } from "./catalog.ts";
 import { findOption, getUnitPrice } from "./pricing.ts";
+import { DEFAULT_ROOM } from "./rooms.ts";
 
 // what cart changes return: the new cart, or the old one with the reason nothing changed
 type AddResult = { cart: CartItem[]; ok: true; key: string } | { cart: CartItem[]; ok: false; reason: "out-of-stock" | "stock-limit" };
@@ -153,6 +154,7 @@ export function getCartLines(cart: CartItem[], products: Product[]): CartLine[] 
         product,
         image: colour ? colour.image : product.image,
         imageAlt: colour ? colour.imageAlt : product.imageAlt,
+        room: colour ? colour.room : DEFAULT_ROOM,
         unitPrice,
         maxQuantity,
         lineTotal: roundMoney(unitPrice * item.quantity),

@@ -208,3 +208,30 @@ for (const motion of ["no-preference", "reduce"] as const) {
     await expect(theme).toHaveAttribute("data-theme", "light");
   });
 }
+
+test("a grey page runs down to the footer without a white stripe", async ({ page }) => {
+  for (const { path, bag } of [
+    { path: "/", bag: false },
+    { path: "/cart", bag: false },
+    { path: "/cart", bag: true },
+    { path: "/checkout", bag: false },
+    { path: "/checkout", bag: true },
+  ]) {
+    await openPage(page, "/");
+    await page.evaluate(
+      (items) => window.localStorage.setItem("HazStore3Cart", JSON.stringify(items)),
+      bag ? [{ id: 1, quantity: 1 }] : [],
+    );
+    await openPage(page, path);
+    await expect(page.locator("main > .section-alt:last-child")).toBeAttached();
+    const isGreyToFooter = await page.evaluate(() => {
+      const main = document.querySelector("main")!;
+      const last = main.lastElementChild!;
+      const top = document.querySelector(".footer")!.getBoundingClientRect().top;
+      const grey = getComputedStyle(last).backgroundColor;
+      const end = (getComputedStyle(main).backgroundColor === grey ? main : last).getBoundingClientRect().bottom;
+      return Math.abs(top - end) < 1;
+    });
+    expect(isGreyToFooter, path + (bag ? " with a full bag" : "")).toBe(true);
+  }
+});

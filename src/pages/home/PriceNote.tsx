@@ -15,7 +15,7 @@ export function PriceNote({ products }: { products: Product[] }) {
   }, [products]);
 
   return (
-    <section className="section price-note" id="prices" aria-labelledby="pricesTitle">
+    <section className="section section-alt price-note" id="prices" aria-labelledby="pricesTitle">
       <div className="container price-note-grid">
         <div className="price-note-copy">
           <h2 className="section-title" id="pricesTitle">

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openPage, watchErrors } from "./helpers.js";
+import { openPage, seedStorage, watchErrors } from "./helpers.js";
 
 const routes = [
   { path: "/", heading: "Haz Store, a demo electronics store" },
@@ -88,3 +88,37 @@ test("pages do not jump when the products arrive late", async ({ page }) => {
     expect.soft(total, path + " " + JSON.stringify(shifts)).toBeLessThan(0.02);
   }
 });
+
+test("compare, wishlist and the missing page fit a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seedStorage(page, { wishlist: [2, 5, 1], compare: [7, 8, 10] });
+
+  await openPage(page, "/compare");
+  await expect(page.locator(".compare-table thead img")).toHaveCount(3);
+  const sizes = await page.evaluate(() => {
+    const table = document.querySelector(".compare-scroll");
+    const root = document.documentElement;
+    return { page: root.scrollWidth - root.clientWidth, table: table.scrollWidth - table.clientWidth };
+  });
+  expect.soft(sizes.page, "only the table scrolls").toBeLessThanOrEqual(0);
+  expect.soft(sizes.table, "the third product is still reachable").toBeGreaterThan(0);
+
+  await openPage(page, "/wishlist");
+  const items = page.locator(".wishlist-list > li");
+  await expect(items).toHaveCount(3);
+  for (const item of await items.all()) {
+    await expectGap(item.getByRole("button").first(), item.getByRole("button").last());
+  }
+
+  await openPage(page, "/not-a-page");
+  const main = page.locator("main");
+  await expectGap(main.getByRole("link", { name: "Shop all products" }), main.getByRole("link", { name: "Back to home" }));
+});
+
+// two controls side by side or stacked, with room between them
+async function expectGap(first, second) {
+  const a = await first.boundingBox();
+  const b = await second.boundingBox();
+  const gap = Math.max(b.x - (a.x + a.width), b.y - (a.y + a.height));
+  expect.soft(gap, (await first.innerText()) + " / " + (await second.innerText())).toBeGreaterThanOrEqual(8);
+}

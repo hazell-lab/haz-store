@@ -12,7 +12,7 @@ export default function NotFoundPage() {
           This page does not exist.
         </h1>
         <p className="section-subtitle">The link may be old or mistyped. Try the shop or go back to the home page.</p>
-        <div className="hero-buttons">
+        <div className="not-found-actions">
           <Link to="/shop" className="btn btn-primary btn-large">
             Shop all products
           </Link>

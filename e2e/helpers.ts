@@ -46,6 +46,16 @@ export async function seedStorage(page: Page, { cart, wishlist, recent, compare,
   );
 }
 
+export async function fillCheckout(page: Page) {
+  await page.getByLabel("Full name").fill("Test Buyer");
+  await page.getByLabel("Email").fill("test@example.com");
+  await page.getByLabel("Phone number").fill("012-345 6789");
+  await page.getByLabel("Address").fill("1 Jalan Test");
+  await page.getByLabel("City").fill("Shah Alam");
+  await page.getByLabel("Postcode").fill("40000");
+  await page.getByLabel("State").selectOption("Selangor");
+}
+
 export function isMobile(testInfo: TestInfo) {
   return testInfo.project.name === "mobile";
 }

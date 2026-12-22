@@ -146,6 +146,20 @@ function siteUrl(): Plugin {
   };
 }
 
+// the page may only talk to the site itself, and to the shop's server when there is one
+function serverPolicy(): Plugin {
+  let address = "";
+  return {
+    name: "hazstore-server-policy",
+    configResolved(config) {
+      address = config.env.VITE_API_URL ?? "";
+    },
+    transformIndexHtml(html: string) {
+      return address ? html.replace("connect-src 'self'", "connect-src 'self' " + new URL(address).origin) : html;
+    },
+  };
+}
+
 // the dev server injects css as inline style tags, which the strict policy blocks.
 // allow inline styles in dev only, the build keeps style-src 'self'
 function devStylePolicy(): Plugin {
@@ -251,6 +265,7 @@ export default defineConfig({
     preloadFont(),
     preloadCatalog(),
     siteUrl(),
+    serverPolicy(),
     devStylePolicy(),
     spaFallback(),
     prerenderProducts(),
@@ -261,17 +276,29 @@ export default defineConfig({
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {
-    environment: "jsdom",
-    globals: true,
-    setupFiles: "./src/test/setup.ts",
-    css: false,
-    include: ["src/**/*.test.{ts,tsx}"],
-    // full app dom tests can be slow on a busy machine or ci runner
+    // full app dom tests and the local database can be slow on a busy machine or ci runner
     testTimeout: 15000,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "app",
+          environment: "jsdom",
+          globals: true,
+          setupFiles: "./src/test/setup.ts",
+          css: false,
+          include: ["src/**/*.test.{ts,tsx}"],
+        },
+      },
+      {
+        extends: true,
+        test: { name: "server", environment: "node", include: ["server/**/*.test.ts"] },
+      },
+    ],
     coverage: {
       provider: "v8",
-      include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/main.tsx", "src/**/*.d.ts", "src/types.ts"],
+      include: ["src/**/*.{ts,tsx}", "server/**/*.ts"],
+      exclude: ["**/*.test.{ts,tsx}", "src/test/**", "src/main.tsx", "**/*.d.ts", "src/types.ts"],
       reporter: ["text-summary", "html"],
     },
   },

@@ -5,6 +5,7 @@ import type { CartItem, Order } from "../types.ts";
 import { cleanCart, cleanIdList } from "../utils/cart.ts";
 import { cleanOrders } from "../utils/orders.ts";
 import { useCatalog } from "./CatalogContext.tsx";
+import { useToast } from "./ToastContext.tsx";
 
 interface Store {
   cart: CartItem[];
@@ -25,9 +26,14 @@ function sameJson(a: unknown, b: unknown) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+function countUnits(items: unknown) {
+  return Array.isArray(items) ? items.reduce((sum: number, item) => sum + (Number(item?.quantity) || 0), 0) : 0;
+}
+
 // cart, wishlist, recently viewed, compare list and demo orders, saved in local storage
 export function StoreProvider({ children }: { children: ReactNode }) {
   const { status, products } = useCatalog();
+  const { showToast } = useToast();
   const [cart, setCart] = useLocalStorage<CartItem[]>(STORAGE_KEYS.cart, []);
   const [wishlist, setWishlist] = useLocalStorage<number[]>(STORAGE_KEYS.wishlist, []);
   const [recent, setRecent] = useLocalStorage<number[]>(STORAGE_KEYS.recent, []);
@@ -49,11 +55,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const cleanedWishlist = cleanIdList(wishlist, products);
     const cleanedRecent = cleanIdList(recent, products).slice(0, RECENT_LIMIT);
     const cleanedCompare = cleanIdList(compare, products).slice(0, COMPARE_LIMIT);
-    if (!sameJson(cleanedCart, cart)) setCart(cleanedCart);
+    if (!sameJson(cleanedCart, cart)) {
+      setCart(cleanedCart);
+      if (countUnits(cleanedCart) < countUnits(cart)) showToast("Your bag was changed to match what is in stock");
+    }
     if (!sameJson(cleanedWishlist, wishlist)) setWishlist(cleanedWishlist);
     if (!sameJson(cleanedRecent, recent)) setRecent(cleanedRecent);
     if (!sameJson(cleanedCompare, compare)) setCompare(cleanedCompare);
-  }, [status, products, cart, wishlist, recent, compare, setCart, setWishlist, setRecent, setCompare]);
+  }, [status, products, cart, wishlist, recent, compare, setCart, setWishlist, setRecent, setCompare, showToast]);
 
   const value = useMemo(
     () => ({

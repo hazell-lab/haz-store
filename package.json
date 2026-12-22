@@ -6,7 +6,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "vite",
@@ -16,8 +16,10 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "server": "node server/wrangler.mjs d1 migrations apply haz-store --local -c server/wrangler.jsonc && node server/wrangler.mjs dev -c server/wrangler.jsonc --var ALLOWED_ORIGINS:http://localhost:5173",
+    "server:types": "node server/wrangler.mjs types server/runtime.d.ts -c server/wrangler.jsonc --include-env=false",
     "lint": "eslint .",
-    "typecheck": "tsc && tsc -p worker",
+    "typecheck": "npm run server:types && tsc && tsc -p worker && tsc -p server",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run typecheck && npm run format:check && npm test && npm run build"
@@ -50,6 +52,7 @@
     "typescript": "~6.0",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

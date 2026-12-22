@@ -69,7 +69,7 @@ It is a portfolio project. Prices are the list prices on each brand's Malaysian 
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/) 22.12 or newer (Vitest needs it; Vite alone runs on 20.19+).
+You need [Node.js](https://nodejs.org/) 22.19 or newer (Wrangler needs it).
 
 ```bash
 git clone https://github.com/hazell-lab/haz-store.git
@@ -88,6 +88,7 @@ npm install
 | `npm run dev`           | Start the dev server at http://localhost:5173           |
 | `npm run build`         | Build the production site into `dist/`                  |
 | `npm run preview`       | Serve the production build at http://localhost:4173     |
+| `npm run server`        | Run the shop's server and database on this computer     |
 | `npm test`              | Run the unit and DOM tests once                         |
 | `npm run test:watch`    | Run them in watch mode                                  |
 | `npm run test:coverage` | Run them with a coverage report (`coverage/index.html`) |
@@ -109,7 +110,9 @@ npx playwright install chromium
 
 ## Environment variables
 
-None. The app has no backend, API keys or secrets. Products are loaded from the static file `public/data/products.json`.
+None are required, and there are no API keys or secrets. Products are loaded from the static file `public/data/products.json`.
+
+`VITE_API_URL` is the address of the shop's server (`server/`, a Cloudflare Worker with a D1 database), which keeps the live stock and places the demo orders. Without it the shop works on its own: catalog stock, and orders saved only in the browser. To try both together, run `npm run server` and start the shop with `VITE_API_URL=http://localhost:8787`.
 
 ## Project structure
 
@@ -156,12 +159,12 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 159 tests in 23 files (about 90% of lines covered):
+`npm test` runs 183 tests in 25 files (about 90% of lines covered):
 
 - unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, the shop wall, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: browsing and filtering, adding to the bag, the product page, compare, the wishlist, the demo checkout, order history, loading and error states and the 404 page
 
-`npm run test:e2e` runs 69 Playwright tests against the production build, on a desktop and a phone screen (138 runs, 6 of them skipped because they only apply to one screen size):
+`npm run test:e2e` runs 74 Playwright tests against the production build: 69 on a desktop and a phone screen, and 5 with the shop's server and database running locally (143 runs, 6 of them skipped because they only apply to one screen size):
 
 - every page opens directly from its link without console errors, robots.txt and the sitemap are served, and no page scrolls sideways
 - the home page rail (dragging, choosing, every name fitting the wall from 320px up), filters, chips, header search, the mobile filter sheet, the bag drawer, stock limits, choosing a colour, the product gallery, the comparison on a phone, saving across reloads, the wishlist, the demo checkout and order history
@@ -175,10 +178,11 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 The live shop is at [hazell-lab.github.io/haz-store](https://hazell-lab.github.io/haz-store/). `.github/workflows/pages.yml` builds and publishes it on every push to `main` (repository settings > Pages > Source must be **GitHub Actions**).
 
-The build reads two optional environment variables:
+The build reads three optional environment variables:
 
 - `BASE_PATH`: the folder the app is served from. The Pages workflow sets `/haz-store/`; it defaults to `/` for local development, tests and other hosts. The router, product images, the font preload and robots.txt all follow it.
 - `SITE_URL`: the public address used in link previews, the sitemap and robots.txt. Defaults to the GitHub Pages address.
+- `VITE_API_URL`: the address of the shop's server. The Pages workflow takes it from the repository variable `API_URL`.
 
 GitHub Pages has no rewrites, so the build writes a real file for every page: `shop.html`, `cart.html`, `wishlist.html`, `checkout.html`, `orders.html`, `compare.html` and one per product, each with its own title and description, so direct links answer with status 200. Any other path gets `404.html`, a copy of the app that shows the not-found page. Pages also cannot send custom HTTP headers, so the Content Security Policy is a meta tag in `index.html`, and protections that only work as headers (such as blocking the site from being framed) are not available.
 
@@ -263,7 +267,7 @@ There is one accent and it only ever means "this one", so buttons are graphite. 
 
 - Prices were checked on the date shown on each product page and will go out of date.
 - Stock levels are made up.
-- The checkout, promo code and order history only work in your browser; there is no backend or payment provider.
+- There is no payment provider, nothing is charged or shipped. The order history is only shown in the browser that placed the orders.
 
 ### Product names and photographs
 
@@ -271,7 +275,7 @@ Product names, photographs and trademarks belong to their makers. They are used 
 
 ## Future improvements
 
-- Real backend, accounts and order history
+- Accounts, so the order history follows you to another device
 - A real payment provider (in its test mode first)
 - A way to re-check list prices automatically
 

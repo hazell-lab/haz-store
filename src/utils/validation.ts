@@ -44,8 +44,8 @@ const ORDER_CODE_LENGTH = 6;
 
 // a random number from 0 up to (not including) 1, crypto when the browser has it
 function randomFraction() {
-  if (globalThis.crypto?.getRandomValues) {
-    return globalThis.crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+  if (crypto?.getRandomValues) {
+    return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
   }
   return Math.random();
 }

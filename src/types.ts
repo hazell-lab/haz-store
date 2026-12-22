@@ -127,6 +127,13 @@ export interface Order {
   total: number;
 }
 
+// what the browser sends to the server to place an order.
+// total is the amount on the button, the server refuses the order when it finds another one
+export interface OrderRequest extends Pick<Order, "payment" | "promoCode" | "total"> {
+  requestId: string;
+  items: CartItem[];
+}
+
 export type Availability = "all" | "in-stock" | "out-of-stock";
 export type SortKey = "featured" | "price-low" | "price-high" | "newest" | "name";
 

@@ -19,7 +19,7 @@ export default [
   },
   // tests, config files and build scripts also run in node
   {
-    files: ["**/*.test.{ts,tsx}", "src/test/**", "e2e/**", "*.config.{js,ts}", "scripts/**/*.mjs", "server/*.mjs"],
+    files: ["**/*.test.{ts,tsx}", "server/testServer.ts", "src/test/**", "e2e/**", "*.config.{js,ts}", "scripts/**/*.mjs", "server/*.mjs"],
     languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
   },
 ];

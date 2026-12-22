@@ -1,53 +1,27 @@
-import { mkdirSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { getPlatformProxy } from "wrangler";
-import type { Order, OrderRequest } from "../src/types.ts";
+import type { Order } from "../src/types.ts";
+import { order, phone, SITE, startServer } from "./testServer.ts";
 import worker, { type Env } from "./worker.ts";
 
-// a real d1 database on this computer, in memory. no cloudflare account is needed
-let platform: Awaited<ReturnType<typeof getPlatformProxy<Env>>>;
+let server: Awaited<ReturnType<typeof startServer>>;
 let env: Env;
-let allowed = true;
-
-const SITE = "https://hazell-lab.github.io";
-// id 11 has configurations, id 3 comes in several colours
-const phone = { id: 11, colour: "Black", option: "512 GB", quantity: 1 };
 
 beforeAll(async () => {
-  // see wrangler.mjs
-  const temp = resolve(".wrangler/tmp");
-  mkdirSync(temp, { recursive: true });
-  Object.assign(process.env, { TEMP: temp, TMP: temp, TMPDIR: temp });
-  platform = await getPlatformProxy<Env>({ configPath: "server/wrangler.jsonc", persist: false });
-  env = { DB: platform.env.DB, ALLOWED_ORIGINS: platform.env.ALLOWED_ORIGINS, ORDER_LIMIT: { limit: async () => ({ success: allowed }) } };
-  const sql = readFileSync("server/migrations/0001_stock_and_orders.sql", "utf8").replace(/--.*$/gm, "");
-  const statements = sql.split(";").filter((statement) => statement.trim());
-  await env.DB.batch(statements.map((statement) => env.DB.prepare(statement)));
+  server = await startServer();
+  env = server.env;
 }, 60000);
-
-afterAll(() => platform?.dispose());
-
+afterAll(() => server?.stop());
 beforeEach(async () => {
-  allowed = true;
-  await env.DB.batch([env.DB.prepare("DELETE FROM orders"), env.DB.prepare("DELETE FROM stock")]);
+  server.limits.allowed = true;
+  await server.empty();
 });
 
-const call = (path: string, init?: RequestInit) => worker.fetch(new Request("https://api.test" + path, init) as never, env);
-const post = (body: unknown) =>
-  call("/orders", { method: "POST", headers: { Origin: SITE }, body: typeof body === "string" ? body : JSON.stringify(body) });
-const order = (changes: Partial<OrderRequest> = {}): OrderRequest => ({
-  requestId: crypto.randomUUID(),
-  payment: "Online banking",
-  promoCode: null,
-  total: 6499,
-  items: [phone],
-  ...changes,
-});
+const call = (path: string, init?: RequestInit) => server.call(path, init);
+const post = (body: unknown) => server.post("/orders", body);
 const stock = async () => (await (await call("/stock")).json()) as Record<number, number>;
 const setStock = (id: number, quantity: number) =>
   env.DB.prepare("INSERT INTO stock (product_id, quantity) VALUES (?, ?)").bind(id, quantity).run();
-const countOrders = () => env.DB.prepare("SELECT COUNT(*) AS count FROM orders").first("count");
+const countOrders = () => server.count("orders");
 
 describe("placing an order", () => {
   it("prices it, saves it and takes it out of stock", async () => {
@@ -122,7 +96,7 @@ describe("placing an order", () => {
   });
 
   it("slows down someone who sends too many", async () => {
-    allowed = false;
+    server.limits.allowed = false;
     expect((await post(order())).status).toBe(429);
   });
 });
@@ -133,7 +107,7 @@ describe("the server around it", () => {
     expect(await origin(SITE)).toBe(SITE);
     expect(await origin("https://evil.example")).toBeNull();
     expect((await call("/orders", { method: "OPTIONS", headers: { Origin: SITE } })).status).toBe(204);
-    expect((await call("/orders")).status).toBe(404);
+    expect((await call("/nothing")).status).toBe(404);
   });
 
   it("fills the shelves at night and forgets orders after 30 days", async () => {

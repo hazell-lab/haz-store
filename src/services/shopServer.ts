@@ -11,9 +11,11 @@ const PATIENCE = 10000;
 export type LiveStock = Record<number, number>;
 
 export type OrderAnswer =
-  { ok: true; order: Order } | { ok: false; reason: "stock"; stock: LiveStock } | { ok: false; reason: "price" | "busy" | "unreachable" };
+  | { ok: true; order: Order }
+  | { ok: false; reason: "stock"; stock: LiveStock }
+  | { ok: false; reason: "price" | "busy" | "signed-out" | "unreachable" };
 
-function ask(path: string, init?: RequestInit) {
+export function ask(path: string, init?: RequestInit) {
   return fetch(serverUrl() + path, { ...init, signal: AbortSignal.timeout(PATIENCE) });
 }
 
@@ -28,16 +30,19 @@ export async function fetchStock(): Promise<LiveStock | null> {
 }
 
 // asking again with the same requestId is safe, the server places it only once
-export async function sendOrder(request: OrderRequest): Promise<OrderAnswer> {
+export async function sendOrder(request: OrderRequest, token: string | null = null): Promise<OrderAnswer> {
   try {
     const response = await ask("/orders", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(token === null ? {} : { Authorization: "Bearer " + token }) },
       body: JSON.stringify(request),
     });
     const answer = await response.json();
     if (response.ok) {
       return { ok: true, order: answer as Order };
+    }
+    if (response.status === 401) {
+      return { ok: false, reason: "signed-out" };
     }
     if (answer.error === "stock") {
       return { ok: false, reason: "stock", stock: answer.stock as LiveStock };

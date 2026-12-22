@@ -452,3 +452,65 @@ main h1:focus {
 .order-card-items a {
     color: var(--ink);
 }
+
+/* the optional account above the orders: what it is on the left, what to do on the right */
+.account-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-4) var(--space-6);
+    margin-bottom: var(--space-7);
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--line);
+}
+
+.account-panel h2 {
+    font-size: var(--fs-lg);
+    font-weight: 500;
+}
+
+.account-panel h2:focus,
+.account-question:focus {
+    outline: none;
+}
+
+.account-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 62ch;
+}
+
+.account-body [role="alert"]:empty {
+    margin-top: calc(-1 * var(--space-4));
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+}
+
+.account-problem {
+    color: var(--danger);
+}
+
+.account-missing {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+/* the same line at the top of the checkout form */
+.checkout-account .btn-link {
+    display: inline;
+    min-height: 0;
+    padding-block: var(--space-2);
+}
+
+@media (max-width: 768px) {
+    .account-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

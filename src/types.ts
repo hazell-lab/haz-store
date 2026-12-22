@@ -134,6 +134,22 @@ export interface OrderRequest extends Pick<Order, "payment" | "promoCode" | "tot
   items: CartItem[];
 }
 
+// what the browser sends about a passkey, all bytes as base64url
+export interface PasskeyAnswer {
+  id: string;
+  clientData: string;
+  authenticatorData: string;
+}
+
+export interface NewPasskey extends PasskeyAnswer {
+  publicKey: string;
+  algorithm: number;
+}
+
+export interface PasskeyProof extends PasskeyAnswer {
+  signature: string;
+}
+
 export type Availability = "all" | "in-stock" | "out-of-stock";
 export type SortKey = "featured" | "price-low" | "price-high" | "newest" | "name";
 

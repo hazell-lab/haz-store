@@ -4,6 +4,7 @@ const PORT = 4174;
 // the same shop, built to use its server, and that server
 const SERVER_SHOP = "http://localhost:4175";
 const API = "http://localhost:8788";
+const WITH_SERVER = ["server.spec.ts", "account.spec.ts"];
 // on ci, playwright downloads its own chromium; locally the installed chrome is used
 const channel = process.env.CI ? undefined : "chrome";
 
@@ -20,9 +21,9 @@ export default defineConfig({
     serviceWorkers: "block",
   },
   projects: [
-    { name: "desktop", testIgnore: "server.spec.ts", use: { ...devices["Desktop Chrome"], channel } },
-    { name: "mobile", testIgnore: "server.spec.ts", use: { ...devices["Pixel 7"], channel } },
-    { name: "server", testMatch: "server.spec.ts", use: { ...devices["Desktop Chrome"], channel, baseURL: SERVER_SHOP } },
+    { name: "desktop", testIgnore: WITH_SERVER, use: { ...devices["Desktop Chrome"], channel } },
+    { name: "mobile", testIgnore: WITH_SERVER, use: { ...devices["Pixel 7"], channel } },
+    { name: "server", testMatch: WITH_SERVER, use: { ...devices["Desktop Chrome"], channel, baseURL: SERVER_SHOP } },
   ],
   // tests run against the production build
   webServer: [

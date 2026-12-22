@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   lastOrder: "HazStore3LastOrder",
   orders: "HazStore3Orders",
   compare: "HazStore3Compare",
+  session: "HazStore3Session",
 };
 
 export const SHIPPING_FEE = 15;

@@ -1,11 +1,13 @@
 import { type KeyboardEvent, type MouseEvent, type SubmitEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { CheckoutAccount } from "../components/AccountPanel.tsx";
 import { CartTotals, ShipProgress } from "../components/CartSummary.tsx";
 import { CatalogGate } from "../components/CatalogGate.tsx";
 import { FormField } from "../components/FormField.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { ProductImage } from "../components/ProductImage.tsx";
 import { DEMO_ORDER_DELAY, DEMO_PROMO, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS } from "../config.ts";
+import { useAccount } from "../context/AccountContext.tsx";
 import { useCatalog } from "../context/CatalogContext.tsx";
 import { useToast } from "../context/ToastContext.tsx";
 import { hasServer, sendOrder } from "../services/shopServer.ts";
@@ -239,12 +241,14 @@ function PromoCode({ promo, onApply, onRemove, disabled }: PromoCodeProps) {
 const REFUSALS = {
   stock: "There is not enough left of a product in your bag. Your bag now holds what is left: check it, then place the order again.",
   price: "A price changed while this page was open. Reload the page to see the new total, then place the order again.",
+  "signed-out": "You were signed out, so the order was not placed. Sign in again, or place it without an account.",
   busy: "That was a lot of orders in one minute. Wait a moment, then place the order again.",
   unreachable: "The shop could not be reached, so your order was not confirmed. Your bag is safe: check your connection, then try again.",
 };
 
 function CheckoutContent() {
   const { setStock, refreshStock } = useCatalog();
+  const { token, forget } = useAccount();
   const { lines, clear } = useCart();
   const { orders: savedOrders, save: saveOrder } = useOrders();
   const [promo, setPromo] = useState<Promo | null>(null);
@@ -338,8 +342,11 @@ function CheckoutContent() {
       if (request.current.contents !== JSON.stringify(contents)) {
         request.current = { id: crypto.randomUUID(), contents: JSON.stringify(contents) };
       }
-      const answer = await sendOrder({ requestId: request.current.id, ...contents });
+      const answer = await sendOrder({ requestId: request.current.id, ...contents }, token);
       if (!answer.ok) {
+        if (answer.reason === "signed-out") {
+          forget();
+        }
         if (answer.reason === "stock") {
           setStock(answer.stock);
         }
@@ -415,6 +422,7 @@ function CheckoutContent() {
       <CheckoutSteps current={1} />
       <div className="checkout-layout">
         <form className="checkout-form" noValidate onSubmit={handleSubmit} aria-busy={submitting}>
+          <CheckoutAccount />
           <fieldset className="form-step">
             <legend className="form-title">
               <span className="step-num">1</span> Customer information

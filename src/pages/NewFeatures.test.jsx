@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { STORAGE_KEYS } from "../config.js";
 import { catalog, renderApp } from "../test/renderApp.jsx";
@@ -57,6 +57,7 @@ describe("promo code and demo order history", () => {
     await screen.findByRole("heading", { name: "Thank you, Test Buyer." }, { timeout: 3000 });
 
     // only what the history needs is saved
+    await waitFor(() => expect(saved("orders")).toHaveLength(1));
     const [order] = saved("orders");
     expect(order).toMatchObject({
       promoCode: "HAZDEMO10",

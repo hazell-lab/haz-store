@@ -16,3 +16,6 @@ Thumbs.db
 # test reports
 playwright-report/
 test-results/
+
+# screenshots of other sites, kept locally for reference
+design-references/

@@ -75,7 +75,7 @@ function CartContent() {
             <Icon name="return" /> Returns within 14 days
           </li>
           <li>
-            <Icon name="shield" /> 1-year warranty included
+            <Icon name="shield" /> Warranty as offered by each brand
           </li>
         </ul>
       </aside>

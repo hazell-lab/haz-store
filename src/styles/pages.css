@@ -300,16 +300,6 @@ main h1:focus {
     min-height: 100svh;
 }
 
-/* spotlight shapes shown while the catalog loads */
-.is-placeholder .spotlight-tab {
-    pointer-events: none;
-    opacity: 0.5;
-}
-
-.is-placeholder .stage-plate {
-    background: var(--paper-2);
-}
-
 /* wishlist: move all to bag */
 .wishlist-actions {
     display: flex;

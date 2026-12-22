@@ -22,18 +22,21 @@ export default function HomePage() {
     <>
       <Window products={ready ? products : []} loading={status === "loading"} />
 
-      <section className="section departments" id="categories" aria-labelledby="categoriesTitle">
-        <div className="container">
-          <SectionHeader
-            title="Four departments"
-            id="categoriesTitle"
-            subtitle="Audio, computing, phones and watches, and the desk. The same four as the menu."
-          />
-          <CatalogGate skeletons={4}>
-            <DepartmentIndex products={products} />
-          </CatalogGate>
-        </div>
-      </section>
+      {/* waits for the window above, which is taller once its product is in, so nothing gets pushed down */}
+      {status !== "loading" && (
+        <section className="section departments" id="categories" aria-labelledby="categoriesTitle">
+          <div className="container">
+            <SectionHeader
+              title="Four departments"
+              id="categoriesTitle"
+              subtitle="Audio, computing, phones and watches, and the desk. The same four as the menu."
+            />
+            <CatalogGate skeletons={4}>
+              <DepartmentIndex products={products} />
+            </CatalogGate>
+          </div>
+        </section>
+      )}
 
       {ready && (
         <section className="section section-alt new-in" id="new" aria-labelledby="newTitle">

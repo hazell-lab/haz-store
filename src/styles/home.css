@@ -25,11 +25,6 @@
     overflow: hidden;
 }
 
-.window-field-empty {
-    grid-column: 1 / -1;
-    aspect-ratio: 21 / 9;
-}
-
 .window-image {
     position: absolute;
     inset: 0;

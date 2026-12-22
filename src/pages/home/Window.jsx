@@ -25,9 +25,12 @@ export function Window({ products, loading }) {
         <h1 className="visually-hidden" id="windowTitle">
           Haz Store, a demo electronics store
         </h1>
-        <div className="container window-grid">
-          <div className="window-field window-field-empty" />
-        </div>
+        {loading && (
+          <div className="container window-grid" role="status">
+            <span className="visually-hidden">Loading products</span>
+            <div className="window-field" />
+          </div>
+        )}
       </section>
     );
   }

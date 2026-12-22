@@ -149,7 +149,7 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 151 tests in 21 files (about 91% of lines covered):
+`npm test` runs 151 tests in 21 files (about 90% of lines covered):
 
 - unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: browsing and filtering, adding to the bag, the product page, compare, the wishlist, the demo checkout, order history, loading and error states and the 404 page

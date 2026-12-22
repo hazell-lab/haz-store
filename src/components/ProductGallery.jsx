@@ -58,7 +58,13 @@ export function ProductGallery({ product, colour }) {
           onPointerLeave={(event) => event.pointerType === "mouse" && setZoomed(false)}
         >
           {/* the button text names the image, so the image itself is not read twice */}
-          <ProductImage key={view.src} src={view.src} alt="" eager={index === 0} />
+          <ProductImage
+            key={view.src}
+            src={view.src}
+            alt=""
+            sizes={zoomed ? "200vw" : "(max-width: 900px) 92vw, 52vw"}
+            eager={index === 0}
+          />
           <span className="visually-hidden">Zoom: {view.alt}</span>
         </button>
         <span className="zoom-hint" aria-hidden="true">
@@ -79,7 +85,7 @@ export function ProductGallery({ product, colour }) {
                 aria-label={item.label + ": " + item.alt}
                 onClick={() => showView(itemIndex)}
               >
-                <img src={item.src} alt="" loading="lazy" decoding="async" />
+                <ProductImage src={item.src} alt="" />
               </button>
             ))}
           </div>

@@ -48,7 +48,7 @@ export default function HomePage() {
                 </Link>
               }
             />
-            <ProductGrid products={getNewest(products, NEW_IN_LIMIT)} className="newin-grid" />
+            <ProductGrid products={getNewest(products, NEW_IN_LIMIT)} className="newin-grid" leadSizes="(max-width: 1024px) 76vw, 540px" />
           </div>
         </section>
       )}

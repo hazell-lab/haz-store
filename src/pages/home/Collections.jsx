@@ -6,6 +6,9 @@ import { fullName, getProductsByIds } from "../../utils/catalog.js";
 import { formatPrice } from "../../utils/format.js";
 import { getSalePrice } from "../../utils/pricing.js";
 
+// how wide each photo is shown, largest first
+const ITEM_SIZES = ["(max-width: 768px) 62vw, 33vw", "(max-width: 768px) 34vw, 18vw", "(max-width: 768px) 24vw, 13vw"];
+
 // two small edits of products that belong together, told the way a shop assistant would
 export function Collections({ products }) {
   const { addMany } = useCart();
@@ -25,7 +28,7 @@ export function Collections({ products }) {
               <div className="collection-field" aria-hidden="true">
                 {items.map((product, itemIndex) => (
                   <span className={"collection-item collection-item-" + (itemIndex + 1)} key={product.id}>
-                    <ProductImage src={product.image} alt="" />
+                    <ProductImage src={product.image} alt="" sizes={ITEM_SIZES[itemIndex]} />
                   </span>
                 ))}
               </div>

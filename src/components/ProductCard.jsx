@@ -8,7 +8,16 @@ import { StockText } from "./StockText.jsx";
 // one product tile: the photo on its field, brand and name, price and an always visible add button.
 // colour dots under the photo swap it, and "add" takes the colour you are looking at
 // (the first configuration is used; the product page offers the others)
-function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index = 0, animate = false, eager = false }) {
+function ProductCardBase({
+  product,
+  inWishlist,
+  onAdd,
+  onToggleWishlist,
+  index = 0,
+  animate = false,
+  eager = false,
+  sizes = "(max-width: 768px) 46vw, 350px",
+}) {
   const outOfStock = product.stock === 0;
   const [colourIndex, setColourIndex] = useState(0);
   const [added, setAdded] = useState(false);
@@ -36,7 +45,7 @@ function ProductCardBase({ product, inWishlist, onAdd, onToggleWishlist, index =
     <article className={classes.join(" ")} style={{ "--i": index }}>
       <div className={"product-media" + (product.imageFit === "cover" ? " is-cover" : "")}>
         <Link className="product-image-button" to={url} tabIndex={-1} aria-hidden="true">
-          <ProductImage key={colour?.image ?? product.image} src={colour?.image ?? product.image} alt="" eager={eager} />
+          <ProductImage key={colour?.image ?? product.image} src={colour?.image ?? product.image} alt="" sizes={sizes} eager={eager} />
         </Link>
         {outOfStock && <span className="badge badge-sold">Sold out</span>}
         <button

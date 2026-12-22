@@ -922,6 +922,16 @@ fieldset.filter-group {
     .colour-count {
         display: inline;
     }
+
+    /* room for the longest sort choice; the two stack when they do not fit */
+    .filter-toggle {
+        flex: 1 0 auto;
+        padding-inline: var(--space-3);
+    }
+
+    .sort-box {
+        flex: 1 0 184px;
+    }
 }
 
 @media (max-width: 359px) {

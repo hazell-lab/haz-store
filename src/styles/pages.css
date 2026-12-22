@@ -301,16 +301,18 @@ main h1:focus {
     }
 }
 
-/* the add button names a colour, so "remove" goes under it on a phone */
+/* same phone layout as the bag drawer, with the bigger photo of these pages */
 @media (max-width: 480px) {
+    .cart-page-list .cart-item,
     .wishlist-list .cart-item {
         grid-template-columns: 84px minmax(0, 1fr);
         row-gap: var(--space-2);
     }
 
+    /* no total here, so "remove" lines up with the add button */
     .wishlist-list .cart-item-right {
-        grid-column: 2;
-        justify-items: start;
+        justify-content: flex-start;
+        column-gap: 0;
     }
 }
 

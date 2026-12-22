@@ -320,3 +320,20 @@ body:has(.drawer.open) .toast-container {
         margin-inline: 20px;
     }
 }
+
+/* the total and "remove" get their own row on a phone, so they cannot cover the quantity buttons */
+@media (max-width: 480px) {
+    .cart-item {
+        grid-template-columns: 72px minmax(0, 1fr);
+        row-gap: var(--space-2);
+    }
+
+    .cart-item-right {
+        grid-column: 2;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: var(--space-3);
+    }
+}

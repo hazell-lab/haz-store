@@ -1008,3 +1008,15 @@
         flex: 1;
     }
 }
+
+/* sections below the first screen are laid out and drawn when they come near it.
+   the sizes are only a first guess; the browser remembers the real ones */
+@media (max-width: 900px) {
+    .departments,
+    .new-in,
+    .collections,
+    .price-note {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 1500px;
+    }
+}

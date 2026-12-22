@@ -115,6 +115,17 @@ function preloadFont() {
   };
 }
 
+// every page needs the catalog, so ask for it with the html instead of after the app has loaded
+function preloadCatalog() {
+  return {
+    name: "hazstore-preload-catalog",
+    apply: "build",
+    transformIndexHtml: () => [
+      { tag: "link", attrs: { rel: "preload", href: BASE_PATH + "data/products.json", as: "fetch", crossorigin: "" }, injectTo: "head" },
+    ],
+  };
+}
+
 // link preview urls in index.html point at the live site (SITE_URL can move it elsewhere)
 function siteUrl() {
   return {
@@ -153,7 +164,17 @@ export default defineConfig({
   base: BASE_PATH,
   // the app builds canonical and structured data urls from this too
   define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(SITE_URL) },
-  plugins: [react(), sitemap(), preloadFont(), siteUrl(), devStylePolicy(), spaFallback(), prerenderProducts(), prerenderRoutes()],
+  plugins: [
+    react(),
+    sitemap(),
+    preloadFont(),
+    preloadCatalog(),
+    siteUrl(),
+    devStylePolicy(),
+    spaFallback(),
+    prerenderProducts(),
+    prerenderRoutes(),
+  ],
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {

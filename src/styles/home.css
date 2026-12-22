@@ -435,6 +435,7 @@
    and only runs where the browser supports it and motion is welcome */
 .closeup {
     view-timeline: --closeup;
+    overflow: clip; /* the shadow stops at the wall */
 }
 
 .closeup-grid {
@@ -448,13 +449,14 @@
     position: sticky;
     top: var(--header-h);
     display: grid;
+    grid-template-rows: minmax(0, 1fr); /* keeps the photo inside its frame */
     place-items: center;
     height: calc(100svh - var(--header-h));
 }
 
 .closeup-photo img {
     width: 100%;
-    height: min(100%, 720px);
+    height: min(84%, 720px); /* room to turn */
     object-fit: contain;
     filter: drop-shadow(0 32px 30px rgba(0, 0, 0, 0.3));
 }
@@ -512,7 +514,7 @@
         transform: rotate(-14deg) scale(0.82);
     }
     to {
-        transform: rotate(10deg) scale(1.06);
+        transform: rotate(10deg) scale(1);
     }
 }
 
@@ -1006,5 +1008,17 @@
 
     .stage-actions .btn {
         flex: 1;
+    }
+}
+
+/* sections below the first screen are laid out and drawn when they come near it.
+   the sizes are only a first guess; the browser remembers the real ones */
+@media (max-width: 900px) {
+    .departments,
+    .new-in,
+    .collections,
+    .price-note {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 1500px;
     }
 }

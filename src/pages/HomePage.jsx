@@ -1,3 +1,4 @@
+import { useDeferredValue } from "react";
 import { CatalogGate } from "../components/CatalogGate.jsx";
 import { ProductGrid } from "../components/ProductGrid.jsx";
 import { NEW_IN_LIMIT } from "../config.js";
@@ -18,13 +19,16 @@ export default function HomePage() {
   const { status, products } = useCatalog();
   const { items: recent } = useRecentlyViewed();
   const ready = status === "ready";
+  // the window goes on screen first, then react builds everything below it in small steps,
+  // so a slow phone answers a tap in between
+  const below = useDeferredValue(status, "loading");
 
   return (
     <>
       <Window products={ready ? products : []} loading={status === "loading"} />
 
       {/* waits for the window above, which is taller once its product is in, so nothing gets pushed down */}
-      {status !== "loading" && (
+      {below !== "loading" && (
         <section className="section departments" id="categories" aria-labelledby="categoriesTitle">
           <div className="container">
             <SectionHeader
@@ -39,7 +43,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {ready && (
+      {below === "ready" && (
         <section className="section section-alt new-in" id="new" aria-labelledby="newTitle">
           <div className="container">
             <SectionHeader
@@ -57,13 +61,13 @@ export default function HomePage() {
         </section>
       )}
 
-      {ready && <CloseUp products={products} />}
+      {below === "ready" && <CloseUp products={products} />}
 
-      {ready && <Collections products={products} />}
+      {below === "ready" && <Collections products={products} />}
 
-      {ready && <PriceNote products={products} />}
+      {below === "ready" && <PriceNote products={products} />}
 
-      {ready && recent.length > 0 && (
+      {below === "ready" && recent.length > 0 && (
         <section className="section section-tight recent" id="recent" aria-labelledby="recentTitle">
           <div className="container">
             <SectionHeader title="Recently viewed" id="recentTitle" subtitle="Kept on this device only." />

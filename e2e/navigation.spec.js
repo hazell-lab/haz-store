@@ -122,3 +122,27 @@ async function expectGap(first, second) {
   const gap = Math.max(b.x - (a.x + a.width), b.y - (a.y + a.height));
   expect.soft(gap, (await first.innerText()) + " / " + (await second.innerText())).toBeGreaterThanOrEqual(8);
 }
+
+test("links to the price section land on it, from outside and from the page itself", async ({ page }) => {
+  // the heading ends up on screen and stays there, although the sections above it are built and sized late
+  const title = page.getByRole("heading", { name: "Prices you can check" });
+  await page.goto("/#prices");
+  await expect(title).toBeInViewport();
+  await page.waitForTimeout(800);
+  await expect(title).toBeInViewport();
+
+  await openPage(page, "/shop");
+  await page.getByRole("link", { name: "About prices" }).click();
+  await expect(title).toBeInViewport();
+  await page.waitForTimeout(800);
+  await expect(title).toBeInViewport();
+});
+
+test("the catalog is asked for early and only once", async ({ page }) => {
+  const requests = [];
+  page.on("request", (request) => request.url().endsWith("/data/products.json") && requests.push(request.url()));
+  await openPage(page, "/");
+  await expect(page.locator(".stage-item")).toHaveCount(6);
+  await expect(page.locator('link[rel="preload"][as="fetch"]')).toHaveCount(1);
+  expect(requests).toHaveLength(1);
+});

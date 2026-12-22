@@ -63,3 +63,14 @@ test("department names are never cut off, also while another wall is open", asyn
     expect.soft(await name.evaluate((node) => node.scrollWidth - node.clientWidth), await name.innerText()).toBeLessThanOrEqual(0);
   }
 });
+
+test("the close-up photo stays inside its section to the end", async ({ page }) => {
+  await openPage(page, "/");
+  await page.locator(".collections").evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator(".closeup-photo img.is-loaded")).toBeAttached();
+  const past = await page.evaluate(() => {
+    const bottom = (selector) => document.querySelector(selector).getBoundingClientRect().bottom;
+    return bottom(".closeup-photo img") - bottom(".closeup");
+  });
+  expect(past).toBeLessThanOrEqual(0);
+});

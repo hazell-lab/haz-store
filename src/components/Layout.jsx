@@ -21,13 +21,20 @@ function useRouteFocus() {
     lastPath.current = location.pathname;
 
     if (location.hash) {
-      // wait a frame so the section exists (the home page renders after the data loads)
-      const frame = requestAnimationFrame(() => {
+      // wait until the section exists: the home page builds its lower sections a moment after the window.
+      // about two seconds at most, a link to a section that is not there does nothing
+      let frame = 0;
+      let left = 120;
+      const look = () => {
         const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (target) {
           target.scrollIntoView({ behavior: isFirst ? "auto" : "smooth" });
+        } else if (left > 0) {
+          left -= 1;
+          frame = requestAnimationFrame(look);
         }
-      });
+      };
+      frame = requestAnimationFrame(look);
       return () => cancelAnimationFrame(frame);
     }
 

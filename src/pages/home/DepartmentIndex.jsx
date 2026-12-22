@@ -1,25 +1,28 @@
 import { Link } from "react-router-dom";
 import { ProductImage } from "../../components/ProductImage.jsx";
 import { DEPARTMENTS, departmentUrl } from "../../config.js";
+import { getProductsByIds } from "../../utils/catalog.js";
 
-// the four departments as an index: the name large, what is in it, and three of its products
+// the four departments as four walls of the shop. the one you walk up to opens wider and shows more of what is on it
 export function DepartmentIndex({ products }) {
   return (
-    <ul className="dept-index">
+    <ul className="walls">
       {DEPARTMENTS.map((department) => {
-        const items = products.filter((product) => department.categories.includes(product.category));
+        const count = products.filter((product) => department.categories.includes(product.category)).length;
         return (
-          <li key={department.name}>
-            <Link className="dept-row" to={departmentUrl(department)}>
-              <span className="dept-name">{department.name}</span>
-              <span className="dept-kinds">{department.categories.join(", ")}</span>
-              <span className="dept-count">
-                {items.length} {items.length === 1 ? "product" : "products"}
+          <li key={department.name} className="wall" style={{ "--room": department.room }}>
+            <Link to={departmentUrl(department)}>
+              <span className="wall-name">{department.name}</span>{" "}
+              <span className="wall-kinds">
+                {department.categories.join(", ")}{" "}
+                <span className="wall-count">
+                  {count} {count === 1 ? "product" : "products"}
+                </span>
               </span>
-              <span className="dept-thumbs" aria-hidden="true">
-                {items.slice(0, 3).map((product) => (
-                  <span className={"dept-thumb field" + (product.imageFit === "cover" ? " is-cover" : "")} key={product.id}>
-                    <ProductImage src={product.image} alt="" />
+              <span className="wall-shelf" aria-hidden="true">
+                {getProductsByIds(products, department.display).map((product) => (
+                  <span className="wall-item" key={product.id}>
+                    <ProductImage src={product.image} alt="" sizes="(max-width: 768px) 40vw, 320px" />
                   </span>
                 ))}
               </span>

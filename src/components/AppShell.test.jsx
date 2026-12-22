@@ -97,6 +97,31 @@ describe("home page", () => {
     expect(JSON.parse(window.localStorage.getItem("HazStore3Cart"))).toEqual([{ id: 3, colour: "Black", option: null, quantity: 1 }]);
   });
 
+  it("repaints the room and keeps the colour when one is chosen in the window", async () => {
+    const { user } = renderApp("/");
+    const stage = screen.getByRole("region", { name: "Haz Store, a demo electronics store" });
+    const before = stage.style.getPropertyValue("--room");
+    const orange = screen.getAllByRole("button", { name: "Orange" })[0];
+    await user.click(orange);
+    expect(orange).toHaveAttribute("aria-pressed", "true");
+    expect(stage.style.getPropertyValue("--room")).not.toBe(before);
+    // the choice is still there after looking at another product, and it is what goes in the bag and in the link
+    const index = within(screen.getByRole("navigation", { name: "In the window" }));
+    await user.click(index.getByRole("button", { name: /iPhone 18 Pro/ }));
+    await user.click(index.getByRole("button", { name: /AirPods Max 2/ }));
+    expect(within(stage).getByRole("link", { name: "View product" })).toHaveAttribute("href", "/product/2?colour=Orange");
+    await user.click(screen.getByRole("button", { name: "Add to bag: AirPods Max 2" }));
+    expect(JSON.parse(window.localStorage.getItem("HazStore3Cart"))).toEqual([{ id: 2, colour: "Orange", option: null, quantity: 1 }]);
+  });
+
+  it("shows three published figures up close, each with the full specification", async () => {
+    renderApp("/");
+    const closeUp = within(screen.getByRole("region", { name: "A closer look at Nothing\u2019s Headphone (1)" }));
+    expect(closeUp.getByText("Up to 35 hours with ANC, 80 hours without")).toBeInTheDocument();
+    expect(closeUp.getAllByRole("term")).toHaveLength(3);
+    expect(closeUp.getByRole("link", { name: "View Headphone (1)" })).toHaveAttribute("href", "/product/4");
+  });
+
   it("indexes the four departments with their product counts", async () => {
     renderApp("/");
     const links = within(screen.getByRole("region", { name: "Four departments" })).getAllByRole("link");

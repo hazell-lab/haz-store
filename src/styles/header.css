@@ -46,6 +46,31 @@
     background: var(--paper);
 }
 
+/* over the room at the top of the home page the header has no wall of its own.
+   it gets it back once you scroll, or when the menu or the search opens */
+@media (prefers-reduced-motion: no-preference) {
+    .header::before {
+        transition: opacity var(--dur-2) var(--ease);
+    }
+}
+
+body:has(.stage) .header:not(.is-scrolled, :has(.nav-links.open, .search-panel:not([hidden]))) {
+    --ink: var(--graphite);
+    --ink-2: var(--graphite);
+    --accent: var(--graphite);
+    --badge-bg: var(--graphite);
+    --badge-fg: #ffffff;
+    border-bottom-color: transparent;
+
+    &::before {
+        opacity: 0;
+    }
+
+    .badge-count {
+        box-shadow: none;
+    }
+}
+
 /* desktop: departments on the left, the wordmark in the middle, actions on the right */
 .nav {
     display: grid;

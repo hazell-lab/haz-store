@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
-import { COLLECTIONS, DEPARTMENTS, departmentUrl } from "./config.js";
+import { CLOSE_UP, COLLECTIONS, DEPARTMENTS, departmentUrl } from "./config.js";
 
 const catalog = JSON.parse(readFileSync("public/data/products.json", "utf8"));
 
@@ -54,6 +54,15 @@ describe("catalog content", () => {
     const ids = catalog.products.map((product) => product.id);
     for (const collection of COLLECTIONS) {
       expect(collection.ids.every((id) => ids.includes(id))).toBe(true);
+    }
+  });
+});
+
+describe("close-up", () => {
+  it("only shows figures that are in the product's published specifications", () => {
+    const product = catalog.products.find((item) => item.id === CLOSE_UP.id);
+    for (const { spec, figure } of CLOSE_UP.figures) {
+      expect(product.specs[spec]).toContain(figure);
     }
   });
 });

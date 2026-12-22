@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "./Icon.jsx";
 import { PriceDisplay } from "./PriceDisplay.jsx";
 import { ProductImage } from "./ProductImage.jsx";
+import { roomStyle } from "../utils/rooms.js";
 import { StockText } from "./StockText.jsx";
 
 // one product tile: the photo on its field, brand and name, price and an always visible add button.
@@ -42,7 +43,7 @@ function ProductCardBase({
   if (animate) classes.push("is-new");
 
   return (
-    <article className={classes.join(" ")} style={{ "--i": index }}>
+    <article className={classes.join(" ")} style={{ "--i": index, ...roomStyle(colour) }}>
       <div className={"product-media" + (product.imageFit === "cover" ? " is-cover" : "")}>
         <Link className="product-image-button" to={url} tabIndex={-1} aria-hidden="true">
           <ProductImage key={colour?.image ?? product.image} src={colour?.image ?? product.image} alt="" sizes={sizes} eager={eager} />

@@ -1,268 +1,518 @@
 /* 7. home */
 
-/* the window: one product, large. the field takes seven columns, the words five, and the names of
-   the other products in the window sit under the words like the index of a catalogue */
-.window {
-    padding: clamp(16px, 2vw, 32px) 0 var(--section-y);
+/* rooms: a wall in the colour of what stands against it (--room comes from the catalog).
+   rooms are lit the same in both themes, so the words on them are always graphite: at least 4.6 on every room colour */
+.stage,
+.wall,
+.closeup {
+    --ink: var(--graphite);
+    --ink-2: var(--graphite);
+    --ink-3: var(--graphite);
+    --control-line: var(--graphite);
+    --accent: var(--graphite);
+    --btn-bg: var(--graphite);
+    --btn-fg: #ffffff;
+    --btn-hover: #333331;
+    /* the floor is the wall colour in more light, so it never reads darker than the wall */
+    --floor: color-mix(in srgb, var(--room, var(--field)) 84%, white);
+    background-color: var(--room, var(--field));
+    color: var(--ink);
 }
 
-.window-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
-    column-gap: var(--col-gap);
-    row-gap: var(--space-6);
+.stage .btn-outline:hover,
+.closeup .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.28);
 }
 
-.window-field {
-    grid-column: 1 / span 7;
-    grid-row: 1 / span 2;
+/* the window: the product in front of its own name, set as wide as the wall. the header stands inside the room */
+.stage {
+    --stage-h: clamp(620px, 100svh - 36px, 940px);
     position: relative;
-    aspect-ratio: 6 / 5;
-    max-height: calc(100vh - var(--header-h) - 64px);
-    width: 100%;
-    background: var(--field);
-    overflow: hidden;
-}
-
-.window-image {
-    position: absolute;
-    inset: 0;
     display: grid;
-    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    height: var(--stage-h);
+    margin-top: calc(var(--header-h) * -1 - 1px); /* the header and its hairline */
+    padding-top: calc(var(--header-h) + clamp(4px, 1.5svh, 20px));
+    overflow: clip;
+    isolation: isolate;
+    transition: background-color 700ms var(--ease-out);
 }
 
-.window-image img {
-    width: 78%;
-    height: 78%;
-    object-fit: contain;
-}
-
-.window-field.is-cover .window-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.window-caption {
+/* where the wall meets the floor */
+.stage::before {
+    content: "";
     position: absolute;
-    left: var(--space-5);
-    bottom: var(--space-4);
-    font-size: var(--fs-label);
-    color: var(--ink-3);
+    inset: auto 0 0;
+    height: 276px;
+    z-index: -1;
+    background: var(--floor);
+    transition: background-color 700ms var(--ease-out);
 }
 
-.window-field.is-cover .window-caption {
-    color: #e4e4e0;
+/* an empty room has no floor yet, so nothing moves when the first product arrives */
+.stage[aria-busy="true"]::before {
+    display: none;
 }
 
-.window-copy {
-    grid-column: 8 / -1;
+/* --wide and --narrow are the name's width in em, on one line and on two (utils/rooms.js) */
+.stage-name {
     grid-row: 1;
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: var(--space-4);
-    padding-top: clamp(8px, 2vw, 40px);
-}
-
-.window-brand {
-    font-size: var(--fs-md);
-    font-weight: 500;
-    color: var(--ink-3);
-}
-
-/* the product's name is the headline: set as large as the column allows, tight, no colour */
-.window-name {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 0.8rem + 5.6vw, 7.5rem);
-    font-weight: 500;
-    line-height: 0.92;
-    letter-spacing: -0.055em;
-    text-wrap: balance;
-    margin-left: -0.04em;
-}
-
-.window-name.is-long {
-    font-size: clamp(2.5rem, 0.9rem + 3.6vw, 5rem);
-    line-height: 0.96;
-}
-
-.window-name a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
-}
-
-.window-line {
-    max-width: 38ch;
-    font-family: var(--font-read);
-    font-size: var(--fs-lead);
-    line-height: 1.55;
-    color: var(--ink-2);
-}
-
-.window-price {
-    font-size: var(--fs-lg);
-}
-
-.window-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
-}
-
-.window-index {
-    grid-column: 8 / -1;
-    grid-row: 2;
-    align-self: end;
-}
-
-.window-index-title {
-    padding-bottom: var(--space-2);
-    font-size: var(--fs-label);
-    color: var(--ink-3);
-}
-
-.window-index ul {
-    border-top: 1px solid var(--line);
-}
-
-.window-index li {
-    border-bottom: 1px solid var(--line);
-}
-
-.window-index button {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    align-items: baseline;
-    gap: var(--space-3);
     width: 100%;
-    min-height: var(--tap);
-    padding: var(--space-2) 0 var(--space-2) var(--space-3);
-    text-align: left;
-    color: var(--ink-2);
-    transition: color var(--dur-1) var(--ease);
+    padding-inline: var(--gutter);
+    font-family: var(--font-display);
+    font-size: min((100vw - var(--gutter) * 2) / var(--wide), 36svh, 21rem);
+    font-weight: 600;
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--room-word);
 }
 
-.window-index-brand {
-    font-size: var(--fs-label);
-    color: var(--ink-3);
+.stage-name a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.08em;
+    animation: name-rise 700ms var(--ease-out) both;
 }
 
-.window-index-name {
-    font-size: var(--fs-body);
+.stage-note {
+    position: absolute;
+    top: 100%;
+    left: 0.3em;
+    font-size: clamp(1.125rem, 1.6vw, 1.75rem);
     font-weight: 500;
-}
-
-.window-index button:hover {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
-/* the product in the window: an oxblood mark at the start of its row */
-.window-index button[aria-pressed="true"] {
-    color: var(--ink);
-    box-shadow: inset 3px 0 0 var(--accent);
-}
-
-/* the swap: the photo settles in, the words follow a beat later */
-.window-field img.is-loaded {
-    animation: window-photo var(--dur-3) var(--ease-out) both;
-}
-
-.window-copy > * {
-    animation: window-words var(--dur-3) var(--ease-out) both;
-}
-
-.window-copy > :nth-child(2) {
-    animation-delay: 40ms;
-}
-
-.window-copy > :nth-child(n + 3) {
-    animation-delay: 90ms;
-}
-
-@keyframes window-photo {
+@keyframes name-rise {
     from {
         opacity: 0;
-        transform: scale(0.97);
+        transform: translateY(18%);
     }
 }
 
-@keyframes window-words {
+/* the rail: the chosen product in front, its neighbours smaller on either side */
+.stage-rail {
+    --size: min(66svh, 44vw, 660px);
+    --step: 37vw;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.stage-rail.is-dragging {
+    cursor: grabbing;
+}
+
+.stage-item {
+    position: absolute;
+    top: 53.5%;
+    left: 50%;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    transform: translateX(calc(var(--offset) * var(--step) + var(--drag, 0px))) scale(0.42);
+    transition:
+        transform 800ms var(--ease-out),
+        opacity 400ms var(--ease);
+    -webkit-user-drag: none;
+}
+
+.stage-item.is-front {
+    z-index: 1;
+    transform: translateX(var(--drag, 0px)) scale(var(--fit));
+}
+
+.stage-item.is-away {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.is-dragging .stage-item {
+    transition: none;
+}
+
+.stage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 28px 26px rgba(0, 0, 0, 0.3));
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .stage-item:not(.is-front):hover {
+        transform: translateX(calc(var(--offset) * var(--step) + var(--drag, 0px))) scale(0.47);
+    }
+}
+
+/* short laptop screens: the neighbours are smaller and higher, clear of the words below them */
+@media (min-width: 901px) and (max-height: 800px) {
+    .stage-item:not(.is-front),
+    .stage-item:not(.is-front):hover {
+        transform: translate(calc(var(--offset) * var(--step) + var(--drag, 0px)), -5svh) scale(0.34);
+    }
+}
+
+/* what you need to decide, either side of the product. only the controls catch the pointer, the rest lets you drag */
+.stage-foot {
+    grid-row: 3;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-bottom: var(--space-5);
+    pointer-events: none;
+}
+
+.stage-foot a,
+.stage-foot button {
+    pointer-events: auto;
+}
+
+.stage-foot > * {
+    animation: foot-in 500ms 120ms var(--ease-out) both;
+}
+
+@keyframes foot-in {
     from {
         opacity: 0;
         transform: translateY(10px);
     }
 }
 
-/* departments: an index, one row each. the name large on the left, three products on the right */
-.dept-index {
-    border-top: 1px solid var(--line-strong);
-}
-
-.dept-index li {
-    border-bottom: 1px solid var(--line);
-}
-
-.dept-row {
+.stage-about {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 4fr);
+    gap: var(--space-3);
+    width: min(24vw, 320px);
+}
+
+.stage-line-text {
+    font-size: var(--fs-md);
+    line-height: 1.45;
+}
+
+.stage-brand {
+    font-weight: 700;
+}
+
+.stage-colours {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--col-gap);
-    padding: var(--space-4) 0;
-    color: var(--ink);
+    margin-left: -8px;
 }
 
-.dept-name {
-    font-family: var(--font-display);
-    font-size: var(--fs-h2);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    transition: color var(--dur-1) var(--ease);
-}
-
-.dept-kinds,
-.dept-count {
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-}
-
-.dept-thumbs {
+.stage-colour {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-pill);
+}
+
+.stage-colour .swatch {
+    width: 24px;
+    height: 24px;
+    box-shadow: 0 0 0 2px var(--floor);
+    transition: box-shadow var(--dur-1) var(--ease);
+}
+
+.stage-colour:hover .swatch {
+    box-shadow:
+        0 0 0 2px var(--floor),
+        0 0 0 3px var(--ink);
+}
+
+.stage-colour[aria-pressed="true"] .swatch {
+    box-shadow:
+        0 0 0 3px var(--floor),
+        0 0 0 5px var(--ink);
+}
+
+.stage-colour-name {
+    margin-left: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.stage-buy {
+    display: grid;
+    justify-items: end;
+    gap: var(--space-3);
+}
+
+.stage-price {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.stage-actions {
+    display: flex;
     gap: var(--space-2);
 }
 
-.dept-thumb {
-    position: relative;
-    aspect-ratio: 1 / 1;
+/* the names on the rail. the bar over the one in front is the only marker */
+.stage-index {
+    grid-row: 4;
+    z-index: 2;
+}
+
+.stage-index ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: var(--space-4);
+}
+
+.stage-index button {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    width: 100%;
+    min-height: 72px;
+    padding: var(--space-3) 0;
+    text-align: left;
+    line-height: 1.25;
+    box-shadow: inset 0 1px 0 var(--ink);
+    transition: box-shadow var(--dur-2) var(--ease);
+}
+
+.stage-index button:hover {
+    box-shadow: inset 0 3px 0 var(--ink);
+}
+
+.stage-index button[aria-pressed="true"] {
+    box-shadow: inset 0 5px 0 var(--ink);
+}
+
+.stage-index button:focus-visible {
+    outline-offset: -2px;
+}
+
+.stage-index-brand {
+    font-size: var(--fs-label);
+}
+
+.stage-index-name {
     overflow: hidden;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.dept-thumb img {
+/* departments: four walls side by side. the one under the pointer or focus opens wider and brings out two more products */
+.walls {
+    display: flex;
+    gap: var(--space-2);
+    height: clamp(440px, 40vw, 600px);
+}
+
+.wall {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: clip;
+    transition: flex-grow 600ms var(--ease-out);
+}
+
+.wall::before {
+    content: "";
     position: absolute;
-    inset: 10%;
-    width: 80%;
-    height: 80%;
-    transition: transform var(--dur-3) var(--ease-out);
+    inset: 78% 0 0;
+    background: var(--floor);
 }
 
-.dept-thumb.is-cover img {
+.wall > a {
+    position: absolute;
     inset: 0;
+    display: block;
+    padding: clamp(16px, 1.7vw, 24px);
+}
+
+.wall > a:focus-visible {
+    outline-offset: -6px;
+}
+
+.wall-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.wall-kinds {
+    display: block;
+    margin-top: var(--space-3);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+}
+
+.wall-count {
+    display: block;
+}
+
+.wall-shelf {
+    --item: clamp(190px, 19vw, 290px);
+    position: absolute;
+    inset: auto 0 7%;
+    height: var(--item);
+}
+
+.wall-item {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: var(--item);
+    height: var(--item);
+    margin-left: calc(var(--item) / -2);
+    transition:
+        transform 600ms var(--ease-out),
+        opacity 300ms var(--ease);
+}
+
+.wall-item:first-child {
+    z-index: 1;
+}
+
+.wall-item:nth-child(2) {
+    --from: -1;
+}
+
+.wall-item:nth-child(3) {
+    --from: 1;
+}
+
+.wall-item img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.28));
 }
 
-.dept-row:hover .dept-name {
-    color: var(--accent);
+@media (min-width: 769px) {
+    .wall-item:nth-child(n + 2) {
+        opacity: 0;
+        transform: translateX(calc(var(--from) * 20%)) scale(0.5);
+    }
+
+    .wall:has(> a:focus-visible) {
+        flex-grow: 1.55;
+    }
+
+    .wall:has(> a:focus-visible) .wall-item:nth-child(n + 2) {
+        opacity: 1;
+        transform: translateX(calc(var(--from) * 62%)) scale(0.62);
+    }
 }
 
-@media (hover: hover) {
-    .dept-row:hover .dept-thumb img {
-        transform: scale(1.04);
+@media (min-width: 769px) and (hover: hover) {
+    .wall:hover {
+        flex-grow: 1.55;
+    }
+
+    .wall:hover .wall-item:nth-child(n + 2) {
+        opacity: 1;
+        transform: translateX(calc(var(--from) * 62%)) scale(0.62);
+    }
+}
+
+/* the close-up: the product holds its place while its figures pass. the turn is tied to the scroll position,
+   and only runs where the browser supports it and motion is welcome */
+.closeup {
+    view-timeline: --closeup;
+}
+
+.closeup-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+}
+
+.closeup-photo {
+    grid-column: 1 / span 6;
+    position: sticky;
+    top: var(--header-h);
+    display: grid;
+    place-items: center;
+    height: calc(100svh - var(--header-h));
+}
+
+.closeup-photo img {
+    width: 100%;
+    height: min(100%, 720px);
+    object-fit: contain;
+    filter: drop-shadow(0 32px 30px rgba(0, 0, 0, 0.3));
+}
+
+.closeup-copy {
+    grid-column: 7 / -1;
+    padding-block: var(--section-y);
+}
+
+.closeup-copy .section-title {
+    max-width: 14ch;
+}
+
+.closeup-figure {
+    display: grid;
+    align-content: center;
+    min-height: 74svh;
+}
+
+.closeup-figure + .closeup-figure {
+    border-top: 1px solid var(--ink);
+}
+
+.closeup-figure dt {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.closeup-number {
+    display: block;
+    margin: 0.06em 0 0.12em -0.05em;
+    font-size: clamp(3.75rem, 10.4vw, 10rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+}
+
+.closeup-text {
+    font-size: var(--fs-lead);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: --closeup) {
+        .closeup-photo {
+            animation: closeup-turn linear both;
+            animation-timeline: --closeup;
+        }
+    }
+}
+
+@keyframes closeup-turn {
+    from {
+        transform: rotate(-14deg) scale(0.82);
+    }
+    to {
+        transform: rotate(10deg) scale(1.06);
     }
 }
 
@@ -315,7 +565,7 @@
     grid-column: 1 / span 7;
     position: relative;
     aspect-ratio: 7 / 5;
-    background: var(--field);
+    background: var(--room, var(--field));
     overflow: hidden;
 }
 
@@ -346,6 +596,25 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.26));
+}
+
+/* pointing at a product in the list picks it out of the picture */
+.collection-item {
+    transition:
+        transform var(--dur-3) var(--ease-out),
+        opacity var(--dur-2) var(--ease);
+}
+
+.collection:has(.collection-list a:is(:hover, :focus-visible)) .collection-item {
+    opacity: 0.35;
+}
+
+.collection:has(li:nth-child(1) a:is(:hover, :focus-visible)) .collection-item-1,
+.collection:has(li:nth-child(2) a:is(:hover, :focus-visible)) .collection-item-2,
+.collection:has(li:nth-child(3) a:is(:hover, :focus-visible)) .collection-item-3 {
+    opacity: 1;
+    transform: translateY(-3%) scale(1.06);
 }
 
 .collection-item-1 {
@@ -490,22 +759,24 @@
     font-weight: 500;
 }
 
+/* a card this large would be an empty field, so the newest product always stands in its room */
+.newin-grid .product-card:first-child .product-media {
+    background: var(--room);
+}
+
+.newin-grid .product-card:first-child .wishlist-btn {
+    color: var(--graphite);
+}
+
 @media (max-width: 1024px) {
-    .window-field {
-        grid-column: 1 / span 6;
+    .walls {
+        flex-wrap: wrap;
+        height: auto;
     }
 
-    .window-copy,
-    .window-index {
-        grid-column: 7 / -1;
-    }
-
-    .dept-row {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
-    }
-
-    .dept-count {
-        display: none;
+    .wall {
+        flex-basis: 40%;
+        height: 360px;
     }
 
     .newin-grid {
@@ -540,45 +811,7 @@
     }
 }
 
-/* tablets and phones: the window stacks. the photo first, the words, then the index */
 @media (max-width: 768px) {
-    .window-grid {
-        grid-template-rows: none;
-        row-gap: var(--space-6);
-    }
-
-    .window-field,
-    .window-copy,
-    .window-index {
-        grid-column: 1 / -1;
-        grid-row: auto;
-    }
-
-    .window-field {
-        max-height: none;
-        margin-inline: calc(var(--gutter) * -1);
-        width: auto;
-    }
-
-    .window-copy {
-        padding-top: 0;
-    }
-
-    .dept-row {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        row-gap: var(--space-2);
-    }
-
-    .dept-kinds {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .dept-thumbs {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-    }
-
     .newin-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -609,20 +842,169 @@
 }
 
 @media (max-width: 480px) {
-    .dept-row {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .dept-thumbs {
-        grid-column: 1;
-        grid-row: auto;
-    }
-
     .price-table tbody th {
         white-space: normal;
     }
+}
 
-    .window-actions .btn {
+/* tablets and phones: the room stacks. the name on two lines, the product, then what you need to decide */
+@media (max-width: 900px) {
+    .stage {
+        height: auto;
+        grid-template-rows: auto var(--photo) auto auto;
+        --photo: min(94vw, 50svh);
+        /* tall enough while it is still empty, so the footer does not show and then jump */
+        min-height: 100svh;
+    }
+
+    .stage-name {
+        font-size: min((100vw - var(--gutter) * 2) / var(--narrow), 19svh, 13rem);
+        line-height: 0.84;
+        /* always as tall as the largest two-line name, so the product stands at the same height for every name */
+        height: calc(min((100vw - var(--gutter) * 2) / 3.3, 19svh, 13rem) * 1.8);
+        display: grid;
+        align-content: end;
+        justify-items: center;
+    }
+
+    .stage-line {
+        display: block;
+    }
+
+    .stage-note {
+        position: static;
+        display: block;
+        margin-top: var(--space-2);
+        font-size: var(--fs-md);
+    }
+
+    .stage-rail {
+        position: relative;
+        grid-row: 2;
+        inset: auto;
+        --size: var(--photo);
+        --step: calc(var(--photo) * 0.68);
+        margin-top: calc(var(--photo) * -0.07);
+    }
+
+    .stage-item {
+        top: 50%;
+    }
+
+    /* the photo already fills the width here, so wide products are not enlarged */
+    .stage-item.is-front {
+        --fit: 1 !important;
+    }
+
+    /* the floor starts under the product, however long the text on it is */
+    .stage::before {
+        position: relative;
+        grid-area: 3 / 1 / 5 / 2;
+        height: auto;
+        margin-top: calc(var(--space-6) * -1);
+    }
+
+    .stage-foot,
+    .stage-index {
+        grid-column: 1;
+    }
+
+    /* the names sit right under the product, so you can see it change */
+    .stage-index {
+        grid-row: 3;
+    }
+
+    .stage-foot {
+        grid-row: 4;
+        padding-block: var(--space-2) var(--space-6);
+    }
+
+    .stage-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-4);
+    }
+
+    .stage-about {
+        width: auto;
+        max-width: 46ch;
+    }
+
+    .stage-buy {
+        justify-items: start;
+    }
+
+    .stage-index ul {
+        grid-auto-columns: max-content;
+        column-gap: var(--space-5);
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .stage-index ul::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    /* no pointer to walk up with, so every wall shows its three products */
+    .walls {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .wall {
+        flex: none;
+        height: 330px;
+    }
+
+    .wall-name {
+        font-size: 2.25rem;
+    }
+
+    .wall-shelf {
+        --item: min(48vw, 210px);
+    }
+
+    .wall-item:nth-child(n + 2) {
+        transform: translateX(calc(var(--from) * 66%)) scale(0.66);
+    }
+
+    /* the photo stays at the top of the screen and the figures pass under it */
+    .closeup-grid {
+        display: block;
+    }
+
+    .closeup-photo {
+        z-index: 1;
+        height: 42svh;
+        margin: var(--space-6) calc(var(--gutter) * -1) 0;
+        background: var(--room);
+        animation: none;
+    }
+
+    .closeup-copy {
+        padding-top: var(--space-5);
+    }
+
+    .closeup-figure {
+        min-height: 44svh;
+    }
+
+    .closeup-number {
+        font-size: 19vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .stage-buy,
+    .stage-actions {
+        width: 100%;
+    }
+
+    .stage-actions .btn {
         flex: 1;
     }
 }

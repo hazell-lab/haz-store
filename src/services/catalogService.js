@@ -1,4 +1,5 @@
 import { CATALOG_URL } from "../config.js";
+import { DEFAULT_ROOM, isRoom } from "../utils/rooms.js";
 
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isPrice = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -36,12 +37,13 @@ function cleanSpecs(specs) {
   return Object.fromEntries(Object.entries(specs).filter(([label, value]) => isText(label) && isText(value)));
 }
 
-// colours: [{ name, swatch, image, imageAlt }], the image is optional
+// colours: [{ name, swatch, room, image, imageAlt }], the room (wall colour) and image are optional
 function cleanColours(colours, product) {
   const list = Array.isArray(colours) ? colours.filter((colour) => colour && isText(colour.name)) : [];
   return list.map((colour) => ({
     name: colour.name,
     swatch: isText(colour.swatch) ? colour.swatch : "#8a8f8c",
+    room: isRoom(colour.room) ? colour.room : DEFAULT_ROOM,
     image: withBase(isText(colour.image) ? colour.image : product.image),
     imageAlt: isText(colour.imageAlt) ? colour.imageAlt : product.name + " in " + colour.name,
   }));

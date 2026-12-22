@@ -8,7 +8,7 @@ It is a portfolio project. Prices are the list prices on each brand's Malaysian 
 
 **[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazell-lab.github.io)
 
-![Haz Store home page: a large photo of the AirPods Max 2 beside its name, price, buttons and a list of other featured products](docs/screenshot.png)
+![Haz Store home page: the AirPods Max 2 standing in front of their own name on a blue wall, with two more products on either side](docs/screenshot.png)
 
 | How it compares                                                 | Shop                                                                                | Dark theme                                                  |
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -22,7 +22,8 @@ It is a portfolio project. Prices are the list prices on each brand's Malaysian 
 
 **Shopping**
 
-- Home page that opens on a product window (one featured product shown large, with an index to switch between them), then the four departments, the newest products, two collections that can be added to the bag in one go, a table of where each price comes from, and recently viewed
+- Home page that opens on a room: one featured product in front of its own name, with the next ones waiting on a rail you can drag. Choosing a colour repaints the wall
+- Below it, the four departments as walls that open when you point at them, the newest products, a close-up that turns while three published figures scroll past, two collections that can be added to the bag in one go, a table of where each price comes from, and recently viewed
 - Shop page with search by brand, product or category, category pills grouped by department, brand and availability filters, a price track with two handles plus typed "from" and "to" limits, five sort options (including newest), a result count, removable filter chips, "clear all", an empty state and "show more" paging
 - Filters live in the URL (`/shop?category=Mice,Laptops&max=3000`), so results can be shared, bookmarked and restored with the back button
 - Header search with live product suggestions (keyboard friendly combobox)
@@ -148,15 +149,15 @@ Business rules (prices, filters, cart totals, validation) are plain functions in
 
 ## Tests
 
-`npm test` runs 141 tests in 20 files (about 91% of lines covered):
+`npm test` runs 151 tests in 21 files (about 91% of lines covered):
 
-- unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
+- unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: browsing and filtering, adding to the bag, the product page, compare, the wishlist, the demo checkout, order history, loading and error states and the 404 page
 
-`npm run test:e2e` runs 57 Playwright tests against the production build, on a desktop and a phone screen (114 runs, 4 of them skipped because they only apply to one screen size):
+`npm run test:e2e` runs 61 Playwright tests against the production build, on a desktop and a phone screen (122 runs, 5 of them skipped because they only apply to one screen size):
 
 - every page opens directly from its link without console errors, robots.txt and the sitemap are served, and no page scrolls sideways
-- filters, chips, header search, the mobile filter sheet, the bag drawer, stock limits, choosing a colour, the product gallery, the comparison on a phone, saving across reloads, the wishlist, the demo checkout and order history
+- the home page rail (dragging, choosing, every name fitting the wall from 320px up), filters, chips, header search, the mobile filter sheet, the bag drawer, stock limits, choosing a colour, the product gallery, the comparison on a phone, saving across reloads, the wishlist, the demo checkout and order history
 - axe-core finds no WCAG 2.1 A/AA or best practice problems on 10 pages, in light and dark themes
 
 ## Continuous integration
@@ -206,7 +207,7 @@ Add an object to the `products` array in `public/data/products.json`:
   "highlights": ["One thing worth knowing"],
   "image": "/assets/products/example-speaker.webp",
   "imageAlt": "Example Speaker, front view",
-  "colours": [{ "name": "Black", "swatch": "#161616", "image": "/assets/products/example-speaker.webp" }],
+  "colours": [{ "name": "Black", "swatch": "#161616", "room": "#4f8fe0", "image": "/assets/products/example-speaker.webp" }],
   "options": [],
   "specs": { "Battery life": "Up to 12 hours" },
   "source": { "store": "Example Malaysia", "url": "https://example.com", "checked": "2026-12-11", "demo": false }
@@ -215,13 +216,18 @@ Add an object to the `products` array in `public/data/products.json`:
 
 - `id` must be unique and `category` must match a name in `categories` (each category belongs to a department)
 - `options` are configurations with their own price (`{ "label", "price" }`); the lowest one is shown as the "from" price
+- `room` is the wall colour behind that colourway, as `#rrggbb`; without one a neutral grey is used
 - `source` says where the price was checked; set `demo` to `true` when the brand shows no Malaysian price
-- `featured: true` puts the product in the home page window
+- `featured: true` puts the product in the home page window (the photo needs a transparent background)
 - Entries with missing required fields are skipped instead of breaking the page
 
 ## Design: the showroom
 
-A white gallery page where every product stands on the same square aluminium field, with graphite type, so the photographs do the talking.
+A white gallery with coloured rooms. In the shop every product stands on the same quiet aluminium field; when you walk up to one, on the home page, on its own page or by pointing at its card, the wall behind it takes the colour of the product.
+
+**Rooms.** Every colourway in `products.json` names its own wall colour (`room`). `src/utils/rooms.js` decides whether the large name on it is white or graphite, and a test checks that graphite text has at least 4.5:1 contrast on every room and the large name at least 3:1.
+
+**Motion.** Nothing plays by itself: products move when you drag, choose, point or scroll. All of it is CSS transitions and a CSS scroll timeline, with no animation library, and it is switched off by "reduce motion".
 
 **Colour.** Five named colours, in `src/styles/tokens.css`:
 

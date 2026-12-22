@@ -928,7 +928,13 @@
           "price": 1499
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/products/galaxy-watch9-graphite-front.webp",
+          "alt": "Samsung Galaxy Watch9 in Graphite, seen from the front",
+          "label": "Front"
+        }
+      ],
       "specs": {
         "Processor": "Snapdragon Wear Elite",
         "Display": "1.3-inch (34 mm)",

@@ -702,10 +702,6 @@
 }
 
 /* where prices come from: the explanation on the left, the stores in a plain table on the right */
-.price-note {
-    background: var(--paper-2);
-}
-
 .price-note-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));

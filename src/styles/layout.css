@@ -22,6 +22,15 @@ main {
     background: var(--paper-2);
 }
 
+/* a grey page runs down to the footer, also when it is shorter than the window */
+main:has(> .section-alt:only-child) {
+    background: var(--paper-2);
+}
+
+main:has(> .section-alt:last-child) + .footer {
+    margin-top: 0;
+}
+
 /* a short sentence-case label, used only where it names what follows */
 .kicker {
     justify-self: start;

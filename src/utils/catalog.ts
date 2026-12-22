@@ -4,6 +4,11 @@ export function getProductById(products: Product[], id: number | undefined) {
   return products.find((product) => product.id === id);
 }
 
+// products with the stock the server reported, products it does not mention keep their own
+export function withLiveStock(products: Product[], stock: Record<number, number> | null) {
+  return stock ? products.map((product) => ({ ...product, stock: stock[product.id] ?? product.stock })) : products;
+}
+
 export function getProductsInCategory(products: Product[], categoryName: string) {
   return products.filter((product) => product.category === categoryName);
 }

@@ -738,3 +738,13 @@
         width: 44px;
     }
 }
+
+/* why the shop did not take the order, right above the button to try again */
+.order-refusal {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    box-shadow: inset 3px 0 0 var(--danger);
+    color: var(--ink);
+}

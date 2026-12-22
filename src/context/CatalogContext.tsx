@@ -1,6 +1,8 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { type CatalogFetcher, fetchCatalog } from "../services/catalogService.ts";
+import { fetchStock, hasServer, type LiveStock } from "../services/shopServer.ts";
 import type { Catalog } from "../types.ts";
+import { withLiveStock } from "../utils/catalog.ts";
 
 interface CatalogState extends Catalog {
   status: "loading" | "ready" | "error";
@@ -13,7 +15,9 @@ export interface CatalogProviderProps {
   fetcher?: CatalogFetcher;
 }
 
-const CatalogContext = createContext<(CatalogState & { reload: () => void }) | null>(null);
+const CatalogContext = createContext<
+  (CatalogState & { reload: () => void; setStock: (stock: LiveStock) => void; refreshStock: () => void }) | null
+>(null);
 
 // loads the products once and shares them with the whole app
 // initialCatalog skips the request (used by tests)
@@ -22,6 +26,8 @@ export function CatalogProvider({ children, initialCatalog, fetcher }: CatalogPr
     initialCatalog ? { status: "ready", ...initialCatalog, error: null } : { status: "loading", products: [], categories: [], error: null },
   );
   const [attempt, setAttempt] = useState(0);
+  // what the server says is left, the catalog's own numbers are used until it answers
+  const [stock, setStock] = useState<LiveStock | null>(null);
 
   useEffect(() => {
     if (initialCatalog) {
@@ -38,12 +44,22 @@ export function CatalogProvider({ children, initialCatalog, fetcher }: CatalogPr
     return () => controller.abort();
   }, [attempt, initialCatalog, fetcher]);
 
+  const refreshStock = useCallback(() => {
+    if (hasServer()) {
+      fetchStock().then((next) => next && setStock(next));
+    }
+  }, []);
+  useEffect(refreshStock, [refreshStock]);
+
   // show the loading state again, then fetch once more
   const reload = useCallback(() => {
     setState((current) => ({ ...current, status: "loading", error: null }));
     setAttempt((count) => count + 1);
   }, []);
-  const value = useMemo(() => ({ ...state, reload }), [state, reload]);
+  const value = useMemo(
+    () => ({ ...state, products: withLiveStock(state.products, stock), reload, setStock, refreshStock }),
+    [state, stock, reload, refreshStock],
+  );
 
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
 }

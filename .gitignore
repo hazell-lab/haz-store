@@ -2,6 +2,9 @@
 node_modules/
 dist/
 coverage/
+.wrangler/
+# cloudflare's types, written by npm run typecheck
+server/runtime.d.ts
 
 # local env files (never commit secrets)
 .env

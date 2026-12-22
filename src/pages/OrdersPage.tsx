@@ -108,7 +108,7 @@ export default function OrdersPage() {
               Demo orders
             </h1>
           </div>
-          <p className="section-subtitle">Saved in this browser only. Nothing was charged or shipped.</p>
+          <p className="section-subtitle">Orders placed from this browser. Nothing was charged or shipped.</p>
         </header>
         <CatalogGate skeletons={2}>
           <OrdersContent />

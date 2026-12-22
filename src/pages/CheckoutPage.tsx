@@ -8,6 +8,7 @@ import { ProductImage } from "../components/ProductImage.tsx";
 import { DEMO_ORDER_DELAY, DEMO_PROMO, MALAYSIAN_STATES, PAYMENT_METHODS, STORAGE_KEYS } from "../config.ts";
 import { useCatalog } from "../context/CatalogContext.tsx";
 import { useToast } from "../context/ToastContext.tsx";
+import { hasServer, sendOrder } from "../services/shopServer.ts";
 import type { Order } from "../types.ts";
 import { useCart } from "../hooks/useCart.ts";
 import { useOrders } from "../hooks/useOrders.ts";
@@ -141,8 +142,9 @@ function OrderSuccess({ order }: { order: PlacedOrder }) {
       </span>
       <h2>Thank you, {order.name}.</h2>
       <p>
-        Your demo order {order.number} ({formatPrice(order.total)}, {order.payment}) was recorded in this browser only. No payment was taken
-        and nothing will be shipped. In a real store, a confirmation would be sent to {order.email}.
+        Your demo order {order.number} ({formatPrice(order.total)}, {order.payment}) was recorded
+        {hasServer() ? "" : " in this browser only"}. No payment was taken and nothing will be shipped. In a real store, a confirmation
+        would be sent to {order.email}.
       </p>
       <dl className="order-meta">
         <div>
@@ -233,7 +235,16 @@ function PromoCode({ promo, onApply, onRemove, disabled }: PromoCodeProps) {
   );
 }
 
+// why the server did not take an order, and what to do about it
+const REFUSALS = {
+  stock: "There is not enough left of a product in your bag. Your bag now holds what is left: check it, then place the order again.",
+  price: "A price changed while this page was open. Reload the page to see the new total, then place the order again.",
+  busy: "That was a lot of orders in one minute. Wait a moment, then place the order again.",
+  unreachable: "The shop could not be reached, so your order was not confirmed. Your bag is safe: check your connection, then try again.",
+};
+
 function CheckoutContent() {
+  const { setStock, refreshStock } = useCatalog();
   const { lines, clear } = useCart();
   const { orders: savedOrders, save: saveOrder } = useOrders();
   const [promo, setPromo] = useState<Promo | null>(null);
@@ -243,10 +254,16 @@ function CheckoutContent() {
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [touched, setTouched] = useState<Partial<Record<CheckoutField, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [refusal, setRefusal] = useState("");
+  // the same bag sent again keeps its id, so a lost answer never becomes a second order
+  const request = useRef({ id: "", contents: "" });
   const [order, setOrder] = useState(readLastOrder);
   // on phones and tablets the summary starts folded so the form comes first
   const [summaryOpen, setSummaryOpen] = useState(false);
   const mounted = useRef(true);
+
+  // someone else may have bought from the shelf since the page was opened
+  useEffect(refreshStock, [refreshStock]);
 
   // save the order while the page is open, forget it when the page is left
   useEffect(() => {
@@ -300,10 +317,9 @@ function CheckoutContent() {
       return;
     }
 
-    // demo only: wait a moment to show the loading state, nothing is sent anywhere
     setSubmitting(true);
-    const summary = { total: totals.total, items: totals.itemCount };
-    const record = createOrderRecord({
+    setRefusal("");
+    let record = createOrderRecord({
       number: createOrderNumber({ existing: savedOrders.map((saved) => saved.number) }),
       date: new Date(),
       lines,
@@ -311,20 +327,50 @@ function CheckoutContent() {
       payment: values.payment,
       promoCode: promo ? promo.code : null,
     });
-    await wait(DEMO_ORDER_DELAY);
+    if (hasServer()) {
+      // only what is bought is sent. the name, email and address stay in this browser
+      const contents = {
+        payment: record.payment,
+        promoCode: record.promoCode,
+        total: record.total,
+        items: record.items.map(({ id, colour, option, quantity }) => ({ id, colour, option, quantity })),
+      };
+      if (request.current.contents !== JSON.stringify(contents)) {
+        request.current = { id: crypto.randomUUID(), contents: JSON.stringify(contents) };
+      }
+      const answer = await sendOrder({ requestId: request.current.id, ...contents });
+      if (!answer.ok) {
+        if (answer.reason === "stock") {
+          setStock(answer.stock);
+        }
+        setRefusal(REFUSALS[answer.reason]);
+        setSubmitting(false);
+        return;
+      }
+      record = answer.order;
+      refreshStock();
+    } else {
+      // no server: wait a moment to show the loading state, nothing is sent anywhere
+      await wait(DEMO_ORDER_DELAY);
+      if (!mounted.current) {
+        return;
+      }
+    }
+    // an order on the server is placed, also when the page was left while waiting
+    saveOrder(record);
+    clear({ quiet: true });
     if (!mounted.current) {
       return;
     }
-    saveOrder(record);
     setOrder({
       number: record.number,
       name: values.fullName.trim(),
       email: values.email.trim(),
-      payment: values.payment,
-      ...summary,
+      payment: record.payment,
+      total: record.total,
+      items: record.items.reduce((sum, item) => sum + item.quantity, 0),
     });
     setPromo(null);
-    clear({ quiet: true });
     setValues(EMPTY_FORM);
     setTouched({});
     setSubmitting(false);
@@ -343,7 +389,11 @@ function CheckoutContent() {
   if (lines.length === 0) {
     return (
       <div className="checkout-empty is-visible">
-        <p>Your bag is empty. Add a product and your order summary will appear here.</p>
+        <p role={refusal ? "alert" : undefined}>
+          {refusal
+            ? "Everything in your bag has just sold out, so your bag is empty and no order was placed."
+            : "Your bag is empty. Add a product and your order summary will appear here."}
+        </p>
         <Link to="/shop" className="btn btn-outline">
           Browse the collection
         </Link>
@@ -415,21 +465,24 @@ function CheckoutContent() {
             ))}
           </fieldset>
 
-          <button
-            type="submit"
-            className={"btn btn-primary btn-full btn-large place-order" + (submitting ? " is-loading" : "")}
-            disabled={submitting}
-          >
-            {submitting ? (
-              <>
-                <span className="spinner" aria-hidden="true" /> Placing demo order&hellip;
-              </>
-            ) : (
-              <>
-                Place demo order <span className="place-order-total">{formatPrice(totals.total)}</span>
-              </>
-            )}
-          </button>
+          <div>
+            <div role="alert">{refusal && <p className="order-refusal">{refusal}</p>}</div>
+            <button
+              type="submit"
+              className={"btn btn-primary btn-full btn-large place-order" + (submitting ? " is-loading" : "")}
+              disabled={submitting}
+            >
+              {submitting ? (
+                <>
+                  <span className="spinner" aria-hidden="true" /> Placing demo order&hellip;
+                </>
+              ) : (
+                <>
+                  Place demo order <span className="place-order-total">{formatPrice(totals.total)}</span>
+                </>
+              )}
+            </button>
+          </div>
         </form>
 
         <aside className="order-summary" aria-labelledby="summaryTitle">
@@ -505,8 +558,10 @@ export default function CheckoutPage() {
             Almost yours.
           </h1>
           <p className="demo-banner" role="note">
-            <strong>This checkout is a demo.</strong> No card or bank details are asked for, no payment is taken, and the order is only
-            saved in this browser.
+            <strong>This checkout is a demo.</strong> No card or bank details are asked for, no payment is taken,{" "}
+            {hasServer()
+              ? "and the shop only receives what you order, never your name, email or address."
+              : "and the order is only saved in this browser."}
           </p>
         </header>
         <CatalogGate skeletons={2}>

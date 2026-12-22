@@ -1,6 +1,7 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Plugin, Rolldown } from "vite";
+import { type Plugin, type Rolldown, transformWithOxc } from "vite";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { renderProductHtml, renderRouteHtml, type SeoProduct } from "./src/utils/productSeo.ts";
@@ -169,6 +170,77 @@ function spaFallback(): Plugin {
   };
 }
 
+// the manifest lets phones and computers install the shop as an app
+function webManifest(): Plugin {
+  const icon = (file: string, size: number, purpose: string) => ({
+    src: BASE_PATH + "icons/" + file,
+    sizes: size + "x" + size,
+    type: "image/png",
+    purpose,
+  });
+  const manifest = {
+    id: BASE_PATH,
+    name: "Haz Store",
+    short_name: "Haz Store",
+    description: "A demo electronics store: twenty real products at Malaysian list prices. Nothing is charged or shipped.",
+    lang: "en",
+    start_url: BASE_PATH,
+    scope: BASE_PATH,
+    display: "standalone",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
+    categories: ["shopping"],
+    icons: [icon("icon-192.png", 192, "any"), icon("icon-512.png", 512, "any"), icon("maskable-512.png", 512, "maskable")],
+    shortcuts: [
+      { name: "Shop all", url: BASE_PATH + "shop" },
+      { name: "Bag", url: BASE_PATH + "cart" },
+      { name: "Wishlist", url: BASE_PATH + "wishlist" },
+    ],
+  };
+  return {
+    name: "hazstore-manifest",
+    apply: "build",
+    transformIndexHtml: () => [{ tag: "link", attrs: { rel: "manifest", href: BASE_PATH + "manifest.webmanifest" }, injectTo: "head" }],
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "manifest.webmanifest", source: JSON.stringify(manifest, null, 2) });
+    },
+  };
+}
+
+// write dist/sw.js from worker/sw.ts with the files of this build filled in.
+// the versions follow the contents, so visitors only download again what has changed
+function serviceWorker(): Plugin {
+  return {
+    name: "hazstore-service-worker",
+    apply: "build",
+    async writeBundle(options, bundle) {
+      const dir = outDir(options);
+      const entry = Object.values(bundle).find((file) => file.type === "chunk" && file.isEntry)?.fileName ?? "";
+      // the fonts for other alphabets load when a page needs them
+      const built = Object.keys(bundle).filter((file) => /\.(js|css)$/.test(file) || /-latin-wght-normal.*\.woff2$/.test(file));
+      const shell = ["index.html", ...built, "data/products.json", "manifest.webmanifest", "favicon.svg", "icons/icon-192.png"];
+      const photos = readdirSync(join(dir, "assets/products")).map((file) => "assets/products/" + file);
+
+      const version = (files: string[]) => {
+        const hash = createHash("sha256");
+        files.toSorted().forEach((file) => hash.update(file).update(readFileSync(join(dir, file))));
+        return hash.digest("hex").slice(0, 12);
+      };
+      const list = (files: string[]) => files.map((file) => BASE_PATH + (file === "index.html" ? "" : file));
+
+      const { code } = await transformWithOxc(readFileSync("worker/sw.ts", "utf8"), "sw.ts", {
+        define: {
+          __BASE__: JSON.stringify(BASE_PATH),
+          __SHELL__: JSON.stringify({ version: version(shell), files: list(shell), entry }),
+          // the version covers every size, the smallest one is saved up front
+          __PHOTOS__: JSON.stringify({ version: version(photos), files: list(photos.filter((file) => file.endsWith("-320.webp"))) }),
+        },
+      });
+      writeFileSync(join(dir, "sw.js"), code);
+    },
+  };
+}
+
 export default defineConfig({
   base: BASE_PATH,
   // the app builds canonical and structured data urls from this too
@@ -183,6 +255,8 @@ export default defineConfig({
     spaFallback(),
     prerenderProducts(),
     prerenderRoutes(),
+    webManifest(),
+    serviceWorker(),
   ],
   server: { port: 5173 },
   preview: { port: 4173 },

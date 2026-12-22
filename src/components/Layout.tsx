@@ -1,7 +1,9 @@
 import { Suspense, useEffect, useRef } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.tsx";
+import { useToast } from "../context/ToastContext.tsx";
 import { useUI } from "../context/UIContext.tsx";
+import { useOnline } from "../hooks/useOnline.ts";
 import { CartDrawer } from "./CartDrawer.tsx";
 import { Footer } from "./Footer.tsx";
 import { Header } from "./Header.tsx";
@@ -58,11 +60,27 @@ function useRouteFocus() {
   }, [location.pathname, location.hash, status]);
 }
 
+// say so when the connection drops or comes back, wherever on the page you are
+function useConnectionMessage(online: boolean) {
+  const { showToast } = useToast();
+  const last = useRef(online);
+
+  useEffect(() => {
+    if (last.current !== online) {
+      last.current = online;
+      showToast(online ? "You are back online" : "You are offline. You can keep browsing.");
+    }
+  }, [online, showToast]);
+}
+
 export function Layout() {
   const location = useLocation();
   const { panel, closePanel } = useUI();
 
+  const online = useOnline();
+
   useRouteFocus();
+  useConnectionMessage(online);
 
   // a page change closes any open panel
   useEffect(() => {
@@ -78,9 +96,15 @@ export function Layout() {
       <div className="announce" role="region" aria-label="Store announcements">
         {/* the one store-wide note: real products, a store that only pretends to sell them */}
         <p className="container announce-inner">
-          <span>
-            Demo store<span className="announce-long">: real products at Malaysian list prices, but nothing is charged or shipped</span>
-          </span>
+          {online ? (
+            <span>
+              Demo store<span className="announce-long">: real products at Malaysian list prices, but nothing is charged or shipped</span>
+            </span>
+          ) : (
+            <span>
+              You are offline<span className="announce-long">: products and prices are from your last visit</span>
+            </span>
+          )}
           <Link to="/#prices" className="announce-link">
             About prices
           </Link>

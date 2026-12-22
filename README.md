@@ -181,12 +181,12 @@ Measured on the live site on 22 December 2026 with Lighthouse 13.9.1, using its 
 
 | Page                    | Performance (phone) | Performance (desktop) | Accessibility | Best practices | SEO |
 | ----------------------- | ------------------- | --------------------- | ------------- | -------------- | --- |
-| Home                    | 100                 | 100                   | 100           | 100            | 100 |
+| Home                    | 94                  | 100                   | 100           | 100            | 100 |
 | Shop                    | 99                  | 100                   | 100           | 100            | 100 |
-| Product (AirPods Max 2) | 98                  | 100                   | 100           | 100            | 100 |
+| Product (AirPods Max 2) | 99                  | 100                   | 100           | 100            | 100 |
 | Checkout (empty bag)    | 99                  | 100                   | 100           | 100            | 100 |
 
-Accessibility, best practices and SEO scored the same on both. Scores vary with the device and connection, and the accessibility score only covers what can be checked automatically.
+Accessibility, best practices and SEO scored the same on both. The home page scored 92, 94 and 98 on the phone setting: its large type and layered photos give a slow phone more to lay out and draw while the page loads. Scores vary with the device and connection, and the accessibility score only covers what can be checked automatically.
 
 ## Adding products
 

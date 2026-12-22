@@ -41,7 +41,7 @@ describe("catalog service", () => {
           price: 999,
           imageFit: "cover",
           colours: [
-            { name: "Black", swatch: "#111", image: "/black.webp", imageAlt: "Black mouse" },
+            { name: "Black", swatch: "#111", room: "#a9aba6", image: "/black.webp", imageAlt: "Black mouse" },
             { name: "White" },
             { swatch: "#fff" },
           ],
@@ -65,8 +65,8 @@ describe("catalog service", () => {
       { label: "Wireless", price: 249 },
     ]);
     expect(full.colours).toEqual([
-      { name: "Black", swatch: "#111", image: "/black.webp", imageAlt: "Black mouse" },
-      { name: "White", swatch: "#8a8f8c", image: "/a.webp", imageAlt: "A in White" },
+      { name: "Black", swatch: "#111", room: "#a9aba6", image: "/black.webp", imageAlt: "Black mouse" },
+      { name: "White", swatch: "#8a8f8c", room: "#a9aba6", image: "/a.webp", imageAlt: "A in White" },
     ]);
     expect(full.gallery).toEqual([{ src: "/side.webp", alt: "Side view", label: "Side" }]);
     expect(full.highlights).toEqual(["Light"]);

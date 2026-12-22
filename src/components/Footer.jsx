@@ -71,6 +71,10 @@ export function Footer() {
           </p>
         </div>
       </div>
+      {/* the name over the door, set as wide as the shop */}
+      <p className="footer-sign" aria-hidden="true">
+        Haz Store
+      </p>
     </footer>
   );
 }

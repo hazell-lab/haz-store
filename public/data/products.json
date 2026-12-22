@@ -60,6 +60,7 @@
         {
           "name": "White",
           "swatch": "#f2f2f0",
+          "room": "#e8694a",
           "image": "/assets/products/airpods-pro-3-white.webp",
           "imageAlt": "AirPods Pro 3 earbuds beside their open white charging case"
         }
@@ -103,30 +104,35 @@
         {
           "name": "Midnight",
           "swatch": "#2e3440",
+          "room": "#4f8fe0",
           "image": "/assets/products/airpods-max-2-midnight.webp",
           "imageAlt": "AirPods Max 2 in Midnight, seen from the side and the front"
         },
         {
           "name": "Starlight",
           "swatch": "#e9e1d4",
+          "room": "#d2955a",
           "image": "/assets/products/airpods-max-2-starlight.webp",
           "imageAlt": "AirPods Max 2 in Starlight, seen from the side and the front"
         },
         {
           "name": "Blue",
           "swatch": "#a9bfcf",
+          "room": "#5c9fc9",
           "image": "/assets/products/airpods-max-2-blue.webp",
           "imageAlt": "AirPods Max 2 in Blue, seen from the side and the front"
         },
         {
           "name": "Purple",
           "swatch": "#c9c0dd",
+          "room": "#9a83d8",
           "image": "/assets/products/airpods-max-2-purple.webp",
           "imageAlt": "AirPods Max 2 in Purple, seen from the side and the front"
         },
         {
           "name": "Orange",
           "swatch": "#f0a37f",
+          "room": "#ea7a45",
           "image": "/assets/products/airpods-max-2-orange.webp",
           "imageAlt": "AirPods Max 2 in Orange, seen from the side and the front"
         }
@@ -170,18 +176,21 @@
         {
           "name": "Black",
           "swatch": "#222326",
+          "room": "#ea6a35",
           "image": "/assets/products/sony-wh-1000xm6-black.webp",
           "imageAlt": "Sony WH-1000XM6 headphones in Black"
         },
         {
           "name": "Platinum Silver",
           "swatch": "#d6d3cd",
+          "room": "#b8a688",
           "image": "/assets/products/sony-wh-1000xm6-platinum-silver.webp",
           "imageAlt": "Sony WH-1000XM6 headphones in Platinum Silver"
         },
         {
           "name": "Midnight Blue",
           "swatch": "#2f3a52",
+          "room": "#4f8ad4",
           "image": "/assets/products/sony-wh-1000xm6-midnight-blue.webp",
           "imageAlt": "Sony WH-1000XM6 headphones in Midnight Blue"
         }
@@ -225,6 +234,7 @@
         {
           "name": "White",
           "swatch": "#e9e9e6",
+          "room": "#e8543f",
           "image": "/assets/products/nothing-headphone-1-white.webp",
           "imageAlt": "Nothing Headphone (1) in White, seen at three quarters"
         }
@@ -267,6 +277,7 @@
         {
           "name": "White",
           "swatch": "#f0f0ee",
+          "room": "#93a5e2",
           "image": "/assets/products/galaxy-buds4-pro-white.webp",
           "imageAlt": "Samsung Galaxy Buds4 Pro earbuds in White"
         }
@@ -310,6 +321,7 @@
         {
           "name": "Black",
           "swatch": "#1f1f21",
+          "room": "#ee6a2c",
           "image": "/assets/products/jbl-charge-6-black.webp",
           "imageAlt": "JBL Charge 6 speaker in Black, seen from the front"
         }
@@ -359,18 +371,21 @@
         {
           "name": "Sky Blue",
           "swatch": "#c4d3df",
+          "room": "#5aa0cf",
           "image": "/assets/products/macbook-air-13-m5-sky-blue.webp",
           "imageAlt": "MacBook Air 13-inch in Sky Blue, open"
         },
         {
           "name": "Silver",
           "swatch": "#dcdcdb",
+          "room": "#5ea69a",
           "image": "/assets/products/macbook-air-13-m5-silver.webp",
           "imageAlt": "MacBook Air 13-inch in Silver, open"
         },
         {
           "name": "Midnight",
           "swatch": "#2c3139",
+          "room": "#4b8fd0",
           "image": "/assets/products/macbook-air-13-m5-midnight.webp",
           "imageAlt": "MacBook Air 13-inch in Midnight, open"
         }
@@ -420,6 +435,7 @@
         {
           "name": "Space Black",
           "swatch": "#26272a",
+          "room": "#cc8322",
           "image": "/assets/products/macbook-pro-14-m6-space-black.webp",
           "imageAlt": "Two MacBook Pro laptops in Space Black, open, one in front of the other"
         }
@@ -469,18 +485,21 @@
         {
           "name": "Blue",
           "swatch": "#a8bcd3",
+          "room": "#6ba4dc",
           "image": "/assets/products/ipad-air-11-m4-blue.webp",
           "imageAlt": "iPad Air 11-inch in Blue, front and back"
         },
         {
           "name": "Purple",
           "swatch": "#c7b9dc",
+          "room": "#b48be0",
           "image": "/assets/products/ipad-air-11-m4-purple.webp",
           "imageAlt": "iPad Air 11-inch in Purple, front and back"
         },
         {
           "name": "Starlight",
           "swatch": "#e6dccd",
+          "room": "#e39a55",
           "image": "/assets/products/ipad-air-11-m4-starlight.webp",
           "imageAlt": "iPad Air 11-inch in Starlight, front and back"
         }
@@ -541,6 +560,7 @@
         {
           "name": "Eclipse Grey",
           "swatch": "#3b3d42",
+          "room": "#9b7fe6",
           "image": "/assets/products/rog-zephyrus-g16-2026-front.webp",
           "imageAlt": "ASUS ROG Zephyrus G16 in Eclipse Grey, open, seen from the front"
         }
@@ -596,24 +616,28 @@
         {
           "name": "Black",
           "swatch": "#2a2b2e",
+          "room": "#c98320",
           "image": "/assets/products/iphone-18-pro-black.webp",
           "imageAlt": "iPhone 18 Pro in Black, back and front"
         },
         {
           "name": "Silver",
           "swatch": "#e3e3e1",
+          "room": "#9aa9b5",
           "image": "/assets/products/iphone-18-pro-silver.webp",
           "imageAlt": "iPhone 18 Pro in Silver, back and front"
         },
         {
           "name": "Glacier",
           "swatch": "#c6d5e2",
+          "room": "#7fb0e2",
           "image": "/assets/products/iphone-18-pro-glacier.webp",
           "imageAlt": "iPhone 18 Pro in Glacier, back and front"
         },
         {
           "name": "Burgundy",
           "swatch": "#6e2a33",
+          "room": "#d0707a",
           "image": "/assets/products/iphone-18-pro-burgundy.webp",
           "imageAlt": "iPhone 18 Pro in Burgundy, back and front"
         }
@@ -676,24 +700,28 @@
         {
           "name": "Black",
           "swatch": "#232427",
+          "room": "#8d8f98",
           "image": "/assets/products/galaxy-s26-ultra-black.webp",
           "imageAlt": "Samsung Galaxy S26 Ultra in Black, back and front"
         },
         {
           "name": "Cobalt Violet",
           "swatch": "#5b5480",
+          "room": "#8f86c8",
           "image": "/assets/products/galaxy-s26-ultra-cobalt-violet.webp",
           "imageAlt": "Samsung Galaxy S26 Ultra in Cobalt Violet, back and front"
         },
         {
           "name": "Sky Blue",
           "swatch": "#a9c3d8",
+          "room": "#7fb0d4",
           "image": "/assets/products/galaxy-s26-ultra-sky-blue.webp",
           "imageAlt": "Samsung Galaxy S26 Ultra in Sky Blue, back and front"
         },
         {
           "name": "Silver Shadow",
           "swatch": "#b9bbbd",
+          "room": "#a3a6aa",
           "image": "/assets/products/galaxy-s26-ultra-silver-shadow.webp",
           "imageAlt": "Samsung Galaxy S26 Ultra in Silver Shadow, back and front"
         }
@@ -738,7 +766,7 @@
       "discount": 0,
       "stock": 8,
       "added": "2026-11-27",
-      "featured": false,
+      "featured": true,
       "description": "A camera-first phone with Leica optics: a 1-inch 50 MP main camera, a 200 MP telephoto that covers 75 to 100 mm, and a 6,000 mAh battery.",
       "highlights": [
         "Leica 1-inch 50 MP main camera",
@@ -751,6 +779,7 @@
         {
           "name": "Starlit Green",
           "swatch": "#2f4a3f",
+          "room": "#4f9c5f",
           "image": "/assets/products/xiaomi-17-ultra-starlit-green.webp",
           "imageAlt": "Xiaomi 17 Ultra in Starlit Green, back and front"
         }
@@ -810,12 +839,14 @@
         {
           "name": "White",
           "swatch": "#eceeee",
+          "room": "#e8543f",
           "image": "/assets/products/nothing-phone-3-white.webp",
           "imageAlt": "Nothing Phone (3) in White, seen from the back"
         },
         {
           "name": "Black",
           "swatch": "#26272a",
+          "room": "#df5d50",
           "image": "/assets/products/nothing-phone-3-black.webp",
           "imageAlt": "Nothing Phone (3) in Black, seen from the back"
         }
@@ -869,6 +900,7 @@
         {
           "name": "Aluminium cases",
           "swatch": "#c9c2b6",
+          "room": "#c98a52",
           "image": "/assets/products/apple-watch-series-12.webp",
           "imageAlt": "Three Apple Watch Series 12 cases with different bands, side by side"
         }
@@ -918,6 +950,7 @@
         {
           "name": "Graphite",
           "swatch": "#3a3b3e",
+          "room": "#7f9a5f",
           "image": "/assets/products/galaxy-watch9-graphite.webp",
           "imageAlt": "Samsung Galaxy Watch9 in Graphite, seen at an angle"
         }
@@ -973,12 +1006,14 @@
         {
           "name": "Graphite",
           "swatch": "#3c3e42",
+          "room": "#2f9c92",
           "image": "/assets/products/logitech-mx-master-4-graphite.webp",
           "imageAlt": "Logitech MX Master 4 mouse in Graphite, seen from above"
         },
         {
           "name": "Pale Grey",
           "swatch": "#d7d7d4",
+          "room": "#6db3ab",
           "image": "/assets/products/logitech-mx-master-4-pale-grey.webp",
           "imageAlt": "Logitech MX Master 4 mouse in Pale Grey, seen from above"
         }
@@ -1022,12 +1057,14 @@
         {
           "name": "Graphite",
           "swatch": "#3c3e42",
+          "room": "#8088d4",
           "image": "/assets/products/logitech-mx-keys-s-graphite.webp",
           "imageAlt": "Logitech MX Keys S keyboard in Graphite, seen from above"
         },
         {
           "name": "Pale Grey",
           "swatch": "#d7d7d4",
+          "room": "#a7a2e0",
           "image": "/assets/products/logitech-mx-keys-s-pale-grey.webp",
           "imageAlt": "Logitech MX Keys S keyboard in Pale Grey, seen from above"
         }
@@ -1071,6 +1108,7 @@
         {
           "name": "Graphite",
           "swatch": "#3c3e42",
+          "room": "#ca8238",
           "image": "/assets/products/logitech-mx-mechanical-mini-graphite.webp",
           "imageAlt": "Logitech MX Mechanical Mini keyboard in Graphite, seen at three quarters"
         }
@@ -1128,12 +1166,14 @@
         {
           "name": "Black",
           "swatch": "#1f2022",
+          "room": "#46a042",
           "image": "/assets/products/razer-deathadder-v4-pro-black.webp",
           "imageAlt": "Razer DeathAdder V4 Pro mouse in Black, seen from above"
         },
         {
           "name": "White",
           "swatch": "#eeeeec",
+          "room": "#86c572",
           "image": "/assets/products/razer-deathadder-v4-pro-white.webp",
           "imageAlt": "Razer DeathAdder V4 Pro mouse in White, seen from above"
         }

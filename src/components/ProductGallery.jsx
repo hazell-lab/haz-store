@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Icon } from "./Icon.jsx";
+import { roomStyle } from "../utils/rooms.js";
 import { ProductImage } from "./ProductImage.jsx";
 
 // the maker's photo of the chosen colour on its field, any extra views beside it, and click or tap to zoom
@@ -43,7 +44,7 @@ export function ProductGallery({ product, colour }) {
   }
 
   return (
-    <div className="pdp-gallery">
+    <div className="pdp-gallery" style={roomStyle(colour)}>
       <div className={"pdp-plate" + (product.imageFit === "cover" && index === 0 ? " is-cover" : "")}>
         <button
           ref={frameRef}

@@ -25,7 +25,7 @@ export function Collections({ products }) {
           const titleId = "collection-" + collection.slug;
           return (
             <article className={"collection" + (collectionIndex % 2 ? " is-flipped" : "")} key={collection.slug} aria-labelledby={titleId}>
-              <div className="collection-field" aria-hidden="true">
+              <div className="collection-field" aria-hidden="true" style={{ "--room": collection.room }}>
                 {items.map((product, itemIndex) => (
                   <span className={"collection-item collection-item-" + (itemIndex + 1)} key={product.id}>
                     <ProductImage src={product.image} alt="" sizes={ITEM_SIZES[itemIndex]} />

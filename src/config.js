@@ -22,14 +22,30 @@ export const COLLECTIONS = [
     title: "A quiet desk",
     text: "A fanless laptop, a keyboard that lights up as your hands arrive, and a mouse with a haptic thumb panel.",
     ids: [7, 18, 17],
+    room: "#e2b443",
   },
   {
     slug: "travel",
     title: "Long flight",
     text: "Noise cancelling for the cabin, a phone for the photos, and a speaker for wherever you end up.",
     ids: [3, 13, 6],
+    room: "#8fb4e8",
   },
 ];
+// photos of wide products leave more empty space above and below, so in the window they are shown larger.
+// every product then reaches just into its own name (product id: scale)
+export const WINDOW_SCALE = { 2: 1.28, 7: 1.3 };
+
+// the home page close-up: one product and three of its published specifications.
+// each figure has to appear in the spec it comes from (config.test.js checks it against the catalog)
+export const CLOSE_UP = {
+  id: 4,
+  figures: [
+    { spec: "Driver", figure: "40 mm" },
+    { spec: "Battery life", figure: "35 hours" },
+    { spec: "Charging", figure: "5 minutes" },
+  ],
+};
 export const RELATED_LIMIT = 4;
 export const ORDER_HISTORY_LIMIT = 10;
 export const COMPARE_LIMIT = 3;
@@ -72,12 +88,13 @@ export const MALAYSIAN_STATES = [
 ];
 
 // four departments group the nine categories, used the same way in the header, home, shop and footer
+// room is the wall colour on the home page, display the products that stand against it, the first one in front
 // (products.json repeats the department on each category; a test keeps the two in step)
 export const DEPARTMENTS = [
-  { name: "Audio", slug: "audio", categories: ["Headphones", "Earbuds", "Speakers"] },
-  { name: "Computing", slug: "computing", categories: ["Laptops", "Tablets"] },
-  { name: "Phones & watches", slug: "phones", categories: ["Smartphones", "Smartwatches"] },
-  { name: "Desk", slug: "desk", categories: ["Keyboards", "Mice"] },
+  { name: "Audio", slug: "audio", categories: ["Headphones", "Earbuds", "Speakers"], room: "#ef7d4f", display: [3, 6, 1] },
+  { name: "Computing", slug: "computing", categories: ["Laptops", "Tablets"], room: "#74a9e6", display: [9, 8, 10] },
+  { name: "Phones & watches", slug: "phones", categories: ["Smartphones", "Smartwatches"], room: "#6fb27c", display: [11, 16, 13] },
+  { name: "Desk", slug: "desk", categories: ["Keyboards", "Mice"], room: "#b7a4ec", display: [20, 17, 19] },
 ];
 
 // link to the shop filtered to one department

@@ -5,6 +5,7 @@ import { useCatalog } from "../context/CatalogContext.jsx";
 import { usePageTitle } from "../hooks/usePageMeta.js";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed.js";
 import { getNewest } from "../utils/catalog.js";
+import { CloseUp } from "./home/CloseUp.jsx";
 import { Collections } from "./home/Collections.jsx";
 import { DepartmentIndex } from "./home/DepartmentIndex.jsx";
 import { PriceNote } from "./home/PriceNote.jsx";
@@ -29,7 +30,7 @@ export default function HomePage() {
             <SectionHeader
               title="Four departments"
               id="categoriesTitle"
-              subtitle="Audio, computing, phones and watches, and the desk. The same four as the menu."
+              subtitle="Twenty products on four walls. Pick one to see everything on it."
             />
             <CatalogGate skeletons={4}>
               <DepartmentIndex products={products} />
@@ -55,6 +56,8 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {ready && <CloseUp products={products} />}
 
       {ready && <Collections products={products} />}
 

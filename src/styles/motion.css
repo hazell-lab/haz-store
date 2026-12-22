@@ -4,8 +4,9 @@
 .js .cart-thumb img,
 .js .summary-thumb img,
 .js .zoom-frame img,
-.js .window-image img,
-.js .dept-thumb img,
+.js .stage-item img,
+.js .wall-item img,
+.js .closeup-photo img,
 .js .collection-item img,
 .js .compare-plate img {
     opacity: 0;
@@ -18,15 +19,15 @@
 .js .cart-thumb img.is-loaded,
 .js .summary-thumb img.is-loaded,
 .js .zoom-frame img.is-loaded,
-.js .window-image img.is-loaded,
-.js .dept-thumb img.is-loaded,
+.js .stage-item img.is-loaded,
+.js .wall-item img.is-loaded,
+.js .closeup-photo img.is-loaded,
 .js .collection-item img.is-loaded,
 .js .compare-plate img.is-loaded {
     opacity: 1;
 }
 
-.product-media:has(img:not(.is-loaded))::after,
-.window-field:has(img:not(.is-loaded))::after {
+.product-media:has(img:not(.is-loaded))::after {
     content: "";
     position: absolute;
     inset: 0;

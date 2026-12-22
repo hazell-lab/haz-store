@@ -241,8 +241,12 @@
     outline-offset: 3px;
 }
 
+/* the total moves under the words when both do not fit */
 .place-order {
+    flex-wrap: wrap;
     justify-content: space-between;
+    row-gap: 2px;
+    padding-block: var(--space-2);
 }
 
 .place-order.is-loading {
@@ -289,11 +293,13 @@
     margin-bottom: 0;
 }
 
+/* on a narrow phone or with a large total, the toggle moves under the title */
 .summary-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-4);
+    gap: 0 var(--space-4);
 }
 
 /* the fold toggle only appears on smaller screens */
@@ -545,11 +551,17 @@
         padding: 8px 8px 8px var(--space-5);
     }
 
+    /* room above the title when the toggle moves under it */
+    .summary-head .form-title {
+        padding-block: var(--space-2);
+    }
+
     .summary-toggle {
         display: inline-flex;
         align-items: center;
         gap: var(--space-3);
         min-height: var(--tap);
+        margin-left: auto;
         padding: 0 12px;
         border-radius: var(--radius-control);
         font-size: var(--fs-sm);
@@ -627,6 +639,15 @@
 }
 
 @media (max-width: 480px) {
+    /* tighter, so a usual order keeps the title and toggle on one row */
+    .checkout-layout .order-summary {
+        padding-left: var(--space-4);
+    }
+
+    .summary-head {
+        column-gap: var(--space-2);
+    }
+
     .summary-head .form-title {
         font-size: var(--fs-md);
         white-space: nowrap;
@@ -665,4 +686,15 @@
     display: grid;
     gap: var(--space-5);
     margin-top: var(--space-8);
+}
+
+/* the smallest phones: a smaller photo leaves room for five figure prices */
+@media (max-width: 359px) {
+    .summary-item {
+        grid-template-columns: 44px 1fr auto;
+    }
+
+    .summary-thumb {
+        width: 44px;
+    }
 }

@@ -5,6 +5,28 @@ test.beforeEach(async ({ page }) => {
   await seedStorage(page, { cart: [{ id: 1, quantity: 1 }] });
 });
 
+test("the checkout fits a small phone with a large order", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openPage(page, "/checkout");
+  // replaces the small bag saved before each test
+  await page.evaluate(() => {
+    const cart = [
+      { id: 10, quantity: 4 },
+      { id: 8, quantity: 6 },
+    ];
+    window.localStorage.setItem("HazStore3Cart", JSON.stringify(cart));
+  });
+  await page.reload();
+  await expect(page.locator(".summary-toggle-total")).toHaveText(/117,790/);
+  const toggle = page.locator(".summary-toggle");
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await expect(toggle).toBeVisible();
+  expect(await overflow(), "summary folded").toBeLessThanOrEqual(0);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  expect(await overflow(), "summary open").toBeLessThanOrEqual(0);
+});
+
 test("shows errors for an empty form and focuses the first one", async ({ page }) => {
   await openPage(page, "/checkout");
   await page.getByRole("button", { name: /place demo order/i }).click();

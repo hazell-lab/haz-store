@@ -119,6 +119,7 @@ haz-store/
 ├── public/
 │   ├── og-image.jpg           # link preview image
 │   ├── assets/products/       # product photos (webp)
+│   ├── icons/                 # icons for the installed app
 │   └── data/products.json     # the product catalog
 ├── src/
 │   ├── main.tsx               # renders the app
@@ -136,6 +137,7 @@ haz-store/
 │   ├── utils/                 # pricing, filters, cart maths, orders, validation,
 │   │                          # product seo (meta tags and schema.org data)
 │   └── test/                  # test setup and helpers
+├── worker/sw.ts               # service worker, keeps the shop working offline
 ├── e2e/                       # playwright browser and accessibility tests
 ├── .github/workflows/
 │   ├── ci.yml                 # lint, tests, build and browser tests on every push
@@ -146,19 +148,20 @@ haz-store/
 ├── playwright.config.ts
 ├── tsconfig.json              # strict typescript
 └── vite.config.ts             # build, tests, sitemap, robots.txt, 404 page,
-                               # pre-rendered product pages and font preload
+                               # pre-rendered product pages, font preload, app manifest
+                               # and the service worker's file list
 ```
 
 Business rules (prices, filters, cart totals, validation) are plain functions in `src/utils`, so they are easy to test and reuse. Components stay small and get their data from hooks.
 
 ## Tests
 
-`npm test` runs 156 tests in 22 files (about 90% of lines covered):
+`npm test` runs 159 tests in 23 files (about 90% of lines covered):
 
 - unit tests for pricing and price formatting, search, filters and sorting, URL filter parsing, cart maths with colours and configurations, saved data cleaning, order history, room colours and their contrast, the shop wall, form validation, the catalog loader, product meta tags and schema.org data, and the security policy (every inline script's hash is allowed)
 - DOM tests that render the whole app and use it like a person would: browsing and filtering, adding to the bag, the product page, compare, the wishlist, the demo checkout, order history, loading and error states and the 404 page
 
-`npm run test:e2e` runs 66 Playwright tests against the production build, on a desktop and a phone screen (132 runs, 6 of them skipped because they only apply to one screen size):
+`npm run test:e2e` runs 69 Playwright tests against the production build, on a desktop and a phone screen (138 runs, 6 of them skipped because they only apply to one screen size):
 
 - every page opens directly from its link without console errors, robots.txt and the sitemap are served, and no page scrolls sideways
 - the home page rail (dragging, choosing, every name fitting the wall from 320px up), filters, chips, header search, the mobile filter sheet, the bag drawer, stock limits, choosing a colour, the product gallery, the comparison on a phone, saving across reloads, the wishlist, the demo checkout and order history

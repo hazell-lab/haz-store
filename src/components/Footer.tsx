@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { DEPARTMENTS, FREE_SHIPPING_LIMIT, SHIPPING_FEE, departmentUrl } from "../config.ts";
 import { Logo } from "./Header.tsx";
+import { InstallApp } from "./InstallApp.tsx";
 
 const SHOP_LINKS = [
   { to: "/shop", label: "Shop all" },
@@ -46,6 +47,7 @@ export function Footer() {
               <li>
                 <Link to="/#prices">How prices are checked</Link>
               </li>
+              <InstallApp />
             </ul>
           </nav>
 

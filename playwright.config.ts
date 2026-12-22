@@ -13,6 +13,8 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:" + PORT,
     trace: "retain-on-failure",
+    // a service worker answers requests before the tests can delay them, only offline.spec.ts lets it run
+    serviceWorkers: "block",
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel } },

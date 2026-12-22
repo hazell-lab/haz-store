@@ -49,7 +49,8 @@
     display: grid;
 }
 
-.footer-col a {
+.footer-col a,
+.footer-install {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
@@ -58,8 +59,17 @@
     text-underline-offset: 4px;
 }
 
-.footer-col a:hover {
+.footer-col a:hover,
+.footer-install:hover {
     text-decoration: underline;
+}
+
+.footer-install-note {
+    max-width: 30ch;
+    padding-top: var(--space-2);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--ink-2);
 }
 
 .footer-facts {

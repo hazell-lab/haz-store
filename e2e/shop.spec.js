@@ -101,3 +101,19 @@ test("card controls have 44px touch targets and every colour can be reached", as
   await swatch.last().click();
   await expect(swatch.last()).toHaveAttribute("aria-pressed", "true");
 });
+
+test("the sort menu shows its whole choice on a phone", async ({ page }) => {
+  await openPage(page, "/shop?sort=price-low");
+  const sort = page.locator(".sort-box select");
+  for (const width of [320, 360, 390, 600]) {
+    await page.setViewportSize({ width, height: 800 });
+    const spare = await sort.evaluate((select) => {
+      const style = getComputedStyle(select);
+      const text = document.createElement("canvas").getContext("2d");
+      text.font = style.font;
+      const widest = Math.max(...[...select.options].map((option) => text.measureText(option.text).width));
+      return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - widest;
+    });
+    expect.soft(spare, "room left at " + width).toBeGreaterThanOrEqual(0);
+  }
+});

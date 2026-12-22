@@ -59,3 +59,44 @@ test("the wishlist heart saves a product to the wishlist page", async ({ page })
   await openPage(page, "/wishlist");
   await expect(page.locator("main").getByText("WH-1000XM6").first()).toBeVisible();
 });
+
+test("the bag controls stay clear of each other on every phone width", async ({ page }) => {
+  // two laptops make the widest total
+  await seedStorage(page, {
+    cart: [
+      { id: 11, quantity: 1 },
+      { id: 10, quantity: 2 },
+    ],
+  });
+  for (const width of [320, 344, 360, 375, 414, 481]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const place of ["page", "drawer"]) {
+      await openPage(page, place === "page" ? "/cart" : "/shop");
+      if (place === "drawer") {
+        await page.getByRole("button", { name: /^Bag, / }).click();
+      }
+      const lines = place === "page" ? page.locator(".cart-page-list .cart-item") : page.getByRole("dialog").locator(".cart-item");
+      await expect(lines).toHaveCount(2);
+      for (const line of await lines.all()) {
+        await line.scrollIntoViewIfNeeded();
+        // what a finger would touch in the middle of the button
+        const hit = await line.getByRole("button", { name: /^increase/i }).evaluate((button) => {
+          button.scrollIntoView({ block: "center", behavior: "instant" });
+          const box = button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+        });
+        const name = place + " at " + width + ": " + (await line.locator(".cart-item-name").innerText());
+        expect.soft(hit, name).toBe(true);
+
+        const row = await line.boundingBox();
+        const total = await line.locator(".cart-item-subtotal").boundingBox();
+        const remove = await line.getByRole("button", { name: /^remove/i }).boundingBox();
+        // side by side with a gap, or remove on its own line below
+        const beside = remove.x - (total.x + total.width) >= 8;
+        const below = remove.y - (total.y + total.height) >= -1;
+        expect.soft(beside || below, name + ", total and remove").toBe(true);
+        expect.soft(remove.x + remove.width, name + ", remove inside the row").toBeLessThanOrEqual(row.x + row.width + 1);
+      }
+    }
+  }
+});

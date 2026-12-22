@@ -4,7 +4,7 @@
 
 Haz Store is a responsive e-commerce frontend for a demo technology shop, built as a **React + TypeScript + Vite** single page app with real routes, reusable components, custom hooks and an automated test suite. It sells twenty real products from nine brands, shown in their makers' photographs, at Malaysian prices you can check at the source.
 
-It is a portfolio project. Prices are the list prices on each brand's Malaysian store, linked from every product page with the date they were checked. Where a brand shows no Malaysian price, the site says it is a demo price. Stock levels are made up, and the checkout is a clearly marked demo: no order is sent anywhere, no payment is taken and nothing is shipped.
+It is a portfolio project. Prices are the list prices on each brand's Malaysian store, linked from every product page with the date they were checked. Where a brand shows no Malaysian price, the site says it is a demo price. Stock levels are made up, and the checkout is a clearly marked demo: an order sends what was bought to the shop's own server (never the name, email or address), no payment is taken and nothing is shipped.
 
 **[🔗 Live Demo](https://hazell-lab.github.io/haz-store/)** · [Source code](https://github.com/hazell-lab/haz-store) · [Portfolio](https://hazell-lab.github.io)
 
@@ -53,7 +53,7 @@ It is a portfolio project. Prices are the list prices on each brand's Malaysian 
 - Self-hosted variable fonts (Schibsted Grotesk, preloaded, and Literata) and WebP product photos; space is reserved while content loads, so the page does not jump
 - Page titles and descriptions per route, a link preview image, `robots.txt` and a `sitemap.xml` generated from the catalog at build time
 - Every product page is pre-rendered at build time with its own title, description, link preview tags and schema.org product data, so search engines and link previews see the product without running JavaScript
-- A strict Content Security Policy in a meta tag: scripts, styles, fonts and data only load from the site itself, and the inline theme script is allowed by its hash
+- A strict Content Security Policy in a meta tag: scripts, styles and fonts only load from the site itself, data only from the site and the shop's own server, and the inline theme script is allowed by its hash
 
 ## Technologies
 

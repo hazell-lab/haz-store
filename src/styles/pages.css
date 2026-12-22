@@ -264,6 +264,13 @@ main h1:focus {
     margin: var(--space-4) 0 var(--space-6);
 }
 
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+}
+
 @media (max-width: 1024px) {
     .cart-page-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -294,6 +301,19 @@ main h1:focus {
     }
 }
 
+/* the add button names a colour, so "remove" goes under it on a phone */
+@media (max-width: 480px) {
+    .wishlist-list .cart-item {
+        grid-template-columns: 84px minmax(0, 1fr);
+        row-gap: var(--space-2);
+    }
+
+    .wishlist-list .cart-item-right {
+        grid-column: 2;
+        justify-items: start;
+    }
+}
+
 /* keep the footer below the fold while a page loads, so it does not jump */
 #main {
     min-height: 100vh;
@@ -310,7 +330,9 @@ main h1:focus {
 }
 
 /* compare page */
+/* relative: keeps the table's hidden labels inside the scroll area, not the page */
 .compare-scroll {
+    position: relative;
     overflow-x: auto;
     border-radius: var(--radius-panel);
     background: var(--surface);

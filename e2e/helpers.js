@@ -41,3 +41,12 @@ export async function seedStorage(page, { cart, wishlist, recent, compare, theme
 export function isMobile(testInfo) {
   return testInfo.project.name === "mobile";
 }
+
+// scroll to a control the way a person would, then check a tap in its middle reaches it
+export async function canTap(locator) {
+  return locator.evaluate((node) => {
+    node.scrollIntoView({ block: "center", behavior: "instant" });
+    const box = node.getBoundingClientRect();
+    return node.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+  });
+}

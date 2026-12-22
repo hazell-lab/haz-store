@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { isMobile, openPage } from "./helpers.js";
+import { canTap, isMobile, openPage } from "./helpers.js";
 
 const cards = (page) => page.locator("main .product-grid .product-card");
 
@@ -115,5 +115,17 @@ test("the sort menu shows its whole choice on a phone", async ({ page }) => {
       return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - widest;
     });
     expect.soft(spare, "room left at " + width).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test("clear filters stays in view on a short desktop window", async ({ page }) => {
+  for (const height of [600, 700, 800]) {
+    await page.setViewportSize({ width: 1280, height });
+    await openPage(page, "/shop?brand=Apple&brand=Samsung");
+    await expect(page.locator(".product-card").first()).toBeVisible();
+    await page.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));
+    const panel = page.locator(".filter-panel");
+    await expect.soft(panel.getByRole("button", { name: /clear/i }), "clear at " + height).toBeInViewport({ ratio: 1 });
+    expect.soft(await canTap(panel.locator("select").last()), "last filter at " + height).toBe(true);
   }
 });

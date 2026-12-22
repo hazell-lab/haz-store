@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openPage, seedStorage } from "./helpers.js";
+import { canTap, openPage, seedStorage } from "./helpers.js";
 
 test("adding from a product page fills the bag drawer with correct totals", async ({ page }) => {
   await openPage(page, "/product/1");
@@ -80,11 +80,7 @@ test("the bag controls stay clear of each other on every phone width", async ({ 
       for (const line of await lines.all()) {
         await line.scrollIntoViewIfNeeded();
         // what a finger would touch in the middle of the button
-        const hit = await line.getByRole("button", { name: /^increase/i }).evaluate((button) => {
-          button.scrollIntoView({ block: "center", behavior: "instant" });
-          const box = button.getBoundingClientRect();
-          return button.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
-        });
+        const hit = await canTap(line.getByRole("button", { name: /^increase/i }));
         const name = place + " at " + width + ": " + (await line.locator(".cart-item-name").innerText());
         expect.soft(hit, name).toBe(true);
 
@@ -98,5 +94,37 @@ test("the bag controls stay clear of each other on every phone width", async ({ 
         expect.soft(remove.x + remove.width, name + ", remove inside the row").toBeLessThanOrEqual(row.x + row.width + 1);
       }
     }
+  }
+});
+
+test("the bag drawer works on a phone held sideways", async ({ page }) => {
+  await seedStorage(page, {
+    cart: [
+      { id: 11, quantity: 1 },
+      { id: 10, quantity: 2 },
+    ],
+  });
+  await openPage(page, "/shop");
+  await page.getByRole("button", { name: /^Bag, / }).click();
+  const drawer = page.getByRole("dialog", { name: /bag/i });
+  await expect(drawer).toBeVisible();
+  for (const [width, height] of [
+    [844, 390],
+    [667, 375],
+    [320, 480],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const size = " at " + width + "x" + height;
+    for (const name of [/^increase quantity of iphone/i, /^remove rog/i, "Go to checkout", "View full bag", "Clear bag"]) {
+      expect.soft(await canTap(drawer.getByRole("button", { name })), name + size).toBe(true);
+      // closing never needs a scroll back up
+      await expect.soft(drawer.getByRole("button", { name: "Close bag" })).toBeInViewport({ ratio: 1 });
+    }
+    // the products need real room, not a thin strip
+    const room = await drawer.locator(".drawer-body").evaluate((list) => {
+      const line = list.querySelector(".cart-item");
+      return list.clientHeight - line.offsetHeight;
+    });
+    expect.soft(room, "a whole product fits" + size).toBeGreaterThanOrEqual(0);
   }
 });

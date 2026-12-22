@@ -321,6 +321,27 @@ body:has(.drawer.open) .toast-container {
     }
 }
 
+/* short screens, such as a phone held sideways: the whole bag scrolls and its title stays */
+@media (max-height: 640px) {
+    .drawer {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-top: 88px;
+    }
+
+    .drawer > .drawer-header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--surface);
+    }
+
+    .drawer-body {
+        flex: 1 0 auto;
+        overflow: visible;
+    }
+}
+
 /* the total and "remove" get their own row on a phone, so they cannot cover the quantity buttons */
 @media (max-width: 480px) {
     .cart-item {

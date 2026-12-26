@@ -133,13 +133,3 @@ export function Icon({ name, className = "" }: { name: IconName; className?: str
     </svg>
   );
 }
-
-// inline plus so css can hide the vertical line when a details section is open
-export function ToggleIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M5.5 12h13" />
-      <path className="icon-plus-v" d="M12 5.5v13" />
-    </svg>
-  );
-}

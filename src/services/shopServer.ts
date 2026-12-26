@@ -10,7 +10,7 @@ const PATIENCE = 10000;
 
 export type LiveStock = Record<number, number>;
 
-export type OrderAnswer =
+type OrderAnswer =
   | { ok: true; order: Order }
   | { ok: false; reason: "stock"; stock: LiveStock }
   | { ok: false; reason: "price" | "busy" | "signed-out" | "unreachable" };

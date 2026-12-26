@@ -123,7 +123,7 @@ export function filtersToParams(filters: Filters) {
 }
 
 // label for the price chip, e.g. "RM100 - RM300", "From RM100", "Up to RM300"
-export function getPriceLabel(min: number | null, max: number | null) {
+function getPriceLabel(min: number | null, max: number | null) {
   if (min !== null && max !== null) return "RM" + min + " - RM" + max;
   if (min !== null) return "From RM" + min;
   if (max !== null) return "Up to RM" + max;

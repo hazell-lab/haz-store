@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fetchAccountOrders } from "./account.ts";
 import { fetchStock, hasServer, sendOrder } from "./shopServer.ts";
 
 const request = { requestId: "a", payment: "Online banking", promoCode: null, total: 10, items: [] };
@@ -44,5 +45,14 @@ describe("the shop's server", () => {
     // a page from something in between, not json
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("<html>")));
     expect(await sendOrder(request)).toEqual({ ok: false, reason: "unreachable" });
+  });
+
+  it("tells an ended session apart from a server that does not answer", async () => {
+    answer([{ number: "HAZ-1" }]);
+    expect(await fetchAccountOrders("token")).toEqual([{ number: "HAZ-1" }]);
+    answer({ error: "signed out" }, 401);
+    expect(await fetchAccountOrders("token")).toBe("signed-out");
+    answer({ error: "server" }, 500);
+    expect(await fetchAccountOrders("token")).toBeNull();
   });
 });

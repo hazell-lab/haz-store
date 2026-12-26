@@ -20,7 +20,7 @@ function roundMoney(value: number) {
 }
 
 // the colour and configuration picked when nothing else is said
-export function defaultChoice(product: ChoiceProduct): Choice {
+function defaultChoice(product: ChoiceProduct): Choice {
   return { colour: product.colours?.[0]?.name ?? null, option: product.options?.[0]?.label ?? null };
 }
 

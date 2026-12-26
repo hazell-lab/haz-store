@@ -5,7 +5,7 @@ function matches(query: string) {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
 }
 
-export function useMediaQuery(query: string) {
+function useMediaQuery(query: string) {
   const [isMatch, setIsMatch] = useState(() => matches(query));
 
   useEffect(() => {

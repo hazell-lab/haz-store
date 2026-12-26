@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ToastAction } from "../types.ts";
 
-export interface Toast {
+interface Toast {
   id: number;
   message: string;
   action?: ToastAction;

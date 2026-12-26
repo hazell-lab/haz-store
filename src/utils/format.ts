@@ -8,8 +8,3 @@ export function formatPrice(amount: number) {
     })
   );
 }
-
-// two digit number for editorial indexes (1 -> 01)
-export function pad(number: number) {
-  return String(number).padStart(2, "0");
-}

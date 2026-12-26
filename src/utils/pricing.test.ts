@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice, pad } from "./format.ts";
+import { formatPrice } from "./format.ts";
 import { findOption, getSalePrice, getStockInfo, getUnitPrice, hasPriceRange } from "./pricing.ts";
 
 const base = { id: 1, name: "Test", brand: "Test", category: "Mice", price: 249, discount: 0, stock: 10, options: [] };
@@ -50,10 +50,5 @@ describe("format", () => {
   it("formats ringgit with two decimals and separators", () => {
     expect(formatPrice(16234.2)).toBe("RM16,234.20");
     expect(formatPrice(0)).toBe("RM0.00");
-  });
-
-  it("pads numbers to two digits", () => {
-    expect(pad(3)).toBe("03");
-    expect(pad(12)).toBe("12");
   });
 });

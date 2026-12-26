@@ -1,5 +1,5 @@
 // chrome and edge offer to install the shop with this event, the dom types do not have it
-export interface InstallPromptEvent extends Event {
+interface InstallPromptEvent extends Event {
   prompt: () => Promise<unknown>;
 }
 

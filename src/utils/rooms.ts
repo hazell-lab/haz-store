@@ -10,7 +10,7 @@ export const DEFAULT_ROOM = "#a9aba6";
 export const isRoom = (value: unknown): value is string => typeof value === "string" && HEX.test(value);
 
 // wcag relative luminance of a #rrggbb colour
-export function luminance(hex: string) {
+function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map((start) => {
     const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
@@ -47,7 +47,7 @@ const letterWidth = (letter: string) => {
   if (/\d/.test(letter)) return 0.6;
   return 0.55;
 };
-export const wordWidth = (text: string) => [...text].reduce((sum, letter) => sum + letterWidth(letter), 0);
+const wordWidth = (text: string) => [...text].reduce((sum, letter) => sum + letterWidth(letter), 0);
 
 // a product name as it is hung on the wall: at most two lines of words, and the size or chip note set small beside them
 // "MacBook Air 13-inch (M5)" gives lines ["MacBook", "Air"] and note "13-inch (M5)"

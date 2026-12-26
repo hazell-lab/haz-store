@@ -16,20 +16,17 @@
     --paper-2: #f6f6f4; /* quiet band between sections */
     --surface: var(--gallery); /* forms, panels, drawers */
     --field: var(--aluminium); /* the field every product stands on */
-    --field-2: #e5e5e2; /* a field on a field, hover */
 
     /* text */
     --ink: var(--graphite); /* 18.1 on white, 15.9 on aluminium */
     --ink-2: #3b3b38; /* 11.0 */
     --ink-3: var(--slate); /* 6.3 on white, 5.5 on aluminium */
     --line: #dcdcd8; /* dividers, decoration only */
-    --line-soft: #ececea;
     --line-strong: var(--graphite);
     --control-line: #85857f; /* input and checkbox borders, 3.7 against white */
 
     /* the accent */
     --accent: var(--oxblood); /* 9.6 on white, 8.4 on aluminium */
-    --accent-hover: #6b1521;
     --accent-soft: #f6e9eb;
     --on-accent: #ffffff;
 
@@ -59,7 +56,6 @@
     --font-read: "Literata Variable", "Literata", Georgia, "Times New Roman", serif;
 
     /* a perfect fourth from 16px, with the display sizes fluid */
-    --fs-display: clamp(2.5rem, 1.5rem + 3.9vw, 5rem);
     --fs-h1: clamp(2.125rem, 1.6rem + 2.1vw, 3.5rem);
     --fs-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
     --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
@@ -82,26 +78,16 @@
     --space-6: 32px;
     --space-7: 48px;
     --space-8: 64px;
-    --space-9: 96px;
-    --space-10: 144px;
     --section-y: clamp(64px, 2.5rem + 5vw, 128px);
 
     /* shape: square fields, controls with a barely softened corner, nothing round but swatches */
-    --radius-field: 0;
     --radius-control: 2px;
     --radius-panel: 0;
     --radius-chip: 2px;
     --radius-pill: 999px; /* colour swatches and counts only */
     /* older names, kept so every component reads the same scale */
-    --radius-plate: var(--radius-field);
     --radius-s: var(--radius-control);
-    --radius-m: var(--radius-panel);
-    --plate: var(--field);
-    --plate-alt: var(--field);
-    --hairline: 1px solid var(--line);
     --panel-pad: clamp(20px, 1rem + 1vw, 32px);
-    --shadow-lift: none;
-    --shadow-tag: 0 12px 28px -16px rgba(22, 22, 22, 0.35);
     --shadow-pop: 0 24px 56px -24px rgba(22, 22, 22, 0.4);
 
     /* motion: short, out-eased, and only when something answers you */
@@ -128,20 +114,15 @@
     --surface: #1a1a19;
     /* the field stays a lit grey, so black products keep their edge */
     --field: #2a2a28;
-    --field-2: #343432;
-    --plate: var(--field);
-    --plate-alt: var(--field);
 
     --ink: #ededea; /* 15.6 on night, 11.4 on the field */
     --ink-2: #cfcfca;
     --ink-3: #a8a8a2; /* 8.0 on night, 5.9 on the field */
     --line: #2e2e2c;
-    --line-soft: #232322;
     --line-strong: #ededea;
     --control-line: #77776f; /* 3.9 against the night surface */
 
     --accent: #ec98a3; /* 8.6 on night, 6.3 on the field */
-    --accent-hover: #f5bcc4;
     --accent-soft: #3a2226;
     --on-accent: #141414;
 
@@ -159,7 +140,6 @@
     --btn-hover: #ffffff;
     --badge-bg: #ededea;
     --badge-fg: #141414;
-    --shadow-tag: 0 12px 28px -14px rgba(0, 0, 0, 0.7);
     --shadow-pop: 0 24px 56px -20px rgba(0, 0, 0, 0.7);
 
     color-scheme: dark;

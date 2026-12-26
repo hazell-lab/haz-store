@@ -44,12 +44,6 @@ main h1:focus {
     outline: none;
 }
 
-.section-more {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-7);
-}
-
 /* header search panel with suggestions */
 .search-panel {
     position: absolute;

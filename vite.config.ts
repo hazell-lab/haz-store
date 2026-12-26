@@ -298,7 +298,15 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}", "server/**/*.ts"],
-      exclude: ["**/*.test.{ts,tsx}", "server/testServer.ts", "src/test/**", "src/main.tsx", "**/*.d.ts", "src/types.ts"],
+      exclude: [
+        "**/*.test.{ts,tsx}",
+        "server/.wrangler/**",
+        "server/testServer.ts",
+        "src/test/**",
+        "src/main.tsx",
+        "**/*.d.ts",
+        "src/types.ts",
+      ],
       reporter: ["text-summary", "html"],
     },
   },

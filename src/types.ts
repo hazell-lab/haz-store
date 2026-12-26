@@ -135,7 +135,7 @@ export interface OrderRequest extends Pick<Order, "payment" | "promoCode" | "tot
 }
 
 // what the browser sends about a passkey, all bytes as base64url
-export interface PasskeyAnswer {
+interface PasskeyAnswer {
   id: string;
   clientData: string;
   authenticatorData: string;
